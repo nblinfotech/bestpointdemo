@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import { MapPin } from "lucide-react";
+import { site, whatsappLink, generalEnquiryMessage, type Locale } from "@/config/site";
+import { getDictionary } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+import { WhatsAppComposer } from "@/components/products/WhatsAppComposer";
+import { MapEmbed } from "@/components/home/MapEmbed";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = (await params) as { locale: Locale };
+  const dict = getDictionary(locale);
+  return pageMetadata({
+    locale,
+    path: "/contact",
+    title: dict.nav.contact,
+    description:
+      locale === "ar"
+        ? "اتصل ببست بوينت لتجارة الإلكترونيات في شارع نايف، دبي: هاتف +971 4 228 2635، جوال وواتساب +971 56 546 4941."
+        : "Contact Best Point Electronics Trading on Naif Road, Dubai: telephone +971 4 228 2635, mobile and WhatsApp +971 56 546 4941.",
+  });
+}
+
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = (await params) as { locale: Locale };
+  const dict = getDictionary(locale);
+  const ar = locale === "ar";
+  const lines = [
+    { label: dict.contact.telephone, value: site.phone.display, href: site.phone.href },
+    { label: dict.contact.mobile, value: site.mobile.display, href: site.mobile.href },
+    { label: dict.contact.whatsapp, value: site.whatsapp.display, href: whatsappLink(generalEnquiryMessage(locale)), external: true },
+  ];
+  return (
+    <>
+      <section data-theme="light" className="pt-[calc(var(--header-h)+3rem)]">
+        <div className="shell">
+          <h1 className="display display-xl max-w-[10ch]">{dict.contact.title}</h1>
+          <p className="lede mt-6 text-ink/80">{dict.contact.intro}</p>
+        </div>
+        <div className="shell mt-14 grid gap-12 pb-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div>
+            <dl className="border-t-2 border-ink">
+              {lines.map((l) => (
+                <div key={l.label} className="grid gap-1 border-b border-[var(--line)] py-5 sm:grid-cols-[10rem_1fr] sm:items-baseline">
+                  <dt className="text-steel">{l.label}</dt>
+                  <dd>
+                    <a
+                      href={l.href}
+                      {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="display link-draw text-[clamp(2.2rem,5vw,4.2rem)] [font-family:var(--font-display)]"
+                    >
+                      <span className="ltr-num tabular">{l.value}</span>
+                    </a>
+                  </dd>
+                </div>
+              ))}
+              <div className="grid gap-1 border-b border-[var(--line)] py-5 sm:grid-cols-[10rem_1fr] sm:items-baseline">
+                <dt className="text-steel">{dict.contact.address}</dt>
+                <dd>
+                  <address className="not-italic">
+                    <span className="display block text-[clamp(2.2rem,5vw,4.2rem)]">{ar ? site.address.streetAr : site.address.street}</span>
+                    <span className="mt-1 block text-ink/75">
+                      {ar ? `${site.address.areaAr}، ${site.address.cityAr}، ${site.address.countryNameAr}` : `${site.address.area}, ${site.address.city}, ${site.address.countryName}`}
+                    </span>
+                  </address>
+                  <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-5">
+                    <MapPin className="size-4" aria-hidden />
+                    <span>{dict.common.getDirections}</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <WhatsAppComposer />
+        </div>
+      </section>
+      <section data-theme="dark" className="bg-cobalt p-[var(--gutter)]" aria-label={dict.contact.mapTitle}>
+        <MapEmbed title={dict.contact.mapTitle} className="h-[60vh]" />
+      </section>
+    </>
+  );
+}

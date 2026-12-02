@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import type { Locale } from "@/config/site";
+import { getDictionary } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+import { Hero } from "@/components/home/Hero";
+import { CategoryAccordion } from "@/components/home/CategoryAccordion";
+import { FeaturedShowcase } from "@/components/home/FeaturedShowcase";
+import { RoomExplorer } from "@/components/home/RoomExplorer";
+import { TechLens } from "@/components/home/TechLens";
+import { StoreSection } from "@/components/home/StoreSection";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = (await params) as { locale: Locale };
+  return pageMetadata({ locale, path: "" });
+}
+
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = (await params) as { locale: Locale };
+  const dict = getDictionary(locale);
+  return (
+    <>
+      <Hero />
+      <CategoryAccordion />
+      <FeaturedShowcase />
+      <RoomExplorer />
+      <TechLens />
+      <StoreSection locale={locale} dict={dict} />
+    </>
+  );
+}
