@@ -108,7 +108,7 @@ export function FeaturedShowcase() {
               {/* Brand as a backdrop sign */}
               <p
                 aria-hidden
-                className="display pointer-events-none absolute -bottom-[0.12em] start-[2vw] hidden select-none text-[26vw] leading-none text-ink/[0.06] lg:block"
+                className="display pointer-events-none absolute -bottom-[0.12em] start-[2vw] hidden select-none text-[16.12vw] leading-none text-ink/[0.06] lg:block"
               >
                 {p.brand}
               </p>
@@ -131,7 +131,7 @@ export function FeaturedShowcase() {
                 <p className="text-sm text-steel">
                   {p.brand}, {cat.name[locale]}
                 </p>
-                <h3 className="display text-[clamp(2.4rem,4.6vw,5rem)]">{p.name[locale]}</h3>
+                <h3 className="display text-[clamp(1.49rem,2.85vw,3.1rem)]">{p.name[locale]}</h3>
                 <p className="max-w-[40ch] text-ink/80">{p.tagline[locale]}</p>
                 <SpecList product={p} keys={p.keySpecs} locale={locale} dict={dict} className="max-w-md" />
                 <p className="flex items-center gap-3 text-sm">

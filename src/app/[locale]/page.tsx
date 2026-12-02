@@ -8,6 +8,8 @@ import { FeaturedShowcase } from "@/components/home/FeaturedShowcase";
 import { RoomExplorer } from "@/components/home/RoomExplorer";
 import { TechLens } from "@/components/home/TechLens";
 import { StoreSection } from "@/components/home/StoreSection";
+import { ServicesSection } from "@/components/home/ServicesSection";
+import { ExportsBoard } from "@/components/home/ExportsBoard";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -24,6 +26,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <FeaturedShowcase />
       <RoomExplorer />
       <TechLens />
+      <ServicesSection dict={dict} />
+      <ExportsBoard />
       <StoreSection locale={locale} dict={dict} />
     </>
   );

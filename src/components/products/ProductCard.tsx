@@ -12,13 +12,16 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { productWhatsappHref } from "./EnquiryActions";
 
 const tint: Record<string, string> = {
-  washing: "bg-[#dfe5f8]",
-  cooling: "bg-[#dcf0f3]",
+  washing: "bg-[#F1E4EE]",
+  cooling: "bg-[#ECE5F3]",
   large: "bg-plinth",
-  small: "bg-[#f6ebc4]",
-  laptops: "bg-[#d9dce6]",
-  printers: "bg-[#dfe1ea]",
-  electronics: "bg-[#dfe3f6]",
+  small: "bg-[#FBE3F0]",
+  laptops: "bg-[#EFE6EE]",
+  printers: "bg-[#EFE6EE]",
+  electronics: "bg-[#EFE6EE]",
+  servers: "bg-[#EFE6EE]",
+  pos: "bg-[#FBE3F0]",
+  network: "bg-[#ECE5F3]",
 };
 
 export function ProductCard({
@@ -72,7 +75,7 @@ export function ProductCard({
             <button
               type="button"
               onClick={() => onQuickView(product)}
-              className="focus-cobalt grid size-10 place-items-center rounded-[4px] bg-enamel/90 text-ink hover:bg-ink hover:text-enamel"
+              className="focus-plum grid size-10 place-items-center rounded-[4px] bg-enamel/90 text-ink hover:bg-ink hover:text-enamel"
               aria-label={`${dict.common.quickView}: ${product.brand} ${product.name[locale]}`}
               title={dict.common.quickView}
             >
@@ -85,8 +88,8 @@ export function ProductCard({
               onClick={() => onCompare(product)}
               aria-pressed={compared}
               className={cn(
-                "focus-cobalt grid size-10 place-items-center rounded-[4px]",
-                compared ? "bg-cobalt text-white" : "bg-enamel/90 text-ink hover:bg-ink hover:text-enamel",
+                "focus-plum grid size-10 place-items-center rounded-[4px]",
+                compared ? "bg-plum text-white" : "bg-enamel/90 text-ink hover:bg-ink hover:text-enamel",
               )}
               aria-label={`${dict.listing.compare}: ${product.brand} ${product.name[locale]}`}
               title={dict.listing.compare}
@@ -108,7 +111,7 @@ export function ProductCard({
             {product.brand}, {getCategory(product.category).name[locale]}
           </p>
           <h3 className={cn("display mt-1", feature ? "text-[clamp(2rem,3.4vw,3.4rem)]" : "text-[clamp(1.4rem,2.2vw,1.75rem)]")}>
-            <Link href={productHref(locale, product)} className="hover:text-cobalt">
+            <Link href={productHref(locale, product)} className="hover:text-plum">
               {product.name[locale]}
             </Link>
           </h3>
@@ -119,7 +122,7 @@ export function ProductCard({
           href={productWhatsappHref(locale, product)}
           target="_blank"
           rel="noopener noreferrer"
-          className="grid size-11 shrink-0 place-items-center rounded-[4px] bg-signal text-ink transition-transform hover:-translate-y-0.5"
+          className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-leaf-deep text-white transition-transform hover:-translate-y-0.5"
           aria-label={`${dict.common.enquireWhatsapp}: ${product.brand} ${product.name[locale]}`}
         >
           <WhatsAppIcon className="size-5" />

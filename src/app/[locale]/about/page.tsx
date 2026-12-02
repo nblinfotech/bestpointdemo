@@ -1,25 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { site, type Locale } from "@/config/site";
-import { categoryHref, getCategories } from "@/data/catalog";
+import { Check } from "lucide-react";
+import { site, whatsappLink, generalEnquiryMessage, type Locale } from "@/config/site";
+import { categoryHref, getCategory } from "@/data/catalog";
+import { brandsByLine } from "@/data/company";
 import { getDictionary } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { Wordmark } from "@/components/ui/Wordmark";
+import { BpMark } from "@/components/ui/Wordmark";
+import { Swoosh } from "@/components/ui/Swoosh";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { ServicesSection } from "@/components/home/ServicesSection";
+import { ExportsBoard } from "@/components/home/ExportsBoard";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
-  return pageMetadata({ locale, path: "/about", title: dict.nav.about, description: dict.about.lead });
+  return pageMetadata({ locale, path: "/about", title: dict.nav.about, description: `${dict.about.lead} ${dict.about.body[1]}` });
 }
-
-const boards = ["bg-[#d6def8] text-ink", "bg-[#d3eef2] text-ink", "bg-plinth text-ink", "bg-[#f7e6a6] text-ink", "bg-ink text-enamel", "bg-[#1b2352] text-enamel", "bg-cobalt text-enamel"];
-const swatches = [
-  { name: "Enamel", hex: "#EEF0EC", cls: "bg-enamel shadow-[inset_0_0_0_1px_var(--line)]" },
-  { name: "Ink", hex: "#0E1430", cls: "bg-ink" },
-  { name: "Cobalt", hex: "#2440F0", cls: "bg-cobalt" },
-  { name: "Signal", hex: "#FFD31A", cls: "bg-signal" },
-  { name: "Steel", hex: "#69728A", cls: "bg-steel" },
-];
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale };
@@ -27,15 +25,46 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const a = dict.about;
   return (
     <>
-      <section data-theme="light" className="pt-[calc(var(--header-h)+3rem)]">
-        <div className="shell">
-          <p className="text-steel">{dict.nav.about}</p>
-          <h1 className="display display-xl mt-3 max-w-[11ch]">{a.title}</h1>
-          <div className="mt-12 grid gap-8 border-t-2 border-ink pt-8 md:grid-cols-[1fr_1fr] md:gap-16">
-            <p className="display display-sm max-w-[22ch] normal-case leading-[1.02]">{a.lead}</p>
-            <div className="grid gap-5 text-lg text-ink/85">
+      {/* Cover, after the company profile: title, Dubai in a circle, the bp mark */}
+      <section data-theme="light" className="relative overflow-hidden pt-[calc(var(--header-h)+2.5rem)]">
+        <div className="shell grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="font-display text-lg font-medium text-plum">{dict.nav.about}</p>
+            <h1 className="display display-xl mt-3 text-ink">{a.title}</h1>
+          </div>
+          <div className="relative mx-auto aspect-square w-full max-w-[30rem]">
+            <div className="absolute inset-0 overflow-hidden rounded-full ring-[10px] ring-plinth">
+              <Image
+                src="/brand/dubai-skyline.jpg"
+                alt={locale === "ar" ? "أفق دبي عند الغسق" : "Dubai skyline at dusk"}
+                fill
+                preload
+                sizes="(min-width: 1024px) 30rem, 90vw"
+                className="object-cover"
+              />
+            </div>
+            <span className="absolute -start-2 bottom-6 grid size-28 place-items-center rounded-full bg-white shadow-[0_20px_40px_-20px_rgb(46_10_40/0.5)]">
+              <BpMark className="h-16 w-auto" />
+            </span>
+          </div>
+        </div>
+        <Swoosh className="mt-12" to="var(--color-plinth)" />
+      </section>
+
+      <section data-theme="light" aria-labelledby="overview-title" className="bg-plinth pb-24 pt-10 md:pb-32">
+        <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 id="overview-title" className="display display-md text-plum">
+              {a.overviewTitle}
+            </h2>
+            <p className="display display-sm mt-6 max-w-[28ch] font-semibold leading-snug">{a.lead}</p>
+            <p className="mt-6 max-w-[60ch] text-ink/85">{a.overview}</p>
+          </div>
+          <div>
+            <h2 className="display display-md text-plum">{a.aboutTitle}</h2>
+            <div className="mt-6 grid gap-5 text-ink/85">
               {a.body.map((b) => (
-                <p key={b} className="max-w-[52ch]">
+                <p key={b} className="max-w-[60ch]">
                   {b}
                 </p>
               ))}
@@ -44,69 +73,84 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section data-theme="light" aria-labelledby="range-title" className="py-24 md:py-32">
+      <ServicesSection dict={dict} />
+
+      <ExportsBoard />
+
+      <section data-theme="light" aria-labelledby="why-title" className="py-24 md:py-32">
         <div className="shell">
-          <h2 id="range-title" className="display display-md">
-            {a.rangeTitle}
+          <h2 id="why-title" className="display display-lg">
+            {a.whyTitle}
           </h2>
-          {/* A row of shop signs, one per department */}
-          <ul className="mt-10 grid grid-cols-2 gap-1.5 md:grid-cols-4 lg:grid-cols-7">
-            {getCategories().map((c, i) => (
-              <li key={c.key}>
-                <Link href={categoryHref(locale, c)} className={`group flex aspect-[3/4] flex-col justify-between rounded-[4px] p-4 transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-2 ${boards[i]}`}>
-                  <span className="size-3 rounded-full bg-signal" aria-hidden />
-                  <span className="display text-[clamp(1.6rem,2.4vw,2.4rem)]">{c.name[locale]}</span>
-                </Link>
+          <ul className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2">
+            {a.why.map((w) => (
+              <li key={w.title} className="flex gap-5 border-t-2 border-plum pt-6">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-leaf-deep text-white">
+                  <Check className="size-5" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="display text-[1.5rem]">{w.title}</h3>
+                  <p className="mt-2 max-w-[48ch] text-ink/80">{w.text}</p>
+                </div>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section data-theme="dark" aria-labelledby="how-title" className="bg-ink py-24 text-enamel md:py-32">
+      <section data-theme="light" aria-labelledby="brands-title" className="bg-plinth py-24 md:py-32">
+        <div className="shell">
+          <h2 id="brands-title" className="display display-lg">
+            {dict.home.brandsTitle}
+          </h2>
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-[14px] bg-mist sm:grid-cols-2 lg:grid-cols-5">
+            {brandsByLine.map((line) => {
+              const cat = getCategory(line.key);
+              return (
+                <li key={line.key} className="flex flex-col gap-4 bg-white p-6">
+                  <Link href={categoryHref(locale, cat)} className="link-draw w-fit font-display font-semibold text-plum">
+                    {cat.name[locale]}
+                  </Link>
+                  <ul className="grid gap-1.5">
+                    {line.brands.map((b) => (
+                      <li key={b} className="flex items-center gap-2 font-display text-[1.15rem] font-medium" dir="ltr">
+                        <span className="size-1.5 rounded-full bg-magenta" aria-hidden />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section data-theme="light" aria-labelledby="how-title" className="py-24 md:py-32">
         <div className="shell">
           <h2 id="how-title" className="display display-md">
             {a.howTitle}
           </h2>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-[4px] bg-enamel/15 md:grid-cols-3">
+          <ol className="mt-12 grid gap-6 md:grid-cols-3">
             {a.how.map((s, i) => (
-              <li key={s.title} className="flex flex-col gap-4 bg-ink p-6 md:min-h-80 md:p-8">
-                <span className="display tabular text-[5rem] text-signal">{i + 1}</span>
-                <h3 className="display text-[2.2rem]">{s.title}</h3>
-                <p className="max-w-[32ch] text-enamel/75">{s.text}</p>
+              <li key={s.title} className="flex flex-col gap-3 rounded-[14px] bg-plinth p-6 md:p-8">
+                <span className="display tabular grid size-14 place-items-center rounded-full bg-plum text-[1.6rem] text-white">{i + 1}</span>
+                <h3 className="display mt-2 text-[1.45rem]">{s.title}</h3>
+                <p className="max-w-[34ch] text-ink/75">{s.text}</p>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section data-theme="light" aria-labelledby="identity-title" className="py-24 md:py-32">
-        <div className="shell grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-          <div>
-            <Wordmark className="text-[clamp(4rem,14vw,12rem)]" />
-            <ul className="mt-10 grid grid-cols-5 gap-2">
-              {swatches.map((s) => (
-                <li key={s.name}>
-                  <span className={`block aspect-square rounded-[4px] ${s.cls}`} aria-hidden />
-                  <span className="mt-2 block text-sm font-semibold">{s.name}</span>
-                  <span className="tabular block text-xs text-steel">{s.hex}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 id="identity-title" className="sr-only">
-              Best Point
-            </h2>
-            <p className="max-w-[46ch] border-s-4 border-signal ps-4 text-ink/80">{a.identityNote}</p>
-            <div className="mt-8 flex flex-wrap gap-2">
-              <Link href={`/${locale}/contact`} className="btn btn-ink">
-                {dict.nav.contact}
-              </Link>
-              <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="btn btn-line text-ink">
-                <span>{dict.common.getDirections}</span>
-              </a>
-            </div>
+          <div className="mt-12 flex flex-wrap gap-2">
+            <a href={whatsappLink(generalEnquiryMessage(locale))} target="_blank" rel="noopener noreferrer" className="btn btn-leaf">
+              <WhatsAppIcon className="size-5" />
+              <span>{dict.common.enquireWhatsapp}</span>
+            </a>
+            <Link href={`/${locale}/contact`} className="btn btn-ink">
+              {dict.nav.contact}
+            </Link>
+            <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="btn btn-line text-ink">
+              <span>{dict.common.getDirections}</span>
+            </a>
           </div>
         </div>
       </section>

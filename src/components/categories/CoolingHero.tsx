@@ -31,7 +31,7 @@ export function CoolingHero({ count }: { count: number }) {
             <path
               key={i}
               d={`M${150 + i * 88} 0 C ${130 + i * 90} 120, ${190 + i * 84} 220, ${120 + i * 95} 400`}
-              stroke="#2440f0"
+              stroke="#8A2574"
               strokeOpacity={0.35}
               strokeWidth="2"
               fill="none"
@@ -52,7 +52,7 @@ export function CoolingHero({ count }: { count: number }) {
           <p className="lede mt-4 text-ink/80">{dict.categories.cooling.intro}</p>
         </div>
         <div className="flex flex-col items-start gap-3 md:items-end">
-          <output htmlFor={id} className="display tabular text-[clamp(6rem,16vw,13rem)] leading-[0.8]" dir="ltr">
+          <output htmlFor={id} className="display tabular text-[clamp(3.72rem,9.92vw,8.06rem)] leading-[0.95]" dir="ltr">
             {temp}°
           </output>
           <label htmlFor={id} className="text-sm text-ink/70">

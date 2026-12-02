@@ -8,7 +8,7 @@ export default function NotFound() {
   const { locale, dict } = useLocale();
   return (
     <section data-theme="light" className="shell flex min-h-[80svh] flex-col justify-center pt-[var(--header-h)]">
-      <p className="display text-[clamp(8rem,30vw,22rem)] leading-[0.8] text-cobalt">404</p>
+      <p className="display text-[clamp(4.96rem,18.6vw,13.64rem)] leading-[0.95] text-plum">404</p>
       <h1 className="display display-md mt-6">{dict.notFound.title}</h1>
       <p className="lede mt-4 text-ink/80">{dict.notFound.text}</p>
       <div className="mt-8 flex flex-wrap gap-2">

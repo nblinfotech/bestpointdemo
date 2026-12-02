@@ -108,7 +108,7 @@ export function TechLens() {
             {techCats.map((c) => (
               <li key={c.key} className="border-b border-enamel/15">
                 <Link href={categoryHref(locale, c)} className="group flex items-baseline justify-between gap-4 py-4">
-                  <span className="display text-[clamp(2rem,3.4vw,3.2rem)] transition-colors group-hover:text-signal">
+                  <span className="display text-[clamp(1.24rem,2.11vw,1.98rem)] transition-colors group-hover:text-leaf-light">
                     {c.name[locale]}
                   </span>
                   <span className="tabular text-sm text-enamel/55">{getProductsByCategory(c.key).length}</span>
@@ -124,7 +124,7 @@ export function TechLens() {
             dir="ltr"
             onPointerMove={(e) => e.pointerType === "mouse" && move(e)}
             onPointerDown={move}
-            className="relative aspect-[5/4] cursor-crosshair touch-pan-y overflow-hidden rounded-[4px] bg-[radial-gradient(circle_at_40%_35%,#1b2450,#070b1f_70%)]"
+            className="relative aspect-[5/4] cursor-crosshair touch-pan-y overflow-hidden rounded-[4px] bg-[radial-gradient(circle_at_40%_35%,#5C1450,#2A0524_70%)]"
             style={{ ["--r" as string]: full ? "150%" : "clamp(5.5rem, 15vw, 11rem)" }}
           >
             {/* Base: the product as you see it in store */}
@@ -151,8 +151,8 @@ export function TechLens() {
                       flexDirection: n.side === "start" ? "row-reverse" : "row",
                     }}
                   >
-                    <span className="size-2.5 shrink-0 rounded-full bg-signal" />
-                    <span className="h-px w-8 bg-signal/80" />
+                    <span className="size-2.5 shrink-0 rounded-full bg-leaf" />
+                    <span className="h-px w-8 bg-leaf/80" />
                     <span className="whitespace-nowrap rounded-[2px] bg-night/80 px-2 py-1 text-[0.8rem] leading-tight" dir={locale === "ar" ? "rtl" : "ltr"}>
                       <span className="block text-enamel/60">{dict.specs[n.key]}</span>
                       <span className="tabular block font-semibold">{t(spec.value, locale)}</span>
@@ -168,7 +168,7 @@ export function TechLens() {
               className={cn("pointer-events-none absolute inset-0 transition-opacity", full && "opacity-0")}
               style={{
                 background:
-                  "radial-gradient(circle var(--r) at var(--lx, 50%) var(--ly, 50%), transparent calc(100% - 3px), #ffd31a calc(100% - 2px), #ffd31a 100%, transparent 100%)",
+                  "radial-gradient(circle var(--r) at var(--lx, 50%) var(--ly, 50%), transparent calc(100% - 3px), #01953F calc(100% - 2px), #01953F 100%, transparent 100%)",
               }}
             />
           </div>
@@ -179,7 +179,7 @@ export function TechLens() {
               <button type="button" onClick={() => setFull((f) => !f)} aria-pressed={full} className="btn btn-line on-dark min-h-11 text-enamel">
                 <span>{dict.product.specifications}</span>
               </button>
-              <Link href={productHref(locale, laptop)} className="btn btn-signal min-h-11">
+              <Link href={productHref(locale, laptop)} className="btn btn-leaf min-h-11">
                 {laptop.brand} {laptop.name[locale]}
               </Link>
             </div>

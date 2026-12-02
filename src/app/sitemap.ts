@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 import { getAllProducts } from "@/data/catalog";
 import { locales } from "@/lib/i18n";
 
-const pages = ["", "/products", "/home-appliances", "/washing-machines", "/air-conditioners", "/laptops", "/printers", "/small-appliances", "/about", "/contact"];
+const pages = ["", "/products", "/servers", "/pos-systems", "/network-products", "/home-appliances", "/washing-machines", "/air-conditioners", "/laptops", "/printers", "/small-appliances", "/about", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [...pages, ...getAllProducts().map((p) => `/products/${p.slug}`)];

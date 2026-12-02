@@ -1,26 +1,44 @@
 import { cn } from "@/lib/cn";
+import { markB, markP, markViewBox } from "./logo-paths";
 
-/**
- * Proposed Best Point wordmark: signage-condensed letters where the "O" of
- * POINT becomes the signal-yellow point. Not an existing official logo.
- */
-export function Wordmark({ className, tone = "ink" }: { className?: string; tone?: "ink" | "light" }) {
+/** The Best Point "bp" mark: purple b, green p, as in the company profile. */
+export function BpMark({ className, tone = "ink" }: { className?: string; tone?: "ink" | "light" }) {
   return (
-    <span
-      dir="ltr"
-      className={cn(
-        "inline-flex items-baseline font-display font-extrabold uppercase leading-none tracking-[-0.01em]",
-        tone === "light" ? "text-enamel" : "text-ink",
-        className,
-      )}
-      style={{ fontVariationSettings: '"wght" 850' }}
-    >
-      <span aria-hidden>Best</span>
-      <span className="w-[0.22em]" aria-hidden />
-      <span aria-hidden>P</span>
-      <span aria-hidden className="relative mx-[0.02em] inline-block h-[0.7em] w-[0.7em] translate-y-[0.02em] rounded-full bg-signal" />
-      <span aria-hidden>int</span>
-      <span className="sr-only">Best Point</span>
+    <svg viewBox={markViewBox} className={className} aria-hidden focusable="false">
+      <path fill={tone === "light" ? "#E879C8" : "#A71580"} fillRule="evenodd" d={markB} />
+      <path fill={tone === "light" ? "#3DCB73" : "#01953F"} fillRule="evenodd" d={markP} />
+    </svg>
+  );
+}
+
+/** Logo lock-up: mark + "Best point" set in Poppins, as on the profile cover. */
+export function Wordmark({
+  className,
+  tone = "ink",
+  tagline,
+}: {
+  className?: string;
+  tone?: "ink" | "light";
+  tagline?: string;
+}) {
+  return (
+    <span dir="ltr" className={cn("inline-flex items-center gap-[0.28em] leading-none", className)}>
+      <BpMark tone={tone} className="h-[1.35em] w-auto shrink-0" />
+      <span className="flex flex-col">
+        <span
+          className={cn(
+            "font-display font-semibold tracking-[-0.02em]",
+            tone === "light" ? "text-white" : "text-orchid",
+          )}
+        >
+          Best point
+        </span>
+        {tagline && (
+          <span className={cn("mt-[0.3em] font-sans text-[0.32em] font-medium tracking-normal", tone === "light" ? "text-white/75" : "text-ink/65")}>
+            {tagline}
+          </span>
+        )}
+      </span>
     </span>
   );
 }

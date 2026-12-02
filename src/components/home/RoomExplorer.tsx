@@ -38,6 +38,15 @@ const floorFrac: Partial<Record<RenderKind, number>> = {
   tv: 0.742,
   "ac-portable": 0.905,
   "ac-split": 0.5,
+  desktop: 0.792,
+  "server-tower": 0.885,
+  "server-rack": 0.56,
+  "receipt-printer": 0.762,
+  scanner: 0.83,
+  "pos-terminal": 0.812,
+  router: 0.69,
+  switch: 0.56,
+  "access-point": 0.5,
 };
 const spotFrac: Partial<Record<RenderKind, number>> = {
   "fridge-sbs": 0.42,
@@ -46,13 +55,64 @@ const spotFrac: Partial<Record<RenderKind, number>> = {
   kettle: 0.62,
   iron: 0.62,
   "ac-split": 0.5,
+  desktop: 0.792,
+  "server-tower": 0.885,
+  "server-rack": 0.56,
+  "receipt-printer": 0.762,
+  scanner: 0.83,
+  "pos-terminal": 0.812,
+  router: 0.69,
+  switch: 0.56,
+  "access-point": 0.5,
 };
 
 type Item = { slug: string; cx: number; base: number; size: number };
-type Room = { key: "laundry" | "kitchen" | "living" | "bedroom"; items: Item[]; drawing: string[] };
+type Room = { key: "office" | "shop" | "laundry" | "kitchen" | "living" | "bedroom"; items: Item[]; drawing: string[] };
 
 const floor = "M40 780 H1560";
 const rooms: Room[] = [
+  {
+    key: "office",
+    items: [
+      { slug: "hp-proliant-tower-server", cx: 290, base: 780, size: 360 },
+      { slug: "hp-all-in-one-24", cx: 760, base: 520, size: 380 },
+      { slug: "tp-link-wifi-router", cx: 1060, base: 300, size: 230 },
+      { slug: "hp-laserjet-mono", cx: 1430, base: 560, size: 240 },
+    ],
+    drawing: [
+      floor,
+      "M520 520 H1240",
+      "M520 536 H1240",
+      "M560 536 V780 M1200 536 V780",
+      "M980 536 V700 H1200",
+      "M920 300 H1200",
+      "M940 300 V330 M1180 300 V330",
+      "M1340 560 H1540 V780 H1340 Z",
+      "M1340 670 H1540",
+      "M150 260 H430 V560 H150 Z",
+      "M290 260 V560 M150 410 H430",
+    ],
+  },
+  {
+    key: "shop",
+    items: [
+      { slug: "pozer-pos-terminal", cx: 700, base: 540, size: 320 },
+      { slug: "epson-thermal-receipt-printer", cx: 960, base: 540, size: 210 },
+      { slug: "honeywell-barcode-scanner", cx: 1140, base: 540, size: 200 },
+    ],
+    drawing: [
+      floor,
+      "M330 540 H1360",
+      "M330 556 H1360",
+      "M350 556 V780 H1340 V556",
+      "M350 640 H1340",
+      "M120 160 H1480",
+      "M120 290 H520 M1080 290 H1480",
+      "M120 160 V520 M1480 160 V520",
+      "M160 200 h60 v80 h-60 Z M240 220 h60 v60 h-60 Z M320 190 h70 v90 h-70 Z",
+      "M1120 200 h60 v80 h-60 Z M1200 210 h80 v70 h-80 Z M1300 190 h60 v90 h-60 Z",
+    ],
+  },
   {
     key: "laundry",
     items: [
@@ -177,7 +237,7 @@ export function RoomExplorer() {
               aria-controls="room-panel"
               onClick={() => chooseRoom(i)}
               className={cn(
-                "focus-cobalt min-h-11 rounded-[4px] px-4 font-semibold transition-colors",
+                "focus-plum min-h-11 rounded-[4px] px-4 font-semibold transition-colors",
                 i === roomIdx ? "bg-ink text-enamel" : "bg-plinth hover:bg-mist",
               )}
             >
@@ -194,17 +254,17 @@ export function RoomExplorer() {
         className="shell mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]"
       >
         <div className="no-scrollbar -mx-[var(--gutter)] overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:px-0" data-lenis-prevent-horizontal>
-          <div dir="ltr" className="relative aspect-[16/9] min-w-[46rem] overflow-hidden rounded-[4px] bg-[#e6e9e4]">
+          <div dir="ltr" className="relative aspect-[16/9] min-w-[46rem] overflow-hidden rounded-[4px] bg-[#F6EEF4]">
             {/* Architectural line drawing, redrawn for each room */}
             <svg key={room.key} viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full" aria-hidden>
-              <rect x="0" y="780" width={W} height="120" fill="#d9ddd6" />
+              <rect x="0" y="780" width={W} height="120" fill="#EADCE6" />
               {room.drawing.map((d, i) => (
                 <path
                   key={i}
                   d={d}
                   pathLength={1}
                   fill="none"
-                  stroke="#0e1430"
+                  stroke="#2E0A28"
                   strokeOpacity={i === 0 ? 0.5 : 0.28}
                   strokeWidth={i === 0 ? 2.5 : 1.6}
                   strokeLinecap="round"
@@ -251,14 +311,14 @@ export function RoomExplorer() {
                         onClick={() => setSelected(p.slug)}
                         aria-pressed={isSel}
                         aria-label={`${p.brand} ${p.name[locale]}`}
-                        className="focus-cobalt group absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center"
+                        className="focus-plum group absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center"
                         style={pos.spot}
                       >
-                        <span className="hotspot-ring absolute size-6 rounded-full bg-signal" aria-hidden />
+                        <span className="hotspot-ring absolute size-6 rounded-full bg-leaf" aria-hidden />
                         <span
                           aria-hidden
                           className={cn(
-                            "relative grid size-6 place-items-center rounded-full bg-signal shadow-[0_0_0_3px_rgb(14_20_48/0.85)] transition-transform duration-300 group-hover:scale-125",
+                            "relative grid size-6 place-items-center rounded-full bg-leaf shadow-[0_0_0_3px_rgb(46_10_40/0.85)] transition-transform duration-300 group-hover:scale-125",
                             isSel && "scale-125",
                           )}
                         >
@@ -288,10 +348,10 @@ export function RoomExplorer() {
               <Image src={primaryImage(product).src} alt={primaryImage(product).alt[locale]} fill unoptimized sizes="22rem" className="object-contain p-3" />
             </div>
             <p className="text-sm text-enamel/60">{product.brand}</p>
-            <h3 className="display text-[2.4rem]">{product.name[locale]}</h3>
+            <h3 className="display text-[1.49rem]">{product.name[locale]}</h3>
             <SpecList product={product} keys={product.keySpecs} locale={locale} dict={dict} tone="dark" />
             <EnquiryActions product={product} showCall={false} size="sm" />
-            <Link href={productHref(locale, product)} className="link-draw w-fit font-semibold text-signal">
+            <Link href={productHref(locale, product)} className="link-draw w-fit font-semibold text-leaf-light">
               {dict.common.viewDetails}
             </Link>
           </motion.aside>

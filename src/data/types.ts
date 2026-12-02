@@ -13,7 +13,10 @@ export type CategoryKey =
   | "laptops"
   | "printers"
   | "small"
-  | "electronics";
+  | "electronics"
+  | "servers"
+  | "pos"
+  | "network";
 
 export type RenderKind =
   | "washer"
@@ -31,7 +34,16 @@ export type RenderKind =
   | "microwave"
   | "iron"
   | "coffee"
-  | "tv";
+  | "tv"
+  | "desktop"
+  | "server-tower"
+  | "server-rack"
+  | "receipt-printer"
+  | "scanner"
+  | "pos-terminal"
+  | "router"
+  | "switch"
+  | "access-point";
 
 export type Finish = "white" | "silver" | "graphite" | "black";
 
@@ -61,7 +73,12 @@ export type SpecKey =
   | "refresh"
   | "placeSettings"
   | "noise"
-  | "dimensions";
+  | "dimensions"
+  | "ports"
+  | "wireless"
+  | "bays"
+  | "interface"
+  | "formFactor";
 
 export type Spec = { key: SpecKey; value: string | Localized };
 

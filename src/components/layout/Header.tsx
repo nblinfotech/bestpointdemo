@@ -60,6 +60,7 @@ export function Header() {
     { href: `/${locale}/products`, label: dict.nav.showroom },
     { href: `/${locale}/home-appliances`, label: dict.nav.homeAppliances },
     { href: `/${locale}/laptops`, label: dict.categories.laptops.title },
+    { href: `/${locale}/about#services`, label: dict.home.servicesTitle },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/contact`, label: dict.nav.contact },
   ];
@@ -76,17 +77,17 @@ export function Header() {
     >
       <a
         href="#main"
-        className="btn btn-signal absolute start-4 top-3 z-10 -translate-y-24 focus:translate-y-0"
+        className="btn btn-leaf absolute start-4 top-3 z-10 -translate-y-24 focus:translate-y-0"
       >
         {dict.nav.skip}
       </a>
       <div className="shell flex h-[var(--header-h)] items-center gap-6">
         <Link href={`/${locale}`} aria-label="Best Point, home" className="shrink-0">
-          <Wordmark tone={dark ? "light" : "ink"} className="text-[1.9rem] sm:text-[2.15rem]" />
+          <Wordmark tone={dark ? "light" : "ink"} className="text-[1.45rem] sm:text-[1.6rem]" />
         </Link>
 
-        <nav aria-label="Primary" className="ms-6 hidden xl:block">
-          <ul className="flex items-center gap-7 text-[0.95rem] font-medium">
+        <nav aria-label="Primary" className="ms-4 hidden xl:block">
+          <ul className="flex items-center gap-5 whitespace-nowrap font-display text-[0.9rem] font-medium">
             {links.map((l) => {
               const active = pathname === l.href || (l.href.endsWith("/products") && pathname.startsWith(l.href));
               return (
@@ -114,8 +115,8 @@ export function Header() {
             )}
           >
             <Search className="size-4" aria-hidden />
-            <span className="min-w-28 text-start opacity-80">{dict.nav.search}</span>
-            <kbd className="hidden text-xs opacity-60 lg:inline">Ctrl K</kbd>
+            <span className="text-start opacity-80 2xl:min-w-24">{dict.nav.search}</span>
+            <kbd className="hidden whitespace-nowrap text-xs opacity-60 2xl:inline">Ctrl K</kbd>
           </button>
 
           <Link
@@ -135,7 +136,7 @@ export function Header() {
             href={whatsappLink(generalEnquiryMessage(locale))}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-signal hidden min-h-11 px-4 md:inline-flex"
+            className="btn btn-leaf hidden min-h-11 px-4 md:inline-flex"
           >
             <WhatsAppIcon className="size-[1.15rem]" />
             <span>{dict.nav.whatsapp}</span>

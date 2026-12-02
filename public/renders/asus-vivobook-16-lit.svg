@@ -16,8 +16,8 @@
     <stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="rim" x1="1" y1="0" x2="0" y2="0">
-    <stop offset="0.8" stop-color="#2440F0" stop-opacity="0"/>
-    <stop offset="1" stop-color="#2440F0" stop-opacity="0.75"/>
+    <stop offset="0.8" stop-color="#8A2574" stop-opacity="0"/>
+    <stop offset="1" stop-color="#8A2574" stop-opacity="0.75"/>
   </linearGradient>
   <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#FAFBFC"/>
@@ -26,22 +26,22 @@
     <stop offset="1" stop-color="#5D636D"/>
   </linearGradient>
   <radialGradient id="glass" cx="0.38" cy="0.32" r="0.8">
-    <stop offset="0" stop-color="#3A4A78"/>
-    <stop offset="0.55" stop-color="#121A33"/>
-    <stop offset="1" stop-color="#05070E"/>
+    <stop offset="0" stop-color="#5B3F72"/>
+    <stop offset="0.55" stop-color="#1F0E2C"/>
+    <stop offset="1" stop-color="#0C0510"/>
   </radialGradient>
   <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#262A33"/>
     <stop offset="1" stop-color="#0A0C10"/>
   </linearGradient>
   <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#0E1A4A"/>
-    <stop offset="0.55" stop-color="#2440F0"/>
-    <stop offset="1" stop-color="#FFD31A"/>
+    <stop offset="0" stop-color="#3B0533"/>
+    <stop offset="0.55" stop-color="#8A2574"/>
+    <stop offset="1" stop-color="#01953F"/>
   </linearGradient>
   <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#1B2A6B"/>
-    <stop offset="0.45" stop-color="#6E5BD8"/>
+    <stop offset="0" stop-color="#3B0533"/>
+    <stop offset="0.45" stop-color="#DB349A"/>
     <stop offset="0.7" stop-color="#FFB35C"/>
     <stop offset="1" stop-color="#FFE7B0"/>
   </linearGradient>
@@ -49,15 +49,15 @@
   <filter id="tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
-<ellipse cx="500" cy="696" rx="420" ry="34" fill="#0A1030" opacity="0.28" filter="url(#soft)"/>
-<ellipse cx="500" cy="692" rx="361.2" ry="9" fill="#05070E" opacity="0.45" filter="url(#tight)"/>
+<ellipse cx="500" cy="696" rx="420" ry="34" fill="#2A0524" opacity="0.28" filter="url(#soft)"/>
+<ellipse cx="500" cy="692" rx="361.2" ry="9" fill="#0C0510" opacity="0.45" filter="url(#tight)"/>
 <g>
 <rect x="175" y="150" width="650" height="450" rx="20" fill="#8E959F"/>
 <rect x="180" y="155" width="640" height="440" rx="17" fill="#0C0E13"/>
 <rect x="204" y="180" width="592" height="390" rx="4" fill="url(#screen)"/>
-<path d="M204 470 C330 380 470 520 620 410 S760 340 796 360 L796 570 L204 570 Z" fill="#0A1030" opacity="0.55"/>
-<path d="M204 520 C360 450 520 560 796 440 L796 570 L204 570 Z" fill="#0A1030" opacity="0.6"/>
-<circle cx="640" cy="300" r="26" fill="#FFD31A"/>
+<path d="M204 470 C330 380 470 520 620 410 S760 340 796 360 L796 570 L204 570 Z" fill="#2A0524" opacity="0.55"/>
+<path d="M204 520 C360 450 520 560 796 440 L796 570 L204 570 Z" fill="#2A0524" opacity="0.6"/>
+<circle cx="640" cy="300" r="26" fill="#01953F"/>
 <rect x="204" y="180" width="592" height="390" rx="4" fill="url(#sheen)" opacity="0.22"/>
 <circle cx="500" cy="168" r="4" fill="#2B2F38"/>
 <path d="M150 600 L850 600 L930 664 L70 664 Z" fill="url(#bodyV)"/>

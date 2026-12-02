@@ -25,7 +25,7 @@ export function WhatsAppComposer() {
         window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
       }}
     >
-      <h2 className="display text-[2.4rem]">{dict.contact.formTitle}</h2>
+      <h2 className="display text-[1.49rem]">{dict.contact.formTitle}</h2>
       <div className="grid gap-2">
         <label htmlFor={tId} className="text-sm text-enamel/70">
           {dict.contact.topic}
@@ -53,7 +53,7 @@ export function WhatsAppComposer() {
         />
       </div>
       <p className="whitespace-pre-line rounded-[4px] border border-enamel/15 p-3 text-sm text-enamel/75">{message}</p>
-      <button type="submit" className="btn btn-signal w-fit">
+      <button type="submit" className="btn btn-leaf w-fit">
         <WhatsAppIcon className="size-5" />
         {dict.contact.send}
       </button>

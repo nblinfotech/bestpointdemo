@@ -1,6 +1,6 @@
 # Best Point Electronics Trading: showroom website
 
-A bilingual (English / Arabic RTL) Next.js website for Best Point Electronics Trading, Naif Road, Dubai. It works as an interactive showroom: browse, search and filter products, then send a WhatsApp enquiry with the product already filled in.
+A bilingual (English / Arabic RTL) Next.js website for Best Point Electronics Trading LLC, Sheikh Amna Building, Shop No. 1, opposite Al Hashemi Hotel, Al Sabkha Road, Deira, Dubai. It works as an interactive showroom: browse, search and filter products, then send a WhatsApp enquiry with the product already filled in.
 
 ## Run it
 
@@ -13,37 +13,44 @@ npm start
 
 Checks: `npm run typecheck`, `npm run lint`.
 
-Set `NEXT_PUBLIC_SITE_URL` to the live domain before deploying. It is used for canonical URLs, Open Graph, the sitemap and structured data.
+Set `NEXT_PUBLIC_SITE_URL` to the live domain before deploying. ## Theme: follows the Best Point company profile
 
-## Art direction: "Naif signboard"
+The look, fonts and content come from the company profile PDF (the Mustaqim partnership page is intentionally not used).
 
-| Token | Hex | Use |
+| Token | Hex | Source in the profile |
 | --- | --- | --- |
-| Enamel | `#EEF0EC` | Base, like appliance enamel |
-| Ink | `#0E1430` | Text and dark sections |
-| Cobalt | `#2440F0` | Signboards, Dubai street-sign blue |
-| Signal | `#FFD31A` | The "point": enquiry actions, hotspots |
-| Steel | `#69728A` | Secondary text |
+| Plum | `#8A2574` | Page backgrounds (Our products, Services, Why choose) |
+| Plum deep | `#70005C` | Dark swoosh band |
+| Magenta | `#DB349A` | Swoosh highlight |
+| Orchid | `#A71580` | The "b" of the logo |
+| Leaf | `#01953F` | The "p" of the logo; WhatsApp and enquiry buttons use `#017A34` for text contrast |
+| Ink | `#2E0A28` | Text and dark sections |
 
-- Type: **Big Shoulders Display** (signage-condensed headlines and wordmark), **Archivo** (text), **Readex Pro** (Arabic). Self-hosted with `next/font/local`.
-- Wordmark: the O of POINT is the yellow point. **This is a proposed identity, not an existing official logo.**
+- **Fonts**: **Poppins** for titles and headings (as in the profile), **Montserrat** for running text (open-licence match for the profile's Mont), **Readex Pro** for Arabic. Self-hosted via `next/font/local`.
+- **Logo**: the real "bp" mark, vector-traced from the profile (`public/brand/bp-mark.svg`, `src/components/ui/logo-paths.ts`), set with "Best point" in Poppins.
+- **Swoosh**: the profile's layered magenta/plum wave closes sections (`src/components/ui/Swoosh.tsx`).
+- **Photo**: the Dubai skyline from the profile cover is used on the About page (`public/brand/dubai-skyline.jpg`).
+
+### Content from the profile
+- Departments: laptops & desktops, printers, servers, POS systems, network products (with the profile's brand lists), plus the home appliance departments from the website brief.
+- Overview, About us, Services, Why choose Best Point, and Export markets (Middle East and Africa), in English and Arabic (`src/lib/i18n`, `src/data/company.ts`).
+- Address, phones, email and the LLC name from the profile's contact page (`src/config/site.ts`).
 
 ### Signature interactions
-- **Shop shutter**: first visit opens with a roller shutter going up; page changes drop and lift it (`IntroShutter`, `RouteShutter`).
-- **Find it by room**: an architectural section of an apartment that draws itself, with yellow points on each appliance (`RoomExplorer`).
-- **X-ray lens**: a lens over a laptop and printer reveals a blueprint with the specification drawn on (`TechLens`).
-- Category heroes each have their own idea. Washing machines: the drum turns as you scroll. Air conditioners: a thermostat cools the page down. Laptops: the lid opens with the title on screen. Printers: the page prints itself. Small appliances: a countertop line-up. Home appliances: an editorial index where the product follows the cursor.
-- The featured products scroll sideways in a pinned gallery, and the department panels open like an accordion.
+- Shop shutter page transitions in plum; room explorer with Office and Shop counter rooms; X-ray lens over laptop and printer; export markets as a Dubai departures board; server cabinet with working drive lights; POS receipt; animated network map.
+- Category heroes: washing drum turns on scroll, thermostat for air conditioners, laptop lid opens, printer prints the page, small-appliance countertop, editorial index for home appliances.
 
-Motion respects `prefers-reduced-motion`. Lenis smooth scrolling is turned off for reduced motion and touch.
+Motion respects `prefers-reduced-motion`.
+
+motion`. Lenis smooth scrolling is turned off for reduced motion and touch.
 
 ## Structure
 
 ```
 src/
-  app/[locale]/              routes: home, products, products/[slug], home-appliances,
-                             washing-machines, air-conditioners, laptops, printers,
-                             small-appliances, about, contact (+ sitemap, robots, icon)
+  app/[locale]/              routes: home, products, products/[slug], laptops, printers, servers,
+                             pos-systems, network-products, home-appliances, washing-machines,
+                             air-conditioners, small-appliances, about, contact (+ sitemap, robots, icon)
   components/
     layout/                  Header, MenuOverlay, SearchPalette, MobileDock, Footer, WhatsAppFloat
     home/                    Hero, CategoryAccordion, FeaturedShowcase, RoomExplorer, TechLens, StoreSection
@@ -59,7 +66,7 @@ scripts/generate-renders.ts  builds the demonstration product renders into publi
 
 ## Replacing demonstration products
 
-All 26 products in `src/data/products.ts` are **demonstration listings**. Model references start with `DEMO`, `verified: false`, `price: null`. They are labelled on the site as demo listings and never emitted as Product structured data.
+All 38 products in `src/data/products.ts` are **demonstration listings**. Model references start with `DEMO`, `verified: false`, `price: null`. They are labelled on the site as demo listings and never emitted as Product structured data.
 
 To add real stock:
 1. Edit or replace entries in `src/data/products.ts` (or swap `src/data/catalog.ts` for a CMS/API call; pages only use those functions).
@@ -69,7 +76,7 @@ To add real stock:
 Product images are currently generated SVG renders, not photographs. No photography or store images were available to this build.
 
 ## What is deliberately not on the site
-No opening hours, ratings, reviews, statistics, warranties, delivery policies or prices. Add them to `config/site.ts` and the dictionaries only once the store confirms them. There is no store photography yet; the store section is typographic until photos are supplied.
+No opening hours, ratings, reviews, statistics, warranties, delivery policies or prices. Add them only once the store confirms them. There is no photography of the shop itself yet.
 
 ## WhatsApp
 `https://wa.me/971565464941` with contextual messages, for example:

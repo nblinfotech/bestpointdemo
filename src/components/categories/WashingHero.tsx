@@ -35,7 +35,7 @@ export function WashingHero({ count }: { count: number }) {
   }
 
   return (
-    <section ref={root} data-theme="light" className="relative overflow-hidden bg-[#d6def8] pt-[calc(var(--header-h)+2rem)]">
+    <section ref={root} data-theme="light" className="relative overflow-hidden bg-[#F1E4EE] pt-[calc(var(--header-h)+2rem)]">
       <div className="shell relative z-10 grid min-h-[78svh] content-end gap-6 pb-12 md:pb-16">
         <p className="tabular text-sm text-ink/60">
           {count} {dict.common.products}
@@ -69,7 +69,7 @@ export function WashingHero({ count }: { count: number }) {
           {holes}
           <path d="M300 70 L322 120 L278 120 Z M530 300 L480 322 L480 278 Z M300 530 L278 480 L322 480 Z M70 300 L120 278 L120 322 Z" fill="#fff" opacity="0.1" />
         </g>
-        <path d="M300 420 Q380 400 470 430 L470 520 Q300 560 130 520 L130 430 Q220 440 300 420 Z" fill="#2440f0" opacity="0.35" />
+        <path d="M300 420 Q380 400 470 430 L470 520 Q300 560 130 520 L130 430 Q220 440 300 420 Z" fill="#8A2574" opacity="0.35" />
         <path d="M140 200 A190 190 0 0 1 340 108" stroke="#fff" strokeWidth="18" strokeLinecap="round" fill="none" opacity="0.25" />
       </svg>
     </section>

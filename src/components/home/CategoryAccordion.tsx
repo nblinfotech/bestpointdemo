@@ -8,18 +8,21 @@ import type { CategoryKey } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/components/layout/LocaleProvider";
 
-/** Each department keeps its own colour, like the boards along Naif Road. */
+/** Each department keeps its own colour, like the pages of the company profile. */
 const palette: Record<CategoryKey, { bg: string; fg: string; sub: string }> = {
-  washing: { bg: "bg-[#d6def8]", fg: "text-ink", sub: "text-ink/65" },
-  cooling: { bg: "bg-[#d3eef2]", fg: "text-ink", sub: "text-ink/65" },
+  laptops: { bg: "bg-plum-deep", fg: "text-white", sub: "text-white/75" },
+  printers: { bg: "bg-plum", fg: "text-white", sub: "text-white/75" },
+  servers: { bg: "bg-night", fg: "text-white", sub: "text-white/70" },
+  pos: { bg: "bg-orchid", fg: "text-white", sub: "text-white/75" },
+  network: { bg: "bg-[#5c0e4e]", fg: "text-white", sub: "text-white/75" },
+  washing: { bg: "bg-[#F1E4EE]", fg: "text-ink", sub: "text-ink/65" },
+  cooling: { bg: "bg-[#ECE5F3]", fg: "text-ink", sub: "text-ink/65" },
   large: { bg: "bg-plinth", fg: "text-ink", sub: "text-ink/65" },
-  small: { bg: "bg-[#f7e6a6]", fg: "text-ink", sub: "text-ink/65" },
-  laptops: { bg: "bg-ink", fg: "text-enamel", sub: "text-enamel/65" },
-  printers: { bg: "bg-[#1b2352]", fg: "text-enamel", sub: "text-enamel/65" },
-  electronics: { bg: "bg-cobalt", fg: "text-enamel", sub: "text-enamel/70" },
+  small: { bg: "bg-[#FBE3F0]", fg: "text-ink", sub: "text-ink/65" },
+  electronics: { bg: "bg-mist", fg: "text-ink", sub: "text-ink/65" },
 };
 
-const order: CategoryKey[] = ["washing", "cooling", "large", "small", "laptops", "printers", "electronics"];
+const order: CategoryKey[] = ["laptops", "printers", "servers", "pos", "network", "washing", "cooling", "large", "small", "electronics"];
 
 export function CategoryAccordion() {
   const { locale, dict } = useLocale();
@@ -61,12 +64,12 @@ export function CategoryAccordion() {
                   onClick={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   className={cn(
-                    "focus-cobalt flex w-full items-center justify-between gap-3 px-5 text-start md:absolute md:inset-0 md:flex-col md:items-center md:justify-end md:px-0 md:pb-6",
+                    "focus-plum flex w-full items-center justify-between gap-3 px-5 text-start md:absolute md:inset-0 md:flex-col md:items-center md:justify-end md:px-0 md:pb-6",
                     "h-[4.5rem] md:h-auto",
                     isActive && "md:pointer-events-none md:opacity-0",
                   )}
                 >
-                  <span className="display text-[2rem] md:rotate-180 md:whitespace-nowrap md:text-[clamp(2rem,2.8vw,2.8rem)] md:[writing-mode:vertical-rl]">
+                  <span className="display text-[1.35rem] md:rotate-180 md:whitespace-nowrap md:text-[clamp(1.24rem,1.74vw,1.74rem)] md:[writing-mode:vertical-rl]">
                     {c.name[locale]}
                   </span>
                   <span className={cn("tabular text-sm md:hidden", p.sub)}>{count}</span>
@@ -82,11 +85,11 @@ export function CategoryAccordion() {
                   <span className={cn("tabular text-sm", p.sub)}>
                     {count} {count === 1 ? dict.common.product : dict.common.products}
                   </span>
-                  <p className="display hidden text-[clamp(3rem,5.4vw,5.6rem)] md:block">{c.name[locale]}</p>
+                  <p className="display hidden text-[clamp(1.8rem,2.8vw,3rem)] md:block">{c.name[locale]}</p>
                   <p className={cn("max-w-[32ch] max-md:text-[0.95rem]", p.sub)}>{c.blurb[locale]}</p>
                   <Link
                     href={categoryHref(locale, c)}
-                    className={cn("btn w-fit", p.fg === "text-ink" ? "btn-ink" : "btn-signal")}
+                    className={cn("btn w-fit", p.fg === "text-ink" ? "btn-ink" : "btn-leaf")}
                   >
                     {dict.common.explore} {c.name[locale]}
                   </Link>

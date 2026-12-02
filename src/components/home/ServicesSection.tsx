@@ -1,0 +1,36 @@
+import { Headset, Lightbulb, Settings2, Wrench } from "lucide-react";
+import type { Dictionary } from "@/lib/i18n";
+import { Swoosh } from "@/components/ui/Swoosh";
+
+const icons = [Headset, Settings2, Wrench, Lightbulb];
+
+/** The four services from the company profile, on its plum "Services" page. */
+export function ServicesSection({ dict, id = "services" }: { dict: Dictionary; id?: string }) {
+  return (
+    <section id={id} data-theme="dark" aria-labelledby={`${id}-title`} className="relative overflow-hidden bg-plum text-white">
+      <div className="shell grid gap-12 pt-24 md:pt-32 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div>
+          <h2 id={`${id}-title`} className="display display-lg">
+            {dict.home.servicesTitle}
+          </h2>
+          <p className="lede mt-5 text-white/80">{dict.home.servicesIntro}</p>
+        </div>
+        <ul className="grid gap-px overflow-hidden rounded-[14px] bg-white/15 sm:grid-cols-2">
+          {dict.about.services.map((s, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={s.title} className="flex flex-col gap-4 bg-plum p-6 md:p-8">
+                <span className="grid size-12 place-items-center rounded-full bg-white text-plum">
+                  <Icon className="size-6" aria-hidden />
+                </span>
+                <h3 className="display text-[1.45rem]">{s.title}</h3>
+                <p className="text-white/80">{s.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <Swoosh className="mt-20" to="var(--color-night)" />
+    </section>
+  );
+}

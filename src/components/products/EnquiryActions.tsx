@@ -31,7 +31,7 @@ export function EnquiryActions({
         href={productWhatsappHref(locale, product)}
         target="_blank"
         rel="noopener noreferrer"
-        className={cn("btn btn-signal", size === "sm" && "min-h-11 px-4 text-[0.95rem]")}
+        className={cn("btn btn-leaf", size === "sm" && "min-h-11 px-4 text-[0.95rem]")}
       >
         <WhatsAppIcon className="size-5" />
         <span>{dict.common.enquireWhatsapp}</span>

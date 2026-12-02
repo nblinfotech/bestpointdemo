@@ -16,8 +16,8 @@
     <stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0.8" stop-color="#2440F0" stop-opacity="0"/>
-    <stop offset="1" stop-color="#2440F0" stop-opacity="0"/>
+    <stop offset="0.8" stop-color="#8A2574" stop-opacity="0"/>
+    <stop offset="1" stop-color="#8A2574" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#FAFBFC"/>
@@ -26,22 +26,22 @@
     <stop offset="1" stop-color="#5D636D"/>
   </linearGradient>
   <radialGradient id="glass" cx="0.38" cy="0.32" r="0.8">
-    <stop offset="0" stop-color="#3A4A78"/>
-    <stop offset="0.55" stop-color="#121A33"/>
-    <stop offset="1" stop-color="#05070E"/>
+    <stop offset="0" stop-color="#5B3F72"/>
+    <stop offset="0.55" stop-color="#1F0E2C"/>
+    <stop offset="1" stop-color="#0C0510"/>
   </radialGradient>
   <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#262A33"/>
     <stop offset="1" stop-color="#0A0C10"/>
   </linearGradient>
   <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#0E1A4A"/>
-    <stop offset="0.55" stop-color="#2440F0"/>
-    <stop offset="1" stop-color="#FFD31A"/>
+    <stop offset="0" stop-color="#3B0533"/>
+    <stop offset="0.55" stop-color="#8A2574"/>
+    <stop offset="1" stop-color="#01953F"/>
   </linearGradient>
   <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#1B2A6B"/>
-    <stop offset="0.45" stop-color="#6E5BD8"/>
+    <stop offset="0" stop-color="#3B0533"/>
+    <stop offset="0.45" stop-color="#DB349A"/>
     <stop offset="0.7" stop-color="#FFB35C"/>
     <stop offset="1" stop-color="#FFE7B0"/>
   </linearGradient>
@@ -55,7 +55,7 @@
 <rect x="300" y="226" width="400" height="646" rx="28" fill="url(#rim)"/>
 <rect x="300" y="226" width="400" height="36" rx="18" fill="url(#chrome)"/>
 <rect x="340" y="300" width="320" height="56" rx="12" fill="url(#dark)"/>
-<circle cx="380" cy="328" r="10" fill="#2440F0"/><circle cx="424" cy="328" r="10" fill="#3A3F4A"/><circle cx="468" cy="328" r="10" fill="#3A3F4A"/>
+<circle cx="380" cy="328" r="10" fill="#8A2574"/><circle cx="424" cy="328" r="10" fill="#3A3F4A"/><circle cx="468" cy="328" r="10" fill="#3A3F4A"/>
 <rect x="440" y="420" width="120" height="44" rx="10" fill="url(#chrome)"/>
 <rect x="450" y="462" width="100" height="26" rx="6" fill="#1A1D23"/>
 <rect x="250" y="466" width="210" height="22" rx="11" fill="#1A1D23"/>

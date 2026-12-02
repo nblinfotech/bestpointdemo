@@ -6,12 +6,20 @@
  */
 export const site = {
   name: "Best Point Electronics Trading",
+  legalName: "Best Point Electronics Trading LLC",
   shortName: "Best Point",
   nameAr: "بست بوينت لتجارة الإلكترونيات",
+  tagline: "Your trusted partner for all your technology needs",
+  taglineAr: "شريكك الموثوق لكل احتياجاتك التقنية",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  email: "bestpointelectronics17@gmail.com",
   address: {
-    street: "Naif Road",
-    streetAr: "شارع نايف",
+    building: "Sheikh Amna Building, Shop No. 1",
+    buildingAr: "بناية الشيخ آمنة، محل رقم 1",
+    landmark: "Opposite Al Hashemi Hotel",
+    landmarkAr: "مقابل فندق الهاشمي",
+    street: "Al Sabkha Road",
+    streetAr: "شارع السبخة",
     area: "Deira",
     areaAr: "ديرة",
     city: "Dubai",
@@ -34,11 +42,11 @@ export const site = {
   },
   maps: {
     directions:
-      "https://www.google.com/maps/dir/?api=1&destination=Best+Point+Electronics+Trading%2C+Naif+Road%2C+Dubai",
+      "https://www.google.com/maps/dir/?api=1&destination=Best+Point+Electronics+Trading%2C+Sheikh+Amna+Building%2C+Al+Sabkha+Road%2C+Deira%2C+Dubai",
     search:
-      "https://www.google.com/maps/search/?api=1&query=Best+Point+Electronics+Trading%2C+Naif+Road%2C+Dubai",
+      "https://www.google.com/maps/search/?api=1&query=Best+Point+Electronics+Trading%2C+Al+Sabkha+Road%2C+Deira%2C+Dubai",
     embed:
-      "https://maps.google.com/maps?q=Best%20Point%20Electronics%20Trading%2C%20Naif%20Road%2C%20Dubai&z=16&output=embed",
+      "https://maps.google.com/maps?q=Al%20Hashemi%20Hotel%2C%20Al%20Sabkha%20Road%2C%20Deira%2C%20Dubai&z=17&output=embed",
   },
   reference: "https://www.uaeshops.com/best-point-electronics-trading",
 } as const;

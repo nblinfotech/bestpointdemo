@@ -92,7 +92,7 @@ export function Hero() {
       <div ref={stage} className="relative flex flex-1 flex-col justify-center max-lg:justify-start max-lg:pt-6">
         <h1
           id="hero-title"
-          className="display shell relative z-10 w-full text-[clamp(3.6rem,15.5vw,15.5rem)] text-ink lg:text-[clamp(4rem,13.2vw,15.5rem)] rtl:text-[clamp(3rem,10vw,11rem)]"
+          className="display shell relative z-10 w-full text-[clamp(2.6rem,11.5vw,9rem)] text-ink lg:text-[clamp(3.5rem,8.4vw,10rem)] rtl:text-[clamp(2.6rem,8vw,8rem)]"
         >
           <span data-hero-line="0" className="relative z-10 block overflow-hidden pb-[0.04em]">
             <span className="block">{lines[0]}</span>
@@ -101,7 +101,7 @@ export function Hero() {
             <span className="block">{lines[1]}</span>
           </span>
           <span data-hero-line="2" className="relative z-30 block overflow-hidden pb-[0.04em]">
-            <span className="type-outline-ink block max-lg:text-[0.74em]">{lines[2]}</span>
+            <span className="type-outline-ink block max-lg:text-[0.8em]">{lines[2]}</span>
           </span>
         </h1>
 
@@ -109,10 +109,9 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none relative h-[86vw] max-h-[30rem] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
           <div
             data-hero-board
-            className="absolute -z-10 bg-cobalt max-lg:start-[16%] max-lg:end-0 max-lg:bottom-[8%] max-lg:top-[10%] lg:bottom-0 lg:start-[17%] lg:top-[46%] lg:w-[27%] rtl:lg:start-[40%]"
+            className="absolute -z-10 bg-plum max-lg:start-[16%] max-lg:end-0 max-lg:bottom-[8%] max-lg:top-[10%] lg:bottom-0 lg:start-[17%] lg:top-[46%] lg:w-[27%] rtl:lg:start-[40%]"
           >
             <span className="absolute inset-x-0 top-[12%] h-px bg-enamel/25" />
-            <span className="absolute bottom-[8%] end-[8%] text-[0.8rem] text-enamel/75 max-lg:top-[6%] max-lg:bottom-auto max-lg:start-[6%] max-lg:end-auto">{dict.nav.store}</span>
           </div>
           <div data-depth="ac" className="absolute end-[3%] top-[-3%] z-20 w-[27%] max-lg:end-[-6%] max-lg:top-[-6%] max-lg:w-[64%]">
             <div data-hero-product style={depth(-26)} className="will-change-transform">
@@ -139,12 +138,12 @@ export function Hero() {
         data-hero-foot
         className="shell relative z-50 grid gap-6 pb-24 pt-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pb-10"
       >
-        <p className="lede max-w-[34ch] text-ink/85">{dict.home.heroIntro}</p>
+        <p className="lede max-w-[38ch] text-ink/85">{dict.home.heroIntro}</p>
         <div className="flex flex-wrap gap-2">
           <MagneticLink href={`/${locale}/products`} className="btn-ink">
             {dict.home.heroExplore}
           </MagneticLink>
-          <MagneticLink href={whatsappLink(generalEnquiryMessage(locale))} className="btn-signal">
+          <MagneticLink href={whatsappLink(generalEnquiryMessage(locale))} className="btn-leaf">
             <WhatsAppIcon className="size-5" />
             <span>{dict.home.heroWhatsapp}</span>
           </MagneticLink>

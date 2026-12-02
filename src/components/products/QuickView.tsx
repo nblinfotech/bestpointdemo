@@ -80,7 +80,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
             <button
               type="button"
               onClick={onClose}
-              className="focus-cobalt absolute end-3 top-3 z-10 grid size-11 place-items-center rounded-[4px] bg-enamel hover:bg-plinth"
+              className="focus-plum absolute end-3 top-3 z-10 grid size-11 place-items-center rounded-[4px] bg-enamel hover:bg-plinth"
               aria-label={dict.common.close}
             >
               <X className="size-5" aria-hidden />
@@ -101,7 +101,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
                     onClick={() => setImg(i)}
                     aria-label={im.alt[locale]}
                     aria-pressed={i === img}
-                    className={cn("focus-cobalt relative size-16 rounded-[4px] bg-enamel", i === img && "ring-2 ring-cobalt")}
+                    className={cn("focus-plum relative size-16 rounded-[4px] bg-enamel", i === img && "ring-2 ring-plum")}
                   >
                     <Image src={im.src} alt="" fill unoptimized={im.src.endsWith(".svg")} sizes="64px" className="object-contain p-1" />
                   </button>
@@ -112,7 +112,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
               <p className="text-sm text-steel">
                 {product.brand}, {getCategory(product.category).name[locale]}
               </p>
-              <h2 id="qv-title" className="display text-[clamp(2.4rem,4vw,3.6rem)]">
+              <h2 id="qv-title" className="display text-[clamp(1.49rem,2.48vw,2.23rem)]">
                 {product.name[locale]}
               </h2>
               <p className="text-ink/80">{product.description[locale]}</p>
@@ -123,7 +123,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
               </p>
               {!product.verified && <p className="rounded-[4px] bg-plinth p-3 text-sm text-ink/70">{dict.common.demoNote}</p>}
               <EnquiryActions product={product} size="sm" />
-              <Link href={productHref(locale, product)} className="link-draw w-fit font-semibold text-cobalt">
+              <Link href={productHref(locale, product)} className="link-draw w-fit font-semibold text-plum">
                 {dict.common.viewDetails}
               </Link>
             </div>

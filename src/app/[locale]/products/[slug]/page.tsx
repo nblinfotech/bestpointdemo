@@ -42,13 +42,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 const tint: Record<string, string> = {
-  washing: "bg-[#dfe5f8]",
-  cooling: "bg-[#dcf0f3]",
+  washing: "bg-[#F1E4EE]",
+  cooling: "bg-[#ECE5F3]",
   large: "bg-plinth",
-  small: "bg-[#f6ebc4]",
-  laptops: "bg-[#d9dce6]",
-  printers: "bg-[#dfe1ea]",
-  electronics: "bg-[#dfe3f6]",
+  small: "bg-[#FBE3F0]",
+  laptops: "bg-[#EFE6EE]",
+  printers: "bg-[#EFE6EE]",
+  electronics: "bg-[#EFE6EE]",
+  servers: "bg-[#EFE6EE]",
+  pos: "bg-[#FBE3F0]",
+  network: "bg-[#ECE5F3]",
 };
 
 /** Product schema only for verified inventory: demo listings never emit it. */
@@ -93,7 +96,7 @@ export default async function ProductPage({ params }: { params: Params }) {
 
       <section data-theme="light" className="relative overflow-hidden pt-[calc(var(--header-h)+1.5rem)]">
         {/* Launch-style backdrop: the brand set as a sign behind the product */}
-        <p aria-hidden className="display pointer-events-none absolute -top-[0.06em] start-0 select-none whitespace-nowrap text-[30vw] leading-none text-ink/[0.045]">
+        <p aria-hidden className="display pointer-events-none absolute -top-[0.06em] start-0 select-none whitespace-nowrap text-[18.6vw] leading-none text-ink/[0.045]">
           {p.brand}
         </p>
 
@@ -124,7 +127,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             <p className="text-steel">
               {p.brand}, {cat.name[locale]}
             </p>
-            <h1 className="display mt-2 text-[clamp(3rem,6.4vw,6.5rem)]">{p.name[locale]}</h1>
+            <h1 className="display mt-2 text-[clamp(1.86rem,3.97vw,4.03rem)]">{p.name[locale]}</h1>
             <p className="lede mt-4 text-ink/80">{p.tagline[locale]}</p>
 
             <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] bg-[var(--line)]">
@@ -136,9 +139,9 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <dt className="text-sm text-steel">{dict.common.model}</dt>
                 <dd className="tabular font-semibold">{p.model}</dd>
               </div>
-              <div className="col-span-2 bg-signal p-4">
-                <dt className="text-sm text-ink/70">{dict.product.priceLabel}</dt>
-                <dd className="display text-[2rem]">{p.price !== null ? `AED ${p.price.toLocaleString("en-AE")}` : dict.common.enquirePrice}</dd>
+              <div className="col-span-2 bg-plum p-4 text-white">
+                <dt className="text-sm text-white/75">{dict.product.priceLabel}</dt>
+                <dd className="display text-[1.24rem]">{p.price !== null ? `AED ${p.price.toLocaleString("en-AE")}` : dict.common.enquirePrice}</dd>
               </div>
             </dl>
 
@@ -152,7 +155,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               </a>
             </div>
 
-            {!p.verified && <p className="mt-8 border-s-4 border-signal ps-4 text-sm text-ink/70">{dict.common.demoNote}</p>}
+            {!p.verified && <p className="mt-8 border-s-4 border-leaf ps-4 text-sm text-ink/70">{dict.common.demoNote}</p>}
           </div>
         </div>
       </section>
@@ -164,7 +167,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </h2>
           <ul className="mt-6 grid gap-px overflow-hidden rounded-[4px] bg-enamel/15 md:grid-cols-3">
             {p.highlights[locale].map((h) => (
-              <li key={h} className="display flex min-h-44 items-end bg-ink p-6 text-[clamp(2rem,3.4vw,3.4rem)] md:min-h-64">
+              <li key={h} className="display flex min-h-44 items-end bg-ink p-6 text-[clamp(1.24rem,2.11vw,2.11rem)] md:min-h-64">
                 {h}
               </li>
             ))}

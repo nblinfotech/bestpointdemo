@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: dict.nav.contact,
     description:
       locale === "ar"
-        ? "اتصل ببست بوينت لتجارة الإلكترونيات في شارع نايف، دبي: هاتف +971 4 228 2635، جوال وواتساب +971 56 546 4941."
-        : "Contact Best Point Electronics Trading on Naif Road, Dubai: telephone +971 4 228 2635, mobile and WhatsApp +971 56 546 4941.",
+        ? "اتصل ببست بوينت لتجارة الإلكترونيات في شارع السبخة، دبي: هاتف +971 4 228 2635، جوال وواتساب +971 56 546 4941."
+        : "Contact Best Point Electronics Trading on Al Sabkha Road, Deira, Dubai: telephone +971 4 228 2635, mobile and WhatsApp +971 56 546 4941, email bestpointelectronics17@gmail.com.",
   });
 }
 
@@ -28,6 +28,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     { label: dict.contact.telephone, value: site.phone.display, href: site.phone.href },
     { label: dict.contact.mobile, value: site.mobile.display, href: site.mobile.href },
     { label: dict.contact.whatsapp, value: site.whatsapp.display, href: whatsappLink(generalEnquiryMessage(locale)), external: true },
+    { label: dict.contact.email, value: site.email, href: `mailto:${site.email}`, small: true },
   ];
   return (
     <>
@@ -46,7 +47,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                     <a
                       href={l.href}
                       {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="display link-draw text-[clamp(2.2rem,5vw,4.2rem)] [font-family:var(--font-display)]"
+                      className={`display link-draw ${"small" in l ? "break-all text-[clamp(1.05rem,1.8vw,1.5rem)]" : "text-[clamp(1.6rem,3.1vw,2.6rem)]"}`}
                     >
                       <span className="ltr-num tabular">{l.value}</span>
                     </a>
@@ -57,9 +58,11 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <dt className="text-steel">{dict.contact.address}</dt>
                 <dd>
                   <address className="not-italic">
-                    <span className="display block text-[clamp(2.2rem,5vw,4.2rem)]">{ar ? site.address.streetAr : site.address.street}</span>
+                    <span className="display block text-[clamp(1.6rem,3.1vw,2.6rem)]">{ar ? site.address.streetAr : site.address.street}</span>
                     <span className="mt-1 block text-ink/75">
-                      {ar ? `${site.address.areaAr}، ${site.address.cityAr}، ${site.address.countryNameAr}` : `${site.address.area}, ${site.address.city}, ${site.address.countryName}`}
+                      {ar
+                        ? `${site.address.buildingAr}، ${site.address.landmarkAr}، ${site.address.areaAr}، ${site.address.cityAr}، ${site.address.countryNameAr}`
+                        : `${site.address.building}, ${site.address.landmark}, ${site.address.area}, ${site.address.city}, ${site.address.countryName}`}
                     </span>
                   </address>
                   <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-5">
@@ -73,7 +76,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <WhatsAppComposer />
         </div>
       </section>
-      <section data-theme="dark" className="bg-cobalt p-[var(--gutter)]" aria-label={dict.contact.mapTitle}>
+      <section data-theme="dark" className="bg-plum p-[var(--gutter)]" aria-label={dict.contact.mapTitle}>
         <MapEmbed title={dict.contact.mapTitle} className="h-[60vh]" />
       </section>
     </>

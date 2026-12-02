@@ -13,7 +13,7 @@ export function MobileDock() {
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-3 bottom-3 z-[60] flex overflow-hidden rounded-[6px] bg-ink text-enamel shadow-[0_18px_40px_-12px_rgb(7_11_31/0.55)] md:hidden"
+      className="fixed inset-x-3 bottom-3 z-[60] flex overflow-hidden rounded-[6px] bg-ink text-enamel shadow-[0_18px_40px_-12px_rgb(42_5_36/0.55)] md:hidden"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <button type="button" onClick={openSearch} className={item}>
@@ -28,7 +28,7 @@ export function MobileDock() {
         href={whatsappLink(generalEnquiryMessage(locale))}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${item} bg-signal text-ink`}
+        className={`${item} bg-leaf-deep text-white`}
       >
         <WhatsAppIcon className="size-5" />
         {dict.nav.whatsapp}

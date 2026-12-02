@@ -100,7 +100,7 @@ export function ProductGallery({ images, tint }: { images: ProductImage[]; tint:
             e.stopPropagation();
             setBox(true);
           }}
-          className="focus-cobalt absolute end-3 top-3 grid size-11 place-items-center rounded-[4px] bg-enamel/90 text-ink"
+          className="focus-plum absolute end-3 top-3 grid size-11 place-items-center rounded-[4px] bg-enamel/90 text-ink"
           aria-label={dict.product.zoom}
         >
           <Maximize2 className="size-4" aria-hidden />
@@ -120,16 +120,16 @@ export function ProductGallery({ images, tint }: { images: ProductImage[]; tint:
             onClick={() => setI(k)}
             aria-label={im.alt[locale]}
             aria-current={k === i}
-            className={cn("focus-cobalt relative size-20 overflow-hidden rounded-[4px] transition-[box-shadow]", tint, k === i ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "opacity-70 hover:opacity-100")}
+            className={cn("focus-plum relative size-20 overflow-hidden rounded-[4px] transition-[box-shadow]", tint, k === i ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "opacity-70 hover:opacity-100")}
           >
             <Image src={im.src} alt="" fill unoptimized={im.src.endsWith(".svg")} sizes="80px" className="object-contain p-1.5" />
           </button>
         ))}
         <div className="ms-auto flex gap-1.5">
-          <button type="button" onClick={() => go(-1)} aria-label={dict.common.previous} className="focus-cobalt grid size-11 place-items-center rounded-[4px] bg-plinth hover:bg-mist">
+          <button type="button" onClick={() => go(-1)} aria-label={dict.common.previous} className="focus-plum grid size-11 place-items-center rounded-[4px] bg-plinth hover:bg-mist">
             <ChevronLeft className="size-5 rtl:rotate-180" aria-hidden />
           </button>
-          <button type="button" onClick={() => go(1)} aria-label={dict.common.next} className="focus-cobalt grid size-11 place-items-center rounded-[4px] bg-plinth hover:bg-mist">
+          <button type="button" onClick={() => go(1)} aria-label={dict.common.next} className="focus-plum grid size-11 place-items-center rounded-[4px] bg-plinth hover:bg-mist">
             <ChevronRight className="size-5 rtl:rotate-180" aria-hidden />
           </button>
         </div>

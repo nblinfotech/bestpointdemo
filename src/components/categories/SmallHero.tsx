@@ -10,7 +10,7 @@ export function SmallHero({ count }: { count: number }) {
   const { locale, dict } = useLocale();
   const items = getProductsByCategory("small");
   return (
-    <section data-theme="light" className="relative overflow-hidden bg-[#f6e7a6] pt-[calc(var(--header-h)+2.5rem)]">
+    <section data-theme="light" className="relative overflow-hidden bg-[#FBE3F0] pt-[calc(var(--header-h)+2.5rem)]">
       <div className="shell">
         <p className="tabular text-sm text-ink/60">
           {count} {dict.common.products}
@@ -38,8 +38,8 @@ export function SmallHero({ count }: { count: number }) {
             </li>
           ))}
         </ul>
-        <div aria-hidden className="h-5 bg-[#c9a94a]" />
-        <div aria-hidden className="h-10 bg-[#e8d48a]" />
+        <div aria-hidden className="h-5 bg-[#B4467F]" />
+        <div aria-hidden className="h-10 bg-[#F3D2E6]" />
       </div>
     </section>
   );

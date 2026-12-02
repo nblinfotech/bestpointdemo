@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="0.25">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.45" stop-color="#E8EBE7"/>
+    <stop offset="1" stop-color="#C3C8C3"/>
+  </linearGradient>
+  <linearGradient id="bodyV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.6" stop-color="#E8EBE7"/>
+    <stop offset="1" stop-color="#C3C8C3"/>
+  </linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0.8" stop-color="#8A2574" stop-opacity="0"/>
+    <stop offset="1" stop-color="#8A2574" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FAFBFC"/>
+    <stop offset="0.35" stop-color="#9BA2AC"/>
+    <stop offset="0.55" stop-color="#EEF0F3"/>
+    <stop offset="1" stop-color="#5D636D"/>
+  </linearGradient>
+  <radialGradient id="glass" cx="0.38" cy="0.32" r="0.8">
+    <stop offset="0" stop-color="#5B3F72"/>
+    <stop offset="0.55" stop-color="#1F0E2C"/>
+    <stop offset="1" stop-color="#0C0510"/>
+  </radialGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#262A33"/>
+    <stop offset="1" stop-color="#0A0C10"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3B0533"/>
+    <stop offset="0.55" stop-color="#8A2574"/>
+    <stop offset="1" stop-color="#01953F"/>
+  </linearGradient>
+  <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3B0533"/>
+    <stop offset="0.45" stop-color="#DB349A"/>
+    <stop offset="0.7" stop-color="#FFB35C"/>
+    <stop offset="1" stop-color="#FFE7B0"/>
+  </linearGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<ellipse cx="500" cy="798" rx="260" ry="34" fill="#2A0524" opacity="0.28" filter="url(#soft)"/>
+<ellipse cx="500" cy="794" rx="223.6" ry="9" fill="#0C0510" opacity="0.45" filter="url(#tight)"/>
+<g>
+<path d="M470 600 L530 600 L548 768 L452 768 Z" fill="url(#bodyV)"/>
+<rect x="340" y="760" width="320" height="32" rx="14" fill="url(#body)"/>
+<rect x="160" y="140" width="680" height="470" rx="18" fill="#C3C8C3"/>
+<rect x="166" y="146" width="668" height="400" rx="14" fill="#0C0510"/>
+<rect x="186" y="166" width="628" height="362" rx="3" fill="url(#screen)"/>
+<path d="M186 440 C320 360 460 500 620 390 S780 330 814 350 L814 528 L186 528 Z" fill="#2A0524" opacity="0.5"/>
+<circle cx="660" cy="270" r="28" fill="#01953F"/>
+<rect x="166" y="546" width="668" height="64" rx="0" fill="url(#body)"/>
+<rect x="166" y="546" width="668" height="64" fill="url(#rim)"/>
+<rect x="470" y="570" width="60" height="6" rx="3" fill="#A9AFA9"/>
+<rect x="186" y="166" width="628" height="362" fill="url(#sheen)" opacity="0.18"/></g>
+</svg>

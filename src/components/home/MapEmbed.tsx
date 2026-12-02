@@ -15,7 +15,7 @@ export function MapEmbed({ title, className = "" }: { title: string; className?:
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`relative min-h-80 overflow-hidden rounded-[4px] bg-[#1b2c9c] ${className}`}>
+    <div ref={ref} className={`relative min-h-80 overflow-hidden bg-plum-deep ${className}`}>
       {load && (
         <iframe
           title={title}
@@ -26,7 +26,7 @@ export function MapEmbed({ title, className = "" }: { title: string; className?:
           allowFullScreen
         />
       )}
-      <span aria-hidden className="pointer-events-none absolute inset-0 bg-cobalt mix-blend-screen opacity-30" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-plum mix-blend-screen opacity-20" />
     </div>
   );
 }

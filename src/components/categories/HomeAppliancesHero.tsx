@@ -46,7 +46,7 @@ export function HomeAppliancesHero({ count }: { count: number }) {
                   onPointerLeave={() => setHover(null)}
                   className="group grid grid-cols-[1fr_auto] items-center gap-4 py-4 md:grid-cols-[1fr_1fr_auto] md:py-5"
                 >
-                  <span className="display text-[clamp(2.4rem,6vw,5.8rem)] transition-[color,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:text-cobalt rtl:group-hover:-translate-x-4">
+                  <span className="display text-[clamp(1.49rem,3.72vw,3.6rem)] transition-[color,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-4 group-hover:text-plum rtl:group-hover:-translate-x-4">
                     {c.name[locale]}
                   </span>
                   <span className="hidden max-w-[34ch] text-ink/70 md:block">{c.blurb[locale]}</span>
