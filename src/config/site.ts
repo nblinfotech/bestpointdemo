@@ -46,7 +46,7 @@ export const site = {
     search:
       "https://www.google.com/maps/search/?api=1&query=Best+Point+Electronics+Trading%2C+Al+Sabkha+Road%2C+Deira%2C+Dubai",
     embed:
-      "https://maps.google.com/maps?q=Al%20Hashemi%20Hotel%2C%20Al%20Sabkha%20Road%2C%20Deira%2C%20Dubai&z=17&output=embed",
+      "https://maps.google.com/maps?q=Best%20Point%20Electronics%20Trading%2C%20Sheikh%20Amna%20Building%2C%20Al%20Sabkha%20Road%2C%20Deira%2C%20Dubai&z=17&output=embed",
   },
   reference: "https://www.uaeshops.com/best-point-electronics-trading",
 } as const;
