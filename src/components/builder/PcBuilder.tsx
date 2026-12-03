@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useId, useMemo, useState } from "react";
-import { Check, RotateCcw } from "lucide-react";
+import { Check, Plus, RotateCcw } from "lucide-react";
 import { whatsappLink } from "@/config/site";
 import { builderGroups, defaultBuild } from "@/data/pcBuilder";
-import { renderSrc } from "@/data/catalog";
+import { BuildPreview } from "./BuildPreview";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
@@ -46,7 +45,6 @@ export function PcBuilder() {
     b.closing,
   ].join("\n");
 
-  const white = build.case?.includes("white-rgb");
 
   return (
     <div className="shell grid gap-10 pb-24 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
@@ -122,15 +120,32 @@ export function PcBuilder() {
 
       <aside aria-labelledby="build-summary" className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
         <div className="overflow-hidden rounded-[10px] bg-night text-enamel">
-          <div className="relative aspect-[4/3] bg-[radial-gradient(circle_at_50%_60%,rgb(36_64_240/0.55),transparent_70%)]">
-            <Image
-              src={renderSrc("best-point-custom-gaming-pc")}
-              alt=""
-              fill
-              unoptimized
-              sizes="24rem"
-              className={cn("object-contain p-4 transition-[filter] duration-500", white && "invert-[0.9] hue-rotate-180")}
-            />
+          <div className="relative aspect-[8/5] px-3 pt-4">
+            <BuildPreview build={build} />
+          </div>
+          {/* Quick toggles for the desk items shown in the preview */}
+          <div className="flex flex-wrap gap-1.5 px-6 pt-2">
+            {builderGroups
+              .find((g) => g.key === "extras")!
+              .options.filter((o) => ["monitor", "keyboard", "headset", "wifi"].includes(o.id))
+              .map((o) => {
+                const on = build.extras?.includes(o.id) ?? false;
+                return (
+                  <button
+                    key={o.id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => choose("extras", o.id, true)}
+                    className={cn(
+                      "flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors",
+                      on ? "bg-signal text-ink" : "bg-enamel/10 text-enamel/80 hover:bg-enamel/20",
+                    )}
+                  >
+                    {on ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : <Plus className="size-3.5" aria-hidden />}
+                    {o.label[locale]}
+                  </button>
+                );
+              })}
           </div>
           <div className="grid gap-5 p-6">
             <h2 id="build-summary" className="display text-[1.6rem]">

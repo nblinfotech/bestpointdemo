@@ -475,3 +475,16 @@ html[data-reveals] [data-reveal="rise"][data-revealed] {
     transform: none;
   }
 }
+
+/* Builder preview fans */
+@keyframes fan-spin {
+  to { rotate: 360deg; }
+}
+.fan-spin {
+  animation-name: fan-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fan-spin { animation: none; }
+}
