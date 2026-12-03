@@ -76,6 +76,11 @@ function defs(p: Pal, accent: string, view: View) {
     <stop offset="0.7" stop-color="#FFB35C"/>
     <stop offset="1" stop-color="#FFE7B0"/>
   </linearGradient>
+  <linearGradient id="rgb" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2440F0"/>
+    <stop offset="0.5" stop-color="#3FD0FF"/>
+    <stop offset="1" stop-color="#FFD31A"/>
+  </linearGradient>
   <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
   <filter id="tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
@@ -302,22 +307,98 @@ ${Array.from({ length: 24 }, (_, i) => { const c = i % 12, r = Math.floor(i / 12
 <ellipse cx="500" cy="500" rx="56" ry="15" fill="none" stroke="${accent}" stroke-width="16" opacity="0.15"/>
 <ellipse cx="430" cy="474" rx="170" ry="22" fill="#fff" opacity="0.5"/>`,
       };
-    case "tv":
+    case "gaming-pc":
       return {
-        floor: 742,
-        shadowW: 330,
-        detail: [560, 160, 380, 380],
+        floor: 880,
+        shadowW: 260,
+        detail: [300, 160, 420, 420],
         svg: `
-<path d="M260 680 L230 742 L290 742 L300 680 Z" fill="${p.lo}"/><path d="M740 680 L770 742 L710 742 L700 680 Z" fill="${p.lo}"/>
-<rect x="55" y="160" width="890" height="525" rx="10" fill="${p.edge}"/>
-<rect x="62" y="167" width="876" height="511" rx="6" fill="#06070A"/>
-<rect x="70" y="175" width="860" height="495" fill="url(#dune)"/>
-<circle cx="640" cy="420" r="46" fill="#FFF1C9" opacity="0.95"/>
-<path d="M70 520 C230 440 380 470 520 520 S800 560 930 470 L930 670 L70 670 Z" fill="#C46A2F" opacity="0.9"/>
-<path d="M70 590 C260 520 420 600 600 560 S850 520 930 580 L930 670 L70 670 Z" fill="#7A3A1E"/>
-<path d="M70 640 C300 610 600 660 930 620 L930 670 L70 670 Z" fill="#3D1C12"/>
-<path d="M70 175 L520 175 L300 670 L70 670 Z" fill="#fff" opacity="0.05"/>
-<rect x="470" y="680" width="60" height="5" rx="2" fill="${accent}" opacity="0.8"/>`,
+<rect x="318" y="862" width="60" height="18" rx="6" fill="#05070F"/><rect x="622" y="862" width="60" height="18" rx="6" fill="#05070F"/>
+<rect x="300" y="150" width="400" height="716" rx="20" fill="url(#body)"/>
+<rect x="300" y="150" width="400" height="716" rx="20" fill="url(#rim)"/>
+<rect x="326" y="176" width="348" height="664" rx="12" fill="url(#glass)"/>
+<rect x="352" y="188" width="296" height="22" rx="11" fill="#05070F" opacity="0.6"/>
+<circle cx="620" cy="199" r="6" fill="${accent}"/>
+${[0, 1, 2].map((i) => {
+  const cy = 330 + i * 205;
+  return `<circle cx="500" cy="${cy}" r="86" fill="none" stroke="url(#rgb)" stroke-width="12" filter="url(#glow)" opacity="0.9"/>
+<circle cx="500" cy="${cy}" r="86" fill="none" stroke="url(#rgb)" stroke-width="7"/>
+<circle cx="500" cy="${cy}" r="74" fill="#070912"/>
+${[0, 1, 2, 3, 4, 5, 6].map((b) => `<path d="M500 ${cy} q${Math.round(40 * Math.cos(b))} ${Math.round(-12 + 30 * Math.sin(b))} ${Math.round(62 * Math.cos(b * 0.9))} ${Math.round(62 * Math.sin(b * 0.9))}" stroke="#2A3150" stroke-width="12" stroke-linecap="round" fill="none"/>`).join("")}
+<circle cx="500" cy="${cy}" r="18" fill="#1A1F33"/><circle cx="500" cy="${cy}" r="6" fill="${accent}"/>`;
+}).join("")}
+<rect x="326" y="176" width="348" height="664" rx="12" fill="url(#sheen)" opacity="0.16"/>
+${sheenStrip(306, 220, 14, 560, 7)}`,
+      };
+    case "gaming-laptop":
+      return {
+        floor: 690,
+        shadowW: 430,
+        detail: [470, 150, 400, 400],
+        svg: `
+<rect x="170" y="150" width="660" height="450" rx="16" fill="${p.lo}"/>
+<path d="M170 560 L200 600 L800 600 L830 560 Z" fill="${p.edge}"/>
+<rect x="176" y="156" width="648" height="438" rx="13" fill="#05070F"/>
+<rect x="198" y="176" width="604" height="396" rx="3" fill="#070b1f"/>
+<path d="M198 470 L340 330 L430 420 L560 260 L700 400 L802 300 L802 572 L198 572 Z" fill="#121a45"/>
+<path d="M198 520 L330 430 L470 500 L620 390 L802 470 L802 572 L198 572 Z" fill="#1529b8" opacity="0.85"/>
+<path d="M198 572 L802 572 L802 548 C620 520 380 560 198 540 Z" fill="${accent}" opacity="0.9"/>
+<circle cx="660" cy="250" r="22" fill="#ffd31a"/>
+<rect x="198" y="176" width="604" height="396" rx="3" fill="url(#sheen)" opacity="0.16"/>
+<path d="M140 600 L860 600 L940 668 L60 668 Z" fill="url(#bodyV)"/>
+<path d="M140 600 L860 600 L940 668 L60 668 Z" fill="url(#rim)"/>
+${Array.from({ length: 4 }, (_, r) => `<path d="M${182 - r * 18} ${609 + r * 13} L${818 + r * 18} ${609 + r * 13}" stroke="url(#rgb)" stroke-width="8" stroke-dasharray="32 6" opacity="0.9"/>`).join("")}
+<rect x="54" y="668" width="892" height="20" rx="10" fill="${p.lo}"/>
+<rect x="60" y="680" width="880" height="4" rx="2" fill="url(#rgb)" opacity="0.8"/>`,
+      };
+    case "drone": {
+      const prop = (cx: number, cy: number, rx: number) =>
+        `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${Math.round(rx * 0.13)}" fill="${p.mid}" opacity="0.22"/>
+<path d="M${cx - rx * 0.92} ${cy + 3} L${cx + rx * 0.92} ${cy - 3}" stroke="${p.edge}" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+<path d="M${cx - rx * 0.5} ${cy - 9} L${cx + rx * 0.5} ${cy + 9}" stroke="${p.edge}" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+<circle cx="${cx}" cy="${cy}" r="9" fill="${p.lo}"/>`;
+      const motor = (cx: number, top: number, w: number, h: number) =>
+        `<rect x="${cx - w / 2}" y="${top}" width="${w}" height="${h}" rx="${w / 3}" fill="url(#bodyV)"/><rect x="${cx - w / 2}" y="${top + h * 0.55}" width="${w}" height="${h * 0.18}" fill="${accent}" opacity="0.7"/>`;
+      return {
+        floor: 560,
+        shadowW: 300,
+        floating: true,
+        detail: [330, 330, 340, 340],
+        svg: `
+<path d="M470 420 L305 365" stroke="${p.lo}" stroke-width="26" stroke-linecap="round"/>
+<path d="M530 420 L695 365" stroke="${p.lo}" stroke-width="26" stroke-linecap="round"/>
+${motor(300, 342, 40, 40)}${motor(700, 342, 40, 40)}
+${prop(300, 340, 112)}${prop(700, 340, 112)}
+<path d="M392 408 Q500 352 608 408 L648 470 Q500 528 352 470 Z" fill="url(#body)"/>
+<path d="M392 408 Q500 352 608 408 L648 470 Q500 528 352 470 Z" fill="url(#rim)"/>
+<path d="M420 404 Q500 372 580 404" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.35"/>
+<ellipse cx="462" cy="452" rx="16" ry="10" fill="#05070F"/><ellipse cx="538" cy="452" rx="16" ry="10" fill="#05070F"/>
+<path d="M420 460 L225 492" stroke="${p.mid}" stroke-width="32" stroke-linecap="round"/>
+<path d="M580 460 L775 492" stroke="${p.mid}" stroke-width="32" stroke-linecap="round"/>
+${motor(220, 462, 52, 50)}${motor(780, 462, 52, 50)}
+${prop(220, 458, 150)}${prop(780, 458, 150)}
+<rect x="466" y="488" width="68" height="34" rx="10" fill="url(#dark)"/>
+<circle cx="500" cy="548" r="40" fill="url(#dark)"/>
+<circle cx="500" cy="550" r="23" fill="#05070F"/>
+<circle cx="500" cy="550" r="23" fill="none" stroke="${accent}" stroke-width="4" opacity="0.85"/>
+<circle cx="492" cy="542" r="6" fill="#fff" opacity="0.5"/>`,
+      };
+    }
+    case "monitor":
+      return {
+        floor: 800,
+        shadowW: 300,
+        detail: [520, 180, 380, 380],
+        svg: `
+<path d="M330 800 L500 742 L670 800 Z" fill="url(#bodyV)"/>
+<rect x="476" y="560" width="48" height="200" rx="10" fill="url(#body)"/>
+<path d="M90 190 Q500 150 910 190 L910 592 Q500 552 90 592 Z" fill="${p.lo}"/>
+<path d="M98 198 Q500 159 902 198 L902 584 Q500 545 98 584 Z" fill="#05070F"/>
+<path d="M110 210 Q500 172 890 210 L890 572 Q500 534 110 572 Z" fill="url(#screen)"/>
+<path d="M110 470 C260 400 420 500 600 420 S820 380 890 410 L890 572 Q500 534 110 572 Z" fill="#070b1f" opacity="0.55"/>
+<circle cx="700" cy="300" r="30" fill="#ffd31a"/>
+<path d="M110 210 Q500 172 890 210 L890 572 Q500 534 110 572 Z" fill="url(#sheen)" opacity="0.14"/>
+<rect x="470" y="568" width="60" height="5" rx="2" fill="${accent}" opacity="0.9"/>`,
       };
   }
 }

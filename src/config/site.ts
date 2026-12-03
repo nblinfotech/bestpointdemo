@@ -11,7 +11,8 @@ export const site = {
   nameAr: "بست بوينت لتجارة الإلكترونيات",
   tagline: "Your trusted partner for all your technology needs",
   taglineAr: "شريكك الموثوق لكل احتياجاتك التقنية",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Live domain. Override with NEXT_PUBLIC_SITE_URL only for staging previews. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://bestpointelectronics.ae",
   email: "bestpointelectronics17@gmail.com",
   address: {
     building: "Sheikh Amna Building, Shop No. 1",
@@ -36,9 +37,19 @@ export const site = {
     display: "+971 56 546 4941",
     href: "tel:+971565464941",
   },
+  /** General WhatsApp line: products, store and all other enquiries. */
   whatsapp: {
     number: "971565464941",
     display: "+971 56 546 4941",
+  },
+  /** Separate WhatsApp line for PC builds: the configurator and gaming PCs. */
+  pcWhatsapp: {
+    number: "971526917673",
+    display: "+971 52 691 7673",
+  },
+  social: {
+    instagram: "https://www.instagram.com/bestpoint.ae/",
+    facebook: "https://www.facebook.com/profile.php?id=61572794284006",
   },
   maps: {
     directions:
@@ -53,8 +64,9 @@ export const site = {
 
 export type Locale = "en" | "ar";
 
-export function whatsappLink(message?: string) {
-  const base = `https://wa.me/${site.whatsapp.number}`;
+export function whatsappLink(message?: string, line: "general" | "pc" = "general") {
+  const number = line === "pc" ? site.pcWhatsapp.number : site.whatsapp.number;
+  const base = `https://wa.me/${number}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 

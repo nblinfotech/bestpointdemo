@@ -26,7 +26,6 @@ const floorFrac: Partial<Record<RenderKind, number>> = {
   laptop: 0.69,
   "printer-laser": 0.772,
   "printer-ink": 0.772,
-  tv: 0.742,
   desktop: 0.792,
   "server-tower": 0.885,
   "server-rack": 0.56,
@@ -39,7 +38,6 @@ const floorFrac: Partial<Record<RenderKind, number>> = {
 };
 const spotFrac: Partial<Record<RenderKind, number>> = {
   laptop: 0.4,
-  tv: 0.42,
   desktop: 0.792,
   "server-tower": 0.885,
   "server-rack": 0.56,
@@ -128,12 +126,12 @@ export function RoomExplorer() {
     <section data-theme="light" aria-labelledby="room-title" className="py-24 md:py-32">
       <div className="shell grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <h2 id="room-title" className="display display-lg">
+          <h2 id="room-title" data-reveal="rise" className="display display-lg">
             {dict.home.roomTitle}
           </h2>
-          <p className="mt-4 max-w-[40ch] text-steel">{dict.home.roomIntro}</p>
+          <p data-reveal className="mt-4 max-w-[40ch] text-steel [--reveal-delay:150ms]">{dict.home.roomIntro}</p>
         </div>
-        <div role="tablist" aria-label={dict.home.roomTitle} className="flex flex-wrap gap-1.5">
+        <div role="tablist" data-reveal aria-label={dict.home.roomTitle} className="flex flex-wrap gap-1.5 [--reveal-delay:250ms]">
           {rooms.map((r, i) => (
             <button
               key={r.key}
@@ -157,7 +155,8 @@ export function RoomExplorer() {
         id="room-panel"
         role="tabpanel"
         aria-labelledby={`room-tab-${room.key}`}
-        className="shell mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]"
+        data-reveal
+        className="shell mt-10 grid gap-6 [--reveal-delay:150ms] lg:grid-cols-[minmax(0,1fr)_22rem]"
       >
         <div className="no-scrollbar -mx-[var(--gutter)] overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:px-0" data-lenis-prevent-horizontal>
           <div dir="ltr" className="relative aspect-[16/9] min-w-[46rem] overflow-hidden rounded-[4px] bg-[#e6e9ee]">

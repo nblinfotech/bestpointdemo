@@ -82,10 +82,10 @@ export function FeaturedShowcase() {
     >
       <div className="shell flex items-end justify-between gap-6 pt-20 lg:absolute lg:inset-x-0 lg:top-0 lg:z-10 lg:pt-[calc(var(--header-h)+1.5rem)]">
         <div>
-          <h2 id="featured-title" className="display display-md">
+          <h2 id="featured-title" data-reveal="rise" className="display display-md">
             {dict.home.featuredTitle}
           </h2>
-          <p className="mt-3 max-w-[44ch] text-steel">{dict.home.featuredIntro}</p>
+          <p data-reveal className="mt-3 max-w-[44ch] text-steel [--reveal-delay:150ms]">{dict.home.featuredIntro}</p>
         </div>
         <p className="tabular hidden text-sm text-steel lg:block" aria-live="polite">
           {index + 1} / {featured.length}

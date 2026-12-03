@@ -9,7 +9,8 @@ export type LocalizedList = { en: string[]; ar: string[] };
 export type CategoryKey =
   | "laptops"
   | "printers"
-  | "electronics"
+  | "gaming"
+  | "drones"
   | "servers"
   | "pos"
   | "network";
@@ -18,7 +19,10 @@ export type RenderKind =
   | "laptop"
   | "printer-laser"
   | "printer-ink"
-  | "tv"
+  | "gaming-pc"
+  | "gaming-laptop"
+  | "monitor"
+  | "drone"
   | "desktop"
   | "server-tower"
   | "server-rack"
@@ -50,7 +54,10 @@ export type SpecKey =
   | "wireless"
   | "bays"
   | "interface"
-  | "formFactor";
+  | "formFactor"
+  | "camera"
+  | "flightTime"
+  | "range";
 
 export type Spec = { key: SpecKey; value: string | Localized };
 

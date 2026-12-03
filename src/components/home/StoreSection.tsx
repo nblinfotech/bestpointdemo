@@ -24,11 +24,11 @@ export function StoreSection({ locale, dict }: { locale: Locale; dict: Dictionar
       <div className="shell pb-16 pt-16 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <h2 id="store-title" className="display display-lg">
+            <h2 id="store-title" data-reveal="rise" className="display display-lg">
               {dict.home.storeTitle}
             </h2>
             {/* Street-sign plate */}
-            <div className="mt-8 rounded-[14px] bg-cobalt p-2 text-white shadow-[0_24px_50px_-24px_rgb(14_20_48/0.6)]">
+            <div data-reveal className="mt-8 rounded-[14px] bg-cobalt p-2 text-white [--reveal-delay:150ms] shadow-[0_24px_50px_-24px_rgb(14_20_48/0.6)]">
               <div className="rounded-[10px] border-2 border-white/90 p-5 md:p-7">
                 <div className="flex items-start justify-between gap-4 text-white/85">
                   <span>{ar ? `${a.areaAr}، ${a.cityAr}` : `${a.area}, ${a.city}`}</span>

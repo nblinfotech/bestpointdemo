@@ -69,7 +69,7 @@ export function TechLens() {
     el.style.setProperty("--ly", `${((e.clientY - r.top) / r.height) * 100}%`);
   };
 
-  const techCats = (["laptops", "printers", "electronics"] as const).map((k) => getCategory(k));
+  const techCats = (["laptops", "gaming", "printers"] as const).map((k) => getCategory(k));
 
   const layer = (xray: boolean) => (
     <>
@@ -100,11 +100,11 @@ export function TechLens() {
     <section data-theme="dark" aria-labelledby="tech-title" className="relative overflow-hidden bg-night py-24 text-enamel md:py-32">
       <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
         <div>
-          <h2 id="tech-title" className="display display-lg">
+          <h2 id="tech-title" data-reveal="rise" className="display display-lg">
             {dict.home.techTitle}
           </h2>
-          <p className="mt-5 max-w-[36ch] text-enamel/70">{dict.home.techIntro}</p>
-          <ul className="mt-10 border-t border-enamel/15">
+          <p data-reveal className="mt-5 max-w-[36ch] text-enamel/70 [--reveal-delay:150ms]">{dict.home.techIntro}</p>
+          <ul data-reveal-group className="mt-10 border-t border-enamel/15 [--reveal-delay:200ms]">
             {techCats.map((c) => (
               <li key={c.key} className="border-b border-enamel/15">
                 <Link href={categoryHref(locale, c)} className="group flex items-baseline justify-between gap-4 py-4">

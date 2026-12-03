@@ -15,10 +15,11 @@ const palette: Record<CategoryKey, { bg: string; fg: string; sub: string }> = {
   servers: { bg: "bg-night", fg: "text-white", sub: "text-white/70" },
   pos: { bg: "bg-cobalt-light", fg: "text-white", sub: "text-white/75" },
   network: { bg: "bg-[#1a2148]", fg: "text-white", sub: "text-white/75" },
-  electronics: { bg: "bg-mist", fg: "text-ink", sub: "text-ink/65" },
+  gaming: { bg: "bg-signal", fg: "text-ink", sub: "text-ink/70" },
+  drones: { bg: "bg-[#0e1a5c]", fg: "text-white", sub: "text-white/75" },
 };
 
-const order: CategoryKey[] = ["laptops", "printers", "servers", "pos", "network", "electronics"];
+const order: CategoryKey[] = ["laptops", "gaming", "drones", "printers", "servers", "pos", "network"];
 
 export function CategoryAccordion() {
   const { locale, dict } = useLocale();
@@ -28,13 +29,13 @@ export function CategoryAccordion() {
   return (
     <section data-theme="light" aria-labelledby="departments-title" className="py-24 md:py-32">
       <div className="shell mb-10 grid gap-4 md:mb-14 md:grid-cols-[1fr_auto] md:items-end">
-        <h2 id="departments-title" className="display display-lg max-w-[16ch]">
+        <h2 id="departments-title" data-reveal="rise" className="display display-lg max-w-[16ch]">
           {dict.home.categoriesTitle}
         </h2>
-        <p className="max-w-[28ch] text-steel">{dict.home.categoriesIntro}</p>
+        <p data-reveal className="max-w-[28ch] text-steel [--reveal-delay:150ms]">{dict.home.categoriesIntro}</p>
       </div>
 
-      <ul className="shell flex flex-col gap-1.5 md:h-[min(78vh,46rem)] md:flex-row">
+      <ul data-reveal className="shell flex flex-col gap-1.5 [--reveal-delay:200ms] md:h-[min(78vh,46rem)] md:flex-row">
         {cats.map((c, i) => {
           const isActive = i === active;
           const p = palette[c.key];

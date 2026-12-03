@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { Locale } from "@/config/site";
 import { getDictionary } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { Hero } from "@/components/home/Hero";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { CategoryAccordion } from "@/components/home/CategoryAccordion";
 import { FeaturedShowcase } from "@/components/home/FeaturedShowcase";
 import { RoomExplorer } from "@/components/home/RoomExplorer";
@@ -21,12 +21,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const dict = getDictionary(locale);
   return (
     <>
-      <Hero />
+      <HeroCarousel />
       <CategoryAccordion />
       <FeaturedShowcase />
       <RoomExplorer />
       <TechLens />
-      <ServicesSection dict={dict} />
+      <ServicesSection locale={locale} dict={dict} />
       <ExportsBoard />
       <StoreSection locale={locale} dict={dict} />
     </>

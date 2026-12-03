@@ -5,6 +5,7 @@ import { getDictionary } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { WhatsAppComposer } from "@/components/products/WhatsAppComposer";
 import { MapEmbed } from "@/components/home/MapEmbed";
+import { socialLinks } from "@/components/ui/SocialLinks";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -15,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: dict.nav.contact,
     description:
       locale === "ar"
-        ? "اتصل ببست بوينت لتجارة الإلكترونيات في شارع السبخة، دبي: هاتف +971 4 228 2635، جوال وواتساب +971 56 546 4941."
-        : "Contact Best Point Electronics Trading on Al Sabkha Road, Deira, Dubai: telephone +971 4 228 2635, mobile and WhatsApp +971 56 546 4941, email bestpointelectronics17@gmail.com.",
+        ? "اتصل ببست بوينت لتجارة الإلكترونيات في شارع السبخة، دبي: هاتف +971 4 228 2635، جوال وواتساب +971 56 546 4941، وواتساب تجميع الأجهزة +971 52 691 7673."
+        : "Contact Best Point Electronics Trading on Al Sabkha Road, Deira, Dubai: telephone +971 4 228 2635, mobile and WhatsApp +971 56 546 4941, PC builds on WhatsApp +971 52 691 7673, email bestpointelectronics17@gmail.com.",
   });
 }
 
@@ -28,6 +29,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     { label: dict.contact.telephone, value: site.phone.display, href: site.phone.href },
     { label: dict.contact.mobile, value: site.mobile.display, href: site.mobile.href },
     { label: dict.contact.whatsapp, value: site.whatsapp.display, href: whatsappLink(generalEnquiryMessage(locale)), external: true },
+    { label: dict.contact.pcWhatsapp, value: site.pcWhatsapp.display, href: whatsappLink(generalEnquiryMessage(locale, dict.builder.title), "pc"), external: true },
     { label: dict.contact.email, value: site.email, href: `mailto:${site.email}`, small: true },
   ];
   return (
@@ -69,6 +71,24 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                     <MapPin className="size-4" aria-hidden />
                     <span>{dict.common.getDirections}</span>
                   </a>
+                </dd>
+              </div>
+              <div className="grid gap-1 border-b border-[var(--line)] py-5 sm:grid-cols-[10rem_1fr] sm:items-baseline">
+                <dt className="text-steel">{dict.contact.follow}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {socialLinks.map(({ key, label, handle, href, Icon }) => (
+                    <a
+                      key={key}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-12 items-center gap-3 rounded-[8px] bg-ink px-4 text-enamel transition-colors hover:bg-cobalt"
+                    >
+                      <Icon className="size-5" />
+                      <span className="font-semibold">{label}</span>
+                      <span className="text-sm text-enamel/60">{handle}</span>
+                    </a>
+                  ))}
                 </dd>
               </div>
             </dl>

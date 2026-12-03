@@ -1,9 +1,11 @@
+import type { Locale } from "@/config/site";
 import { CategoryPage, departmentMetadata } from "@/components/categories/CategoryPage";
 
 export function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return departmentMetadata(params, "network");
 }
 
-export default function Page() {
-  return <CategoryPage department="network" />;
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = (await params) as { locale: Locale };
+  return <CategoryPage locale={locale} department="network" />;
 }

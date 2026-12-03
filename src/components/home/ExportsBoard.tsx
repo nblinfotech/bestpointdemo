@@ -61,16 +61,16 @@ export function ExportsBoard() {
     <section ref={root} data-theme="dark" aria-labelledby="exports-title" className="bg-night pb-24 pt-10 text-white md:pb-32">
       <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
         <div>
-          <p className="flex items-center gap-3 text-white/60">
+          <p data-reveal className="flex items-center gap-3 text-white/60">
             <Plane className="size-5 rtl:-scale-x-100" aria-hidden />
             <span dir="ltr">DXB, Dubai</span>
           </p>
-          <h2 id="exports-title" className="display display-lg mt-4">
+          <h2 id="exports-title" data-reveal="rise" className="display display-lg mt-4">
             {dict.home.exportsTitle}
           </h2>
-          <p className="lede mt-5 text-white/75">{dict.home.exportsIntro}</p>
+          <p data-reveal className="lede mt-5 text-white/75 [--reveal-delay:150ms]">{dict.home.exportsIntro}</p>
         </div>
-        <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
+        <div data-reveal-group className="grid gap-8 md:grid-cols-[1fr_2fr]">
           {regions.map((r) => (
             <div key={r.label}>
               <h3 className="mb-3 flex items-baseline justify-between border-b border-white/20 pb-2 font-display font-semibold">

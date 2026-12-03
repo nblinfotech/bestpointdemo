@@ -14,7 +14,8 @@ import { productWhatsappHref } from "./EnquiryActions";
 const tint: Record<string, string> = {
   laptops: "bg-[#dfe1ea]",
   printers: "bg-[#dfe1ea]",
-  electronics: "bg-[#dfe1ea]",
+  gaming: "bg-[#d9dcf0]",
+  drones: "bg-[#dbe4f4]",
   servers: "bg-[#dfe1ea]",
   pos: "bg-[#f6ebc4]",
   network: "bg-[#dfe5f8]",

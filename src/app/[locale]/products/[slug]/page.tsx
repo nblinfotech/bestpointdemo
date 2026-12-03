@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return pageMetadata({
     locale,
     path: `/products/${slug}`,
-    title: `${p.brand} ${p.name[locale]}`,
+    title: locale === "ar" ? `${p.brand} ${p.name[locale]} في دبي` : `${p.brand} ${p.name[locale]} in Dubai`,
     description: `${p.description[locale]} ${locale === "ar" ? "استفسر عن السعر عبر واتساب." : "Enquire for price on WhatsApp."}`,
     image: raster,
   });
@@ -44,7 +44,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 const tint: Record<string, string> = {
   laptops: "bg-[#dfe1ea]",
   printers: "bg-[#dfe1ea]",
-  electronics: "bg-[#dfe1ea]",
+  gaming: "bg-[#d9dcf0]",
+  drones: "bg-[#dbe4f4]",
   servers: "bg-[#dfe1ea]",
   pos: "bg-[#f6ebc4]",
   network: "bg-[#dfe5f8]",

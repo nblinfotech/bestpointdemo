@@ -5,6 +5,7 @@ import { categoryHref, getCategories } from "@/data/catalog";
 import type { Dictionary } from "@/lib/i18n";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Swoosh } from "@/components/ui/Swoosh";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const year = new Date().getFullYear();
@@ -22,6 +23,8 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           >
             {dict.common.enquireWhatsapp}
           </a>
+          <h2 className="mb-3 mt-10 text-sm text-enamel/55">{dict.footer.follow}</h2>
+          <SocialLinks />
         </div>
         <nav aria-label={dict.footer.departments}>
           <h2 className="mb-4 text-sm text-enamel/55">{dict.footer.departments}</h2>
@@ -40,6 +43,8 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <ul className="grid gap-2">
             <li><Link className="link-draw" href={`/${locale}`}>Best Point</Link></li>
             <li><Link className="link-draw" href={`/${locale}/products`}>{dict.nav.allProducts}</Link></li>
+            <li><Link className="link-draw" href={`/${locale}/build-your-pc`}>{dict.nav.buildPc}</Link></li>
+            <li><Link className="link-draw" href={`/${locale}/services`}>{dict.home.servicesTitle}</Link></li>
             <li><Link className="link-draw" href={`/${locale}/about`}>{dict.nav.about}</Link></li>
             <li><Link className="link-draw" href={`/${locale}/contact`}>{dict.nav.contact}</Link></li>
           </ul>

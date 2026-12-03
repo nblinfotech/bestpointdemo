@@ -59,7 +59,9 @@ export function Header() {
   const links = [
     { href: `/${locale}/products`, label: dict.nav.showroom },
     { href: `/${locale}/laptops`, label: dict.categories.laptops.title },
-    { href: `/${locale}/about#services`, label: dict.home.servicesTitle },
+    { href: `/${locale}/gaming`, label: dict.categories.gaming.title },
+    { href: `/${locale}/build-your-pc`, label: dict.nav.buildPc },
+    { href: `/${locale}/services`, label: dict.home.servicesTitle },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/contact`, label: dict.nav.contact },
   ];
@@ -80,13 +82,13 @@ export function Header() {
       >
         {dict.nav.skip}
       </a>
-      <div className="shell flex h-[var(--header-h)] items-center gap-6">
+      <div className="shell flex h-[var(--header-h)] items-center gap-6 xl:gap-4 2xl:gap-6">
         <Link href={`/${locale}`} aria-label="Best Point, home" className="shrink-0">
           <Wordmark tone={dark ? "light" : "ink"} className="text-[1.45rem] sm:text-[1.6rem]" />
         </Link>
 
-        <nav aria-label="Primary" className="ms-4 hidden xl:block">
-          <ul className="flex items-center gap-5 whitespace-nowrap font-display text-[0.9rem] font-medium">
+        <nav aria-label="Primary" className="ms-2 hidden xl:block 2xl:ms-4">
+          <ul className="flex items-center gap-4 whitespace-nowrap 2xl:gap-5 font-display text-[0.9rem] font-medium">
             {links.map((l) => {
               const active = pathname === l.href || (l.href.endsWith("/products") && pathname.startsWith(l.href));
               return (
@@ -114,7 +116,7 @@ export function Header() {
             )}
           >
             <Search className="size-4" aria-hidden />
-            <span className="text-start opacity-80 2xl:min-w-24">{dict.nav.search}</span>
+            <span className="text-start opacity-80 xl:max-2xl:sr-only 2xl:min-w-24">{dict.nav.search}</span>
             <kbd className="hidden whitespace-nowrap text-xs opacity-60 2xl:inline">Ctrl K</kbd>
           </button>
 

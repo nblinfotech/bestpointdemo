@@ -73,7 +73,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <ServicesSection dict={dict} />
+      <ServicesSection locale={locale} dict={dict} />
 
       <ExportsBoard />
 

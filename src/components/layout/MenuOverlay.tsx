@@ -193,6 +193,16 @@ export function MenuOverlay() {
                     </Link>
                   </li>
                   <li>
+                    <Link className="link-draw" href={`/${locale}/build-your-pc`}>
+                      {dict.nav.buildPc}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className="link-draw" href={`/${locale}/services`}>
+                      {dict.home.servicesTitle}
+                    </Link>
+                  </li>
+                  <li>
                     <Link className="link-draw" href={`/${locale}/about`}>
                       {dict.nav.about}
                     </Link>

@@ -9,6 +9,7 @@ import type { CategoryKey, Product } from "@/data/types";
 import { searchProducts } from "@/lib/search";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/components/layout/LocaleProvider";
+import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { ProductCard } from "./ProductCard";
 import { QuickView } from "./QuickView";
 import { CompareBar } from "./CompareBar";
@@ -22,6 +23,7 @@ const sorts: SortKey[] = ["featured", "newest", "nameAsc", "nameDesc", "brand"];
  */
 export function ProductListing({ scope, editorial = true }: { scope?: CategoryKey[]; editorial?: boolean }) {
   const { locale, dict } = useLocale();
+  const reduced = useReducedMotion();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -187,15 +189,16 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
             </div>
           ) : (
             <motion.ul layout className="grid grid-flow-dense grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-3">
-              <AnimatePresence initial={false}>
+              <AnimatePresence>
                 {results.map((p, i) => (
                   <motion.li
                     key={p.slug}
                     layout
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={reduced ? false : { opacity: 0, y: 32 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                     exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.7, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
                     className={cn("flex", editorial && i % 7 === 0 && results.length > 3 && "col-span-2 lg:row-span-2")}
                   >
                     <div className="flex w-full flex-col">

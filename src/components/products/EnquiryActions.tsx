@@ -8,7 +8,9 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
 
 export function productWhatsappHref(locale: "en" | "ar", product: Product) {
-  return whatsappLink(productEnquiryMessage(locale, `${product.brand} ${product.name[locale]}`, product.model));
+  // Gaming and custom PCs go to the PC builds line; everything else to the general line.
+  const line = product.render.kind === "gaming-pc" ? "pc" : "general";
+  return whatsappLink(productEnquiryMessage(locale, `${product.brand} ${product.name[locale]}`, product.model), line);
 }
 
 export function EnquiryActions({

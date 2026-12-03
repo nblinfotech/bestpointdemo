@@ -395,3 +395,83 @@ html[data-header="hidden"] .sticky-under-header {
   transform-origin: center;
   animation: pulse-ring 2s var(--ease-out-expo) infinite;
 }
+
+/* Carousel progress bar */
+@keyframes hero-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.hero-progress {
+  animation-name: hero-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* ── Scroll reveal (see RevealObserver) ───────────────────── */
+html[data-reveals] [data-reveal],
+html[data-reveals] [data-reveal-group] > * {
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 1s var(--ease-out-expo);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 80ms);
+}
+html[data-reveals] [data-reveal="fade"] {
+  transform: none;
+}
+html[data-reveals] [data-reveal="scale"] {
+  transform: scale(0.94);
+}
+html[data-reveals] [data-reveal="side"] {
+  transform: translate3d(-2.5rem, 0, 0);
+}
+html[data-reveals][dir="rtl"] [data-reveal="side"] {
+  transform: translate3d(2.5rem, 0, 0);
+}
+html[data-reveals] [data-reveal][data-revealed],
+html[data-reveals] [data-reveal-group][data-revealed] > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headlines rise a little further and slower than body copy */
+html[data-reveals] [data-reveal="rise"] {
+  transform: translate3d(0, 0.45em, 0) skewY(2deg);
+  transform-origin: 0 100%;
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1.2s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html[dir="rtl"][data-reveals] [data-reveal="rise"] {
+  transform: translate3d(0, 0.45em, 0) skewY(-2deg);
+  transform-origin: 100% 100%;
+}
+html[data-reveals] [data-reveal="rise"][data-revealed] {
+  transform: none;
+}
+
+/* Standard card hover lift */
+.lift {
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    box-shadow 0.45s var(--ease-out-expo),
+    background-color 0.3s;
+}
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px -22px rgb(7 11 31 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-reveals] [data-reveal],
+  html[data-reveals] [data-reveal-group] > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .lift:hover {
+    transform: none;
+  }
+}

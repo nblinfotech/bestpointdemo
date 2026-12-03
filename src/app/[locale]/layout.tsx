@@ -4,7 +4,7 @@ import "../globals.css";
 import { site } from "@/config/site";
 import { arabicFont, bodyFont, displayFont } from "@/lib/fonts";
 import { dirFor, getDictionary, isLocale, locales } from "@/lib/i18n";
-import { localBusinessJsonLd, pageMetadata } from "@/lib/seo";
+import { localBusinessJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { LocaleProvider } from "@/components/layout/LocaleProvider";
 import { Header } from "@/components/layout/Header";
 import { MenuOverlay } from "@/components/layout/MenuOverlay";
@@ -15,6 +15,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { IntroShutter } from "@/components/motion/IntroShutter";
 import { RouteShutter } from "@/components/motion/RouteShutter";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 
 export const dynamicParams = false;
 
@@ -30,6 +31,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     applicationName: site.name,
     ...pageMetadata({ locale, path: "" }),
     formatDetection: { telephone: true },
+    category: "Electronics store",
+    // Paste the codes from Google Search Console and Bing Webmaster Tools into
+    // the hosting environment's variables; nothing is emitted until they exist.
+    verification: {
+      ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+      ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+    },
   };
 }
 
@@ -38,6 +46,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
+
+/** Hide reveal targets before first paint; show everything if hydration never happens. */
+const revealScript = `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var d=document.documentElement;d.setAttribute("data-reveals","ready");window.__revealFallback=setTimeout(function(){d.removeAttribute("data-reveals")},4000)}catch(e){}})();`;
 
 // Runs before paint: skip the intro shutter for repeat visits and reduced motion.
 const introScript = `try{if(sessionStorage.getItem('bp-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.intro='skip'}}catch(e){document.documentElement.dataset.intro='skip'}`;
@@ -62,6 +73,7 @@ export default async function LocaleLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
         <style>{`html[data-intro="skip"] .intro-shutter{display:none}`}</style>
         <noscript>
           <style>{`.intro-shutter,.route-shutter{display:none}`}</style>
@@ -70,12 +82,14 @@ export default async function LocaleLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd(locale)) }}
         />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd(locale)) }} />
       </head>
       <body>
         <LocaleProvider locale={locale} dict={dict}>
           <IntroShutter />
           <RouteShutter />
           <SmoothScroll />
+          <RevealObserver />
           <Header />
           <MenuOverlay />
           <SearchPalette />
