@@ -54,11 +54,11 @@ export function IntroShutter() {
         <Wordmark tone="light" className="text-[clamp(2.5rem,8vw,5.5rem)]" />
         <p className="text-sm text-enamel/80">{locale === "ar" ? "شريكك الموثوق لكل احتياجاتك التقنية" : "Your trusted partner for all your technology needs"}</p>
         <span className="block h-[3px] w-48 overflow-hidden bg-enamel/20">
-          <span ref={bar} className="block h-full w-full origin-left bg-leaf rtl:origin-right" />
+          <span ref={bar} className="block h-full w-full origin-left bg-signal rtl:origin-right" />
         </span>
       </div>
-      <span aria-hidden className="absolute inset-x-0 bottom-0 h-5 bg-[#2E0626]">
-        <span className="absolute left-1/2 top-1 h-2.5 w-24 -translate-x-1/2 rounded-sm bg-[#A7558F]" />
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-5 bg-[#0e1430]">
+        <span className="absolute left-1/2 top-1 h-2.5 w-24 -translate-x-1/2 rounded-sm bg-[#5a6fff]" />
       </span>
     </div>
   );

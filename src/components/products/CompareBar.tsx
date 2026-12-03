@@ -38,7 +38,7 @@ export function CompareBar({ items, onRemove, onClear }: { items: Product[]; onR
       <AnimatePresence>
         {items.length > 0 && (
           <motion.div
-            className="fixed inset-x-3 bottom-[5.5rem] z-[55] mx-auto flex max-w-3xl items-center gap-3 rounded-[6px] bg-ink p-2.5 text-enamel shadow-[0_20px_50px_-15px_rgb(42_5_36/0.7)] md:bottom-6"
+            className="fixed inset-x-3 bottom-[5.5rem] z-[55] mx-auto flex max-w-3xl items-center gap-3 rounded-[6px] bg-ink p-2.5 text-enamel shadow-[0_20px_50px_-15px_rgb(7_11_31/0.7)] md:bottom-6"
             initial={{ y: 120 }}
             animate={{ y: 0 }}
             exit={{ y: 160 }}
@@ -56,7 +56,7 @@ export function CompareBar({ items, onRemove, onClear }: { items: Product[]; onR
               <button type="button" onClick={onClear} className="min-h-11 rounded-[4px] px-3 text-sm text-enamel/80 hover:bg-enamel/10">
                 {dict.listing.compareClear}
               </button>
-              <button type="button" disabled={items.length < 2} onClick={() => setOpen(true)} className="btn btn-leaf min-h-11 disabled:opacity-50">
+              <button type="button" disabled={items.length < 2} onClick={() => setOpen(true)} className="btn btn-signal min-h-11 disabled:opacity-50">
                 {dict.listing.compare} ({items.length})
               </button>
             </div>
@@ -96,11 +96,11 @@ export function CompareBar({ items, onRemove, onClear }: { items: Product[]; onR
                             <Image src={primaryImage(p).src} alt="" fill unoptimized sizes="15rem" className="object-contain p-4" />
                           </div>
                           <p className="mt-3 text-start text-sm text-steel">{p.brand}</p>
-                          <Link href={productHref(locale, p)} className="display block text-start text-[0.99rem] hover:text-plum">
+                          <Link href={productHref(locale, p)} className="display block text-start text-[0.99rem] hover:text-cobalt">
                             {p.name[locale]}
                           </Link>
                           <div className="mt-3 flex gap-2">
-                            <a href={productWhatsappHref(locale, p)} target="_blank" rel="noopener noreferrer" className="btn btn-leaf min-h-10 px-3 text-sm">
+                            <a href={productWhatsappHref(locale, p)} target="_blank" rel="noopener noreferrer" className="btn btn-signal min-h-10 px-3 text-sm">
                               <WhatsAppIcon className="size-4" />
                               {dict.nav.whatsapp}
                             </a>

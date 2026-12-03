@@ -29,7 +29,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section data-theme="light" className="relative overflow-hidden pt-[calc(var(--header-h)+2.5rem)]">
         <div className="shell grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p className="font-display text-lg font-medium text-plum">{dict.nav.about}</p>
+            <p className="font-display text-lg font-medium text-cobalt">{dict.nav.about}</p>
             <h1 className="display display-xl mt-3 text-ink">{a.title}</h1>
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-[30rem]">
@@ -43,7 +43,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 className="object-cover"
               />
             </div>
-            <span className="absolute -start-2 bottom-6 grid size-28 place-items-center rounded-full bg-white shadow-[0_20px_40px_-20px_rgb(46_10_40/0.5)]">
+            <span className="absolute -start-2 bottom-6 grid size-28 place-items-center rounded-full bg-white shadow-[0_20px_40px_-20px_rgb(14_20_48/0.5)]">
               <BpMark className="h-16 w-auto" />
             </span>
           </div>
@@ -54,14 +54,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section data-theme="light" aria-labelledby="overview-title" className="bg-plinth pb-24 pt-10 md:pb-32">
         <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 id="overview-title" className="display display-md text-plum">
+            <h2 id="overview-title" className="display display-md text-cobalt">
               {a.overviewTitle}
             </h2>
             <p className="display display-sm mt-6 max-w-[28ch] font-semibold leading-snug">{a.lead}</p>
             <p className="mt-6 max-w-[60ch] text-ink/85">{a.overview}</p>
           </div>
           <div>
-            <h2 className="display display-md text-plum">{a.aboutTitle}</h2>
+            <h2 className="display display-md text-cobalt">{a.aboutTitle}</h2>
             <div className="mt-6 grid gap-5 text-ink/85">
               {a.body.map((b) => (
                 <p key={b} className="max-w-[60ch]">
@@ -84,8 +84,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </h2>
           <ul className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2">
             {a.why.map((w) => (
-              <li key={w.title} className="flex gap-5 border-t-2 border-plum pt-6">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-leaf-deep text-white">
+              <li key={w.title} className="flex gap-5 border-t-2 border-cobalt pt-6">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-signal text-ink">
                   <Check className="size-5" aria-hidden />
                 </span>
                 <div>
@@ -108,13 +108,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               const cat = getCategory(line.key);
               return (
                 <li key={line.key} className="flex flex-col gap-4 bg-white p-6">
-                  <Link href={categoryHref(locale, cat)} className="link-draw w-fit font-display font-semibold text-plum">
+                  <Link href={categoryHref(locale, cat)} className="link-draw w-fit font-display font-semibold text-cobalt">
                     {cat.name[locale]}
                   </Link>
                   <ul className="grid gap-1.5">
                     {line.brands.map((b) => (
                       <li key={b} className="flex items-center gap-2 font-display text-[1.15rem] font-medium" dir="ltr">
-                        <span className="size-1.5 rounded-full bg-magenta" aria-hidden />
+                        <span className="size-1.5 rounded-full bg-signal" aria-hidden />
                         {b}
                       </li>
                     ))}
@@ -134,14 +134,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
             {a.how.map((s, i) => (
               <li key={s.title} className="flex flex-col gap-3 rounded-[14px] bg-plinth p-6 md:p-8">
-                <span className="display tabular grid size-14 place-items-center rounded-full bg-plum text-[1.6rem] text-white">{i + 1}</span>
+                <span className="display tabular grid size-14 place-items-center rounded-full bg-cobalt text-[1.6rem] text-white">{i + 1}</span>
                 <h3 className="display mt-2 text-[1.45rem]">{s.title}</h3>
                 <p className="max-w-[34ch] text-ink/75">{s.text}</p>
               </li>
             ))}
           </ol>
           <div className="mt-12 flex flex-wrap gap-2">
-            <a href={whatsappLink(generalEnquiryMessage(locale))} target="_blank" rel="noopener noreferrer" className="btn btn-leaf">
+            <a href={whatsappLink(generalEnquiryMessage(locale))} target="_blank" rel="noopener noreferrer" className="btn btn-signal">
               <WhatsAppIcon className="size-5" />
               <span>{dict.common.enquireWhatsapp}</span>
             </a>

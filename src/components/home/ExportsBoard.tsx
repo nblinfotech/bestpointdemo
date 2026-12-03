@@ -75,12 +75,12 @@ export function ExportsBoard() {
             <div key={r.label}>
               <h3 className="mb-3 flex items-baseline justify-between border-b border-white/20 pb-2 font-display font-semibold">
                 <span>{r.label}</span>
-                <span className="tabular text-sm text-leaf-light">{r.list.length}</span>
+                <span className="tabular text-sm text-signal-light">{r.list.length}</span>
               </h3>
               <ul className={r.list.length > 6 ? "grid grid-cols-2 gap-x-6 sm:grid-cols-3 md:grid-cols-2 xl:grid-cols-3" : "grid"}>
                 {r.list.map((c) => (
                   <li key={c.en} className="flex items-center gap-2 border-b border-white/10 py-2">
-                    <span className="size-1.5 shrink-0 rounded-full bg-magenta" aria-hidden />
+                    <span className="size-1.5 shrink-0 rounded-full bg-signal" aria-hidden />
                     <span data-flip={c[locale]} className="tabular font-medium tracking-wide">
                       {c[locale]}
                     </span>

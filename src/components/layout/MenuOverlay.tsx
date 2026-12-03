@@ -86,7 +86,7 @@ export function MenuOverlay() {
           aria-modal="true"
           aria-label={dict.nav.menu}
           data-lenis-prevent
-          className="fixed inset-0 z-[80] overflow-y-auto bg-plum text-enamel"
+          className="fixed inset-0 z-[80] overflow-y-auto bg-cobalt text-enamel"
           initial={reduced ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
           animate={reduced ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
           exit={reduced ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
@@ -124,7 +124,7 @@ export function MenuOverlay() {
                         onFocus={() => setHover(i)}
                         className="group flex items-baseline justify-between gap-4 py-2.5 sm:py-3"
                       >
-                        <span className="display text-[clamp(1.49rem,3.84vw,3.35rem)] transition-[color,transform] duration-300 group-hover:translate-x-3 group-hover:text-leaf-light rtl:group-hover:-translate-x-3">
+                        <span className="display text-[clamp(1.49rem,3.84vw,3.35rem)] transition-[color,transform] duration-300 group-hover:translate-x-3 group-hover:text-signal-light rtl:group-hover:-translate-x-3">
                           {c.name[locale]}
                         </span>
                         <span className="tabular text-sm text-enamel/70">
@@ -139,7 +139,7 @@ export function MenuOverlay() {
 
             <div className="flex flex-col gap-10">
               <div className="relative hidden aspect-square w-full max-w-[30rem] lg:block" aria-hidden>
-                <div className="absolute inset-[8%] rounded-full bg-magenta" />
+                <div className="absolute inset-[8%] rounded-full bg-signal" />
                 <AnimatePresence mode="popLayout">
                   <motion.div
                     key={cats[hover].key}
@@ -190,11 +190,6 @@ export function MenuOverlay() {
                   <li>
                     <Link className="link-draw" href={`/${locale}/products`}>
                       {dict.nav.allProducts}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link className="link-draw" href={`/${locale}/home-appliances`}>
-                      {dict.nav.homeAppliances}
                     </Link>
                   </li>
                   <li>

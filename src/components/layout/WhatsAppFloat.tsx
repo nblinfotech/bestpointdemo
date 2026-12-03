@@ -24,7 +24,7 @@ export function WhatsAppFloat() {
       aria-label={dict.common.enquireWhatsapp}
       tabIndex={show ? 0 : -1}
       className={cn(
-        "group fixed bottom-6 end-6 z-40 hidden h-14 items-center overflow-hidden rounded-[6px] bg-leaf-deep text-white shadow-[0_16px_36px_-14px_rgb(42_5_36/0.6)] transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)] md:flex",
+        "group fixed bottom-6 end-6 z-40 hidden h-14 items-center overflow-hidden rounded-[6px] bg-signal text-ink shadow-[0_16px_36px_-14px_rgb(7_11_31/0.6)] transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)] md:flex",
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0",
       )}
     >

@@ -28,7 +28,7 @@ export function Wordmark({
         <span
           className={cn(
             "font-display font-semibold tracking-[-0.02em]",
-            tone === "light" ? "text-white" : "text-orchid",
+            tone === "light" ? "text-white" : "text-[#A71580]",
           )}
         >
           Best point

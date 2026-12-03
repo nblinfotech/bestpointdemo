@@ -29,11 +29,11 @@ export function LaptopHero({ count }: { count: number }) {
 
   return (
     <section ref={root} data-theme="dark" className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-enamel">
-      <div className="pointer-events-none absolute inset-x-0 top-1/3 h-2/3 bg-[radial-gradient(ellipse_at_center,rgb(219_52_154/0.35),transparent_65%)]" aria-hidden />
+      <div className="pointer-events-none absolute inset-x-0 top-1/3 h-2/3 bg-[radial-gradient(ellipse_at_center,rgb(36_64_240/0.35),transparent_65%)]" aria-hidden />
       <div data-laptop className="relative mx-auto w-[min(92vw,64rem)] [perspective:1800px]">
         <div data-lid className="relative origin-bottom [transform-style:preserve-3d]" style={{ transform: "rotateX(-8deg)" }}>
           <div className="aspect-[16/10] rounded-t-[14px] bg-[#1d212b] p-[1.6%] shadow-[0_0_0_1px_rgb(255_255_255/0.08)]">
-            <div className="relative h-full overflow-hidden rounded-[4px] bg-[linear-gradient(135deg,#3B0533,#8A2574_60%,#EF2EA5)]">
+            <div className="relative h-full overflow-hidden rounded-[4px] bg-[linear-gradient(135deg,#0e1430,#2440f0_60%,#ffd31a)]">
               <div data-screen-text className="absolute inset-0 flex flex-col justify-end p-[6%]">
                 <p className="tabular text-[clamp(0.7rem,1.3vw,0.95rem)] text-enamel/70">
                   {count} {dict.common.products}
@@ -41,7 +41,7 @@ export function LaptopHero({ count }: { count: number }) {
                 <h1 className="display text-[clamp(1.86rem,6.82vw,5.89rem)]">{dict.categories.laptops.title}</h1>
                 <p className="mt-2 max-w-[40ch] text-[clamp(0.85rem,1.5vw,1.15rem)] text-enamel/85">{dict.categories.laptops.intro}</p>
               </div>
-              <span className="absolute end-[7%] top-[12%] aspect-square w-[9%] rounded-full bg-leaf" aria-hidden />
+              <span className="absolute end-[7%] top-[12%] aspect-square w-[9%] rounded-full bg-signal" aria-hidden />
             </div>
           </div>
         </div>

@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: dict.nav.allProducts,
     description:
       locale === "ar"
-        ? "تصفّح الإلكترونيات والأجهزة المنزلية في بست بوينت، شارع السبخة، دبي: غسالات ومكيفات ولابتوب وطابعات وأجهزة صغيرة."
-        : "Browse electronics and home appliances at Best Point, Al Sabkha Road, Deira, Dubai: laptops, desktops, printers, servers, POS systems, network products, washing machines, air conditioners and small appliances.",
+        ? "تصفّح الإلكترونيات في بست بوينت، شارع السبخة، ديرة، دبي: لابتوب وأجهزة كمبيوتر وطابعات وخوادم وأنظمة نقاط بيع ومنتجات شبكات."
+        : "Browse electronics at Best Point, Al Sabkha Road, Deira, Dubai: laptops, desktops, printers, servers, POS systems and network products.",
   });
 }
 

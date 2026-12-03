@@ -84,7 +84,7 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
 
   const chip = (on: boolean) =>
     cn(
-      "focus-plum min-h-10 rounded-[4px] px-3 text-[0.95rem] transition-colors",
+      "focus-cobalt min-h-10 rounded-[4px] px-3 text-[0.95rem] transition-colors",
       on ? "bg-ink text-enamel" : "bg-plinth text-ink hover:bg-mist",
     );
 
@@ -113,7 +113,7 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
         </div>
       </fieldset>
       {active > 0 && (
-        <button type="button" onClick={clear} className="link-draw w-fit font-semibold text-plum">
+        <button type="button" onClick={clear} className="link-draw w-fit font-semibold text-cobalt">
           {dict.listing.clear}
         </button>
       )}
@@ -143,7 +143,7 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
               }}
               placeholder={dict.nav.searchPlaceholder}
               aria-label={dict.listing.searchLabel}
-              className="focus-plum h-11 w-full rounded-[4px] bg-plinth ps-10 pe-3 outline-none placeholder:text-steel"
+              className="focus-cobalt h-11 w-full rounded-[4px] bg-plinth ps-10 pe-3 outline-none placeholder:text-steel"
             />
           </form>
           <label className="flex h-11 items-center gap-2 rounded-[4px] bg-plinth px-3">
@@ -151,7 +151,7 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
             <select
               value={sort}
               onChange={(e) => update({ sort: e.target.value === "featured" ? null : e.target.value })}
-              className="focus-plum bg-transparent font-medium outline-none"
+              className="focus-cobalt bg-transparent font-medium outline-none"
               aria-label={dict.listing.sort}
             >
               {sorts.map((s) => (
@@ -161,10 +161,10 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
               ))}
             </select>
           </label>
-          <button type="button" onClick={() => setSheet(true)} className="focus-plum flex h-11 items-center gap-2 rounded-[4px] bg-ink px-4 font-semibold text-enamel lg:hidden">
+          <button type="button" onClick={() => setSheet(true)} className="focus-cobalt flex h-11 items-center gap-2 rounded-[4px] bg-ink px-4 font-semibold text-enamel lg:hidden">
             <SlidersHorizontal className="size-4" aria-hidden />
             {dict.listing.filters}
-            {active > 0 && <span className="tabular grid size-5 place-items-center rounded-full bg-magenta text-xs text-white">{active}</span>}
+            {active > 0 && <span className="tabular grid size-5 place-items-center rounded-full bg-signal text-xs text-ink">{active}</span>}
           </button>
         </div>
       </div>

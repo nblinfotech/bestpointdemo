@@ -80,7 +80,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
             <button
               type="button"
               onClick={onClose}
-              className="focus-plum absolute end-3 top-3 z-10 grid size-11 place-items-center rounded-[4px] bg-enamel hover:bg-plinth"
+              className="focus-cobalt absolute end-3 top-3 z-10 grid size-11 place-items-center rounded-[4px] bg-enamel hover:bg-plinth"
               aria-label={dict.common.close}
             >
               <X className="size-5" aria-hidden />
@@ -101,7 +101,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
                     onClick={() => setImg(i)}
                     aria-label={im.alt[locale]}
                     aria-pressed={i === img}
-                    className={cn("focus-plum relative size-16 rounded-[4px] bg-enamel", i === img && "ring-2 ring-plum")}
+                    className={cn("focus-cobalt relative size-16 rounded-[4px] bg-enamel", i === img && "ring-2 ring-cobalt")}
                   >
                     <Image src={im.src} alt="" fill unoptimized={im.src.endsWith(".svg")} sizes="64px" className="object-contain p-1" />
                   </button>
@@ -123,7 +123,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
               </p>
               {!product.verified && <p className="rounded-[4px] bg-plinth p-3 text-sm text-ink/70">{dict.common.demoNote}</p>}
               <EnquiryActions product={product} size="sm" />
-              <Link href={productHref(locale, product)} className="link-draw w-fit font-semibold text-plum">
+              <Link href={productHref(locale, product)} className="link-draw w-fit font-semibold text-cobalt">
                 {dict.common.viewDetails}
               </Link>
             </div>

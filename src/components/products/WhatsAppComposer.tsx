@@ -53,7 +53,7 @@ export function WhatsAppComposer() {
         />
       </div>
       <p className="whitespace-pre-line rounded-[4px] border border-enamel/15 p-3 text-sm text-enamel/75">{message}</p>
-      <button type="submit" className="btn btn-leaf w-fit">
+      <button type="submit" className="btn btn-signal w-fit">
         <WhatsAppIcon className="size-5" />
         {dict.contact.send}
       </button>

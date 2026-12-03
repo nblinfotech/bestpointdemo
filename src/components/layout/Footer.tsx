@@ -18,7 +18,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             href={whatsappLink(generalEnquiryMessage(locale))}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-leaf mt-8"
+            className="btn btn-signal mt-8"
           >
             {dict.common.enquireWhatsapp}
           </a>
@@ -40,7 +40,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <ul className="grid gap-2">
             <li><Link className="link-draw" href={`/${locale}`}>Best Point</Link></li>
             <li><Link className="link-draw" href={`/${locale}/products`}>{dict.nav.allProducts}</Link></li>
-            <li><Link className="link-draw" href={`/${locale}/home-appliances`}>{dict.nav.homeAppliances}</Link></li>
             <li><Link className="link-draw" href={`/${locale}/about`}>{dict.nav.about}</Link></li>
             <li><Link className="link-draw" href={`/${locale}/contact`}>{dict.nav.contact}</Link></li>
           </ul>
@@ -56,7 +55,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <a className="link-draw w-fit" href={site.phone.href}><span className="ltr-num tabular">{site.phone.display}</span></a>
             <a className="link-draw w-fit" href={site.mobile.href}><span className="ltr-num tabular">{site.mobile.display}</span></a>
             <a className="link-draw w-fit text-[0.9rem] [overflow-wrap:anywhere]" href={`mailto:${site.email}`}>{site.email}</a>
-            <a className="link-draw w-fit text-leaf-light" href={site.maps.directions} target="_blank" rel="noopener noreferrer">{dict.common.getDirections}</a>
+            <a className="link-draw w-fit text-signal-light" href={site.maps.directions} target="_blank" rel="noopener noreferrer">{dict.common.getDirections}</a>
           </address>
         </div>
       </div>

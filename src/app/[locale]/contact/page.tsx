@@ -76,7 +76,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <WhatsAppComposer />
         </div>
       </section>
-      <section data-theme="dark" className="bg-plum p-[var(--gutter)]" aria-label={dict.contact.mapTitle}>
+      <section data-theme="dark" className="bg-cobalt p-[var(--gutter)]" aria-label={dict.contact.mapTitle}>
         <MapEmbed title={dict.contact.mapTitle} className="h-[60vh]" />
       </section>
     </>

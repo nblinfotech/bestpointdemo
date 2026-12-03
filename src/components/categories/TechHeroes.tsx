@@ -24,10 +24,10 @@ export function ServersHero({ count }: { count: number }) {
     <section data-theme="dark" className="relative overflow-hidden bg-night pb-20 pt-[calc(var(--header-h)+3rem)] text-white">
       <div className="shell grid items-end gap-12 lg:grid-cols-[1fr_minmax(0,26rem)]">
         <Intro title={dict.categories.servers.title} intro={dict.categories.servers.intro} count={count} light />
-        <div aria-hidden className="mx-auto w-full max-w-[26rem] rounded-[10px] bg-[#1a0316] p-3 shadow-[0_40px_80px_-30px_rgb(219_52_154/0.45)] ring-1 ring-white/10">
+        <div aria-hidden className="mx-auto w-full max-w-[26rem] rounded-[10px] bg-[#070b1f] p-3 shadow-[0_40px_80px_-30px_rgb(36_64_240/0.45)] ring-1 ring-white/10">
           <div className="grid gap-1.5 rounded-[6px] bg-black/40 p-3">
             {units.map((_, u) => (
-              <div key={u} className={`flex h-9 items-center gap-1.5 rounded-[3px] px-2 ${u % 4 === 3 ? "bg-[#3a1033]" : "bg-[#24061f]"}`}>
+              <div key={u} className={`flex h-9 items-center gap-1.5 rounded-[3px] px-2 ${u % 4 === 3 ? "bg-[#1a2a8a]" : "bg-[#121a45]"}`}>
                 <span className="h-3 w-2 rounded-[1px] bg-white/30" />
                 <span className="flex flex-1 gap-1">
                   {Array.from({ length: u % 4 === 3 ? 12 : 6 }, (_, i) => (
@@ -60,19 +60,19 @@ export function PosHero({ count }: { count: number }) {
   const { locale, dict } = useLocale();
   const brands = brandsByLine.find((b) => b.key === "pos")!.brands;
   return (
-    <section data-theme="light" className="relative overflow-hidden bg-[#FBE3F0] pb-16 pt-[calc(var(--header-h)+3rem)]">
+    <section data-theme="light" className="relative overflow-hidden bg-[#f6ebc4] pb-16 pt-[calc(var(--header-h)+3rem)]">
       <div className="shell grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,22rem)]">
         <Intro title={dict.categories.pos.title} intro={dict.categories.pos.intro} count={count} />
         <div aria-hidden className="mx-auto w-full max-w-[22rem]">
           <div className="h-5 rounded-t-[10px] bg-ink" />
-          <div className="receipt mx-3 bg-white px-6 pb-8 pt-6 font-display text-[0.92rem] text-ink shadow-[0_30px_50px_-30px_rgb(46_10_40/0.5)]">
+          <div className="receipt mx-3 bg-white px-6 pb-8 pt-6 font-display text-[0.92rem] text-ink shadow-[0_30px_50px_-30px_rgb(14_20_48/0.5)]">
             <p className="text-center font-bold">Best point</p>
             <p className="text-center text-xs text-ink/60" dir="ltr">Al Sabkha Road, Deira</p>
             <div className="my-4 border-t border-dashed border-ink/30" />
             {brands.map((b) => (
               <p key={b} className="flex justify-between">
                 <span>{b}</span>
-                <span className="text-leaf">✓</span>
+                <span className="text-cobalt">✓</span>
               </p>
             ))}
             <div className="my-4 border-t border-dashed border-ink/30" />
@@ -96,7 +96,7 @@ export function NetworkHero({ count }: { count: number }) {
     return { b, x: 250 + Math.cos(a) * 180, y: 220 + Math.sin(a) * 160 };
   });
   return (
-    <section data-theme="dark" className="relative overflow-hidden bg-plum pb-16 pt-[calc(var(--header-h)+3rem)] text-white">
+    <section data-theme="dark" className="relative overflow-hidden bg-cobalt pb-16 pt-[calc(var(--header-h)+3rem)] text-white">
       <div className="shell grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,32rem)]">
         <Intro title={dict.categories.network.title} intro={dict.categories.network.intro} count={count} light />
         <svg viewBox="0 0 500 440" aria-hidden className="w-full">
@@ -108,7 +108,7 @@ export function NetworkHero({ count }: { count: number }) {
                 y1="220"
                 x2={n.x.toFixed(1)}
                 y2={n.y.toFixed(1)}
-                stroke="#6fdc98"
+                stroke="#ffe066"
                 strokeWidth="3"
                 strokeDasharray="6 26"
                 className="packet"
@@ -118,15 +118,15 @@ export function NetworkHero({ count }: { count: number }) {
           ))}
           {nodes.map((n) => (
             <g key={`${n.b}-n`}>
-              <circle cx={n.x.toFixed(1)} cy={n.y.toFixed(1)} r="34" fill="#70005c" stroke="#db349a" strokeWidth="2" />
+              <circle cx={n.x.toFixed(1)} cy={n.y.toFixed(1)} r="34" fill="#1529b8" stroke="#ffd31a" strokeWidth="2" />
               <text x={n.x.toFixed(1)} y={(n.y + 4).toFixed(1)} textAnchor="middle" fill="#fff" fontSize="12" fontWeight="600" fontFamily="var(--font-display)">
                 {n.b}
               </text>
             </g>
           ))}
           <circle cx="250" cy="220" r="46" fill="#fff" />
-          <circle cx="250" cy="220" r="46" fill="none" stroke="#01953f" strokeWidth="3" className="pulse-ring" />
-          <text x="250" y="226" textAnchor="middle" fill="#8a2574" fontSize="15" fontWeight="700" fontFamily="var(--font-display)">
+          <circle cx="250" cy="220" r="46" fill="none" stroke="#ffd31a" strokeWidth="3" className="pulse-ring" />
+          <text x="250" y="226" textAnchor="middle" fill="#2440f0" fontSize="15" fontWeight="700" fontFamily="var(--font-display)">
             bp
           </text>
         </svg>

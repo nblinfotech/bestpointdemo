@@ -58,7 +58,6 @@ export function Header() {
   const dark = theme === "dark";
   const links = [
     { href: `/${locale}/products`, label: dict.nav.showroom },
-    { href: `/${locale}/home-appliances`, label: dict.nav.homeAppliances },
     { href: `/${locale}/laptops`, label: dict.categories.laptops.title },
     { href: `/${locale}/about#services`, label: dict.home.servicesTitle },
     { href: `/${locale}/about`, label: dict.nav.about },
@@ -77,7 +76,7 @@ export function Header() {
     >
       <a
         href="#main"
-        className="btn btn-leaf absolute start-4 top-3 z-10 -translate-y-24 focus:translate-y-0"
+        className="btn btn-signal absolute start-4 top-3 z-10 -translate-y-24 focus:translate-y-0"
       >
         {dict.nav.skip}
       </a>
@@ -136,7 +135,7 @@ export function Header() {
             href={whatsappLink(generalEnquiryMessage(locale))}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-leaf hidden min-h-11 px-4 md:inline-flex"
+            className="btn btn-signal hidden min-h-11 px-4 md:inline-flex"
           >
             <WhatsAppIcon className="size-[1.15rem]" />
             <span>{dict.nav.whatsapp}</span>

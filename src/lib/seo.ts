@@ -69,12 +69,8 @@ export function localBusinessJsonLd(locale: Locale) {
       "POS systems",
       "Network products",
       "Computer accessories",
-      "Home appliances",
-      "Washing machines",
-      "Air conditioners",
       "Laptops",
       "Printers",
-      "Small home appliances",
       "Electronics",
     ],
   };

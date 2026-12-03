@@ -16,8 +16,8 @@
     <stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0.8" stop-color="#8A2574" stop-opacity="0"/>
-    <stop offset="1" stop-color="#8A2574" stop-opacity="0"/>
+    <stop offset="0.8" stop-color="#2440f0" stop-opacity="0"/>
+    <stop offset="1" stop-color="#2440f0" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#FAFBFC"/>
@@ -26,22 +26,22 @@
     <stop offset="1" stop-color="#5D636D"/>
   </linearGradient>
   <radialGradient id="glass" cx="0.38" cy="0.32" r="0.8">
-    <stop offset="0" stop-color="#5B3F72"/>
-    <stop offset="0.55" stop-color="#1F0E2C"/>
-    <stop offset="1" stop-color="#0C0510"/>
+    <stop offset="0" stop-color="#3F4F8F"/>
+    <stop offset="0.55" stop-color="#0E1430"/>
+    <stop offset="1" stop-color="#05070F"/>
   </radialGradient>
   <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#262A33"/>
     <stop offset="1" stop-color="#0A0C10"/>
   </linearGradient>
   <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#3B0533"/>
-    <stop offset="0.55" stop-color="#8A2574"/>
-    <stop offset="1" stop-color="#01953F"/>
+    <stop offset="0" stop-color="#0e1430"/>
+    <stop offset="0.55" stop-color="#2440f0"/>
+    <stop offset="1" stop-color="#ffd31a"/>
   </linearGradient>
   <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#3B0533"/>
-    <stop offset="0.45" stop-color="#DB349A"/>
+    <stop offset="0" stop-color="#0e1430"/>
+    <stop offset="0.45" stop-color="#ffd31a"/>
     <stop offset="0.7" stop-color="#FFB35C"/>
     <stop offset="1" stop-color="#FFE7B0"/>
   </linearGradient>
@@ -49,13 +49,13 @@
   <filter id="tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
-<ellipse cx="500" cy="670" rx="240" ry="22" fill="#2A0524" opacity="0.16" filter="url(#soft)"/>
+<ellipse cx="500" cy="670" rx="240" ry="22" fill="#070b1f" opacity="0.16" filter="url(#soft)"/>
 <g>
 <ellipse cx="500" cy="540" rx="290" ry="74" fill="#C3C8C3"/>
 <rect x="210" y="500" width="580" height="40" fill="#C3C8C3"/>
 <ellipse cx="500" cy="500" rx="290" ry="74" fill="url(#body)"/>
 <ellipse cx="500" cy="500" rx="290" ry="74" fill="url(#rim)"/>
-<ellipse cx="500" cy="500" rx="56" ry="15" fill="none" stroke="#8A2574" stroke-width="7" opacity="0.9"/>
-<ellipse cx="500" cy="500" rx="56" ry="15" fill="none" stroke="#8A2574" stroke-width="16" opacity="0.15"/>
+<ellipse cx="500" cy="500" rx="56" ry="15" fill="none" stroke="#2440f0" stroke-width="7" opacity="0.9"/>
+<ellipse cx="500" cy="500" rx="56" ry="15" fill="none" stroke="#2440f0" stroke-width="16" opacity="0.15"/>
 <ellipse cx="430" cy="474" rx="170" ry="22" fill="#fff" opacity="0.5"/></g>
 </svg>

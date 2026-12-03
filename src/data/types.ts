@@ -7,33 +7,17 @@ export type Localized = { en: string; ar: string };
 export type LocalizedList = { en: string[]; ar: string[] };
 
 export type CategoryKey =
-  | "large"
-  | "washing"
-  | "cooling"
   | "laptops"
   | "printers"
-  | "small"
   | "electronics"
   | "servers"
   | "pos"
   | "network";
 
 export type RenderKind =
-  | "washer"
-  | "dishwasher"
-  | "fridge-sbs"
-  | "fridge-dd"
-  | "ac-split"
-  | "ac-portable"
   | "laptop"
   | "printer-laser"
   | "printer-ink"
-  | "airfryer"
-  | "blender"
-  | "kettle"
-  | "microwave"
-  | "iron"
-  | "coffee"
   | "tv"
   | "desktop"
   | "server-tower"
@@ -49,14 +33,6 @@ export type Finish = "white" | "silver" | "graphite" | "black";
 
 export type SpecKey =
   | "type"
-  | "capacity"
-  | "spin"
-  | "energy"
-  | "programmes"
-  | "coolingCapacity"
-  | "tonnage"
-  | "compressor"
-  | "coverage"
   | "screen"
   | "processor"
   | "memory"
@@ -67,12 +43,8 @@ export type SpecKey =
   | "printSpeed"
   | "functions"
   | "connectivity"
-  | "power"
-  | "volume"
   | "resolution"
   | "refresh"
-  | "placeSettings"
-  | "noise"
   | "dimensions"
   | "ports"
   | "wireless"
@@ -117,7 +89,6 @@ export type Category = {
   route: string | null;
   name: Localized;
   blurb: Localized;
-  group: "home" | "tech";
   /** Representative render used in navigation and category panels. */
   cover: string;
 };

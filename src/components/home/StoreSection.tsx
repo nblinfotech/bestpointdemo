@@ -28,7 +28,7 @@ export function StoreSection({ locale, dict }: { locale: Locale; dict: Dictionar
               {dict.home.storeTitle}
             </h2>
             {/* Street-sign plate */}
-            <div className="mt-8 rounded-[14px] bg-plum p-2 text-white shadow-[0_24px_50px_-24px_rgb(46_10_40/0.6)]">
+            <div className="mt-8 rounded-[14px] bg-cobalt p-2 text-white shadow-[0_24px_50px_-24px_rgb(14_20_48/0.6)]">
               <div className="rounded-[10px] border-2 border-white/90 p-5 md:p-7">
                 <div className="flex items-start justify-between gap-4 text-white/85">
                   <span>{ar ? `${a.areaAr}، ${a.cityAr}` : `${a.area}, ${a.city}`}</span>
@@ -71,7 +71,7 @@ export function StoreSection({ locale, dict }: { locale: Locale; dict: Dictionar
               </div>
             </dl>
             <div className="mt-10 flex flex-wrap gap-2">
-              <a href={whatsappLink(generalEnquiryMessage(locale))} target="_blank" rel="noopener noreferrer" className="btn btn-leaf">
+              <a href={whatsappLink(generalEnquiryMessage(locale))} target="_blank" rel="noopener noreferrer" className="btn btn-signal">
                 <WhatsAppIcon className="size-5" />
                 <span>{dict.common.enquireWhatsapp}</span>
               </a>
@@ -83,7 +83,7 @@ export function StoreSection({ locale, dict }: { locale: Locale; dict: Dictionar
           </div>
           <div className="relative">
             <MapEmbed title={dict.contact.mapTitle} className="h-full min-h-[26rem] rounded-[14px]" />
-            <BpMark className="absolute -bottom-6 end-6 h-20 w-auto drop-shadow-[0_6px_10px_rgb(46_10_40/0.25)]" />
+            <BpMark className="absolute -bottom-6 end-6 h-20 w-auto drop-shadow-[0_6px_10px_rgb(14_20_48/0.25)]" />
           </div>
         </div>
       </div>

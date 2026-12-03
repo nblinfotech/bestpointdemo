@@ -67,9 +67,9 @@ export function Hero() {
       tl.to("[data-hero-line='0']", { xPercent: -14 * dir, ease: "none" }, 0)
         .to("[data-hero-line='1']", { xPercent: 12 * dir, ease: "none" }, 0)
         .to("[data-hero-line='2']", { xPercent: -8 * dir, ease: "none" }, 0)
-        .to("[data-depth='washer']", { yPercent: -18, ease: "none" }, 0)
+        .to("[data-depth='server']", { yPercent: -18, ease: "none" }, 0)
         .to("[data-depth='laptop']", { yPercent: -45, xPercent: 10 * dir, ease: "none" }, 0)
-        .to("[data-depth='ac']", { yPercent: -70, ease: "none" }, 0)
+        .to("[data-depth='router']", { yPercent: -70, ease: "none" }, 0)
         .to("[data-hero-board]", { yPercent: 12, ease: "none" }, 0);
     },
     { scope: root, dependencies: [rtl] },
@@ -109,21 +109,21 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none relative h-[86vw] max-h-[30rem] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
           <div
             data-hero-board
-            className="absolute -z-10 bg-plum max-lg:start-[16%] max-lg:end-0 max-lg:bottom-[8%] max-lg:top-[10%] lg:bottom-0 lg:start-[17%] lg:top-[46%] lg:w-[27%] rtl:lg:start-[40%]"
+            className="absolute -z-10 bg-cobalt max-lg:start-[16%] max-lg:end-0 max-lg:bottom-[8%] max-lg:top-[10%] lg:bottom-0 lg:start-[17%] lg:top-[46%] lg:w-[27%] rtl:lg:start-[40%]"
           >
             <span className="absolute inset-x-0 top-[12%] h-px bg-enamel/25" />
           </div>
-          <div data-depth="ac" className="absolute end-[3%] top-[-3%] z-20 w-[27%] max-lg:end-[-6%] max-lg:top-[-6%] max-lg:w-[64%]">
+          <div data-depth="router" className="absolute end-[3%] top-[-3%] z-20 w-[27%] max-lg:end-[-6%] max-lg:top-[-6%] max-lg:w-[64%]">
             <div data-hero-product style={depth(-26)} className="will-change-transform">
-              <Image src={renderSrc("gree-split-ac-1-5-ton")} alt="" width={1000} height={1000} unoptimized preload loading="eager" />
+              <Image src={renderSrc("tp-link-wifi-router")} alt="" width={1000} height={1000} unoptimized preload loading="eager" />
             </div>
           </div>
           <div
-            data-depth="washer"
+            data-depth="server"
             className="absolute start-[14%] top-[22%] z-20 w-[min(36%,34rem)] rtl:lg:start-[37%] rtl:lg:w-[min(32%,30rem)] max-lg:start-[-4%] max-lg:top-auto max-lg:bottom-0 max-lg:w-[62%]"
           >
             <div data-hero-product style={depth(18)} className="will-change-transform">
-              <Image src={renderSrc("lg-front-load-washer-9kg")} alt="" width={1000} height={1000} unoptimized preload loading="eager" />
+              <Image src={renderSrc("hp-proliant-tower-server")} alt="" width={1000} height={1000} unoptimized preload loading="eager" />
             </div>
           </div>
           <div data-depth="laptop" className="absolute bottom-[-12%] end-[2%] z-40 w-[28%] max-lg:end-[-8%] max-lg:bottom-[-6%] max-lg:w-[60%]">
@@ -143,7 +143,7 @@ export function Hero() {
           <MagneticLink href={`/${locale}/products`} className="btn-ink">
             {dict.home.heroExplore}
           </MagneticLink>
-          <MagneticLink href={whatsappLink(generalEnquiryMessage(locale))} className="btn-leaf">
+          <MagneticLink href={whatsappLink(generalEnquiryMessage(locale))} className="btn-signal">
             <WhatsAppIcon className="size-5" />
             <span>{dict.home.heroWhatsapp}</span>
           </MagneticLink>

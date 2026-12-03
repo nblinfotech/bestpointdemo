@@ -42,16 +42,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 const tint: Record<string, string> = {
-  washing: "bg-[#F1E4EE]",
-  cooling: "bg-[#ECE5F3]",
-  large: "bg-plinth",
-  small: "bg-[#FBE3F0]",
-  laptops: "bg-[#EFE6EE]",
-  printers: "bg-[#EFE6EE]",
-  electronics: "bg-[#EFE6EE]",
-  servers: "bg-[#EFE6EE]",
-  pos: "bg-[#FBE3F0]",
-  network: "bg-[#ECE5F3]",
+  laptops: "bg-[#dfe1ea]",
+  printers: "bg-[#dfe1ea]",
+  electronics: "bg-[#dfe1ea]",
+  servers: "bg-[#dfe1ea]",
+  pos: "bg-[#f6ebc4]",
+  network: "bg-[#dfe5f8]",
 };
 
 /** Product schema only for verified inventory: demo listings never emit it. */
@@ -139,7 +135,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <dt className="text-sm text-steel">{dict.common.model}</dt>
                 <dd className="tabular font-semibold">{p.model}</dd>
               </div>
-              <div className="col-span-2 bg-plum p-4 text-white">
+              <div className="col-span-2 bg-cobalt p-4 text-white">
                 <dt className="text-sm text-white/75">{dict.product.priceLabel}</dt>
                 <dd className="display text-[1.24rem]">{p.price !== null ? `AED ${p.price.toLocaleString("en-AE")}` : dict.common.enquirePrice}</dd>
               </div>
@@ -155,7 +151,7 @@ export default async function ProductPage({ params }: { params: Params }) {
               </a>
             </div>
 
-            {!p.verified && <p className="mt-8 border-s-4 border-leaf ps-4 text-sm text-ink/70">{dict.common.demoNote}</p>}
+            {!p.verified && <p className="mt-8 border-s-4 border-signal ps-4 text-sm text-ink/70">{dict.common.demoNote}</p>}
           </div>
         </div>
       </section>

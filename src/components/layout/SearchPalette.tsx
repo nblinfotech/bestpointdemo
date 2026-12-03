@@ -102,7 +102,7 @@ export function SearchPalette() {
             aria-modal="true"
             aria-label={dict.nav.search}
             data-lenis-prevent
-            className="w-full max-w-2xl overflow-hidden rounded-[6px] bg-enamel text-ink shadow-[0_40px_120px_-20px_rgb(42_5_36/0.6)]"
+            className="w-full max-w-2xl overflow-hidden rounded-[6px] bg-enamel text-ink shadow-[0_40px_120px_-20px_rgb(7_11_31/0.6)]"
             initial={{ y: -24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -12, opacity: 0 }}
@@ -159,7 +159,7 @@ export function SearchPalette() {
                         </span>
                         <span className="block truncate font-semibold">{p.name[locale]}</span>
                       </span>
-                      {i === active && <span className="hidden text-sm text-plum sm:block">{dict.common.viewDetails}</span>}
+                      {i === active && <span className="hidden text-sm text-cobalt sm:block">{dict.common.viewDetails}</span>}
                     </Link>
                   </li>
                 ))}
@@ -169,7 +169,7 @@ export function SearchPalette() {
               <div className="border-t border-[var(--line)] px-5 py-3">
                 <button
                   type="button"
-                  className="link-draw font-semibold text-plum"
+                  className="link-draw font-semibold text-cobalt"
                   onClick={() => go(`/${locale}/products?q=${encodeURIComponent(query.trim())}`)}
                 >
                   {dict.nav.viewAllResults}

@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   Best Point — design tokens, taken from the company profile:
-   plum and purple pages, magenta swooshes, the green "p" of the logo.
+   Best Point — design tokens: the original blue and yellow theme.
+   Enamel (appliance white), Ink (navy), Cobalt (signboard),
+   Signal (the point), Steel (secondary text)
    ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-enamel: #fcf9fb;
-  --color-plinth: #f4eaf1;
-  --color-mist: #e6d3e1;
-  --color-ink: #2e0a28;
-  --color-night: #2a0524;
-  --color-plum: #8a2574;
-  --color-plum-deep: #70005c;
-  --color-magenta: #db349a;
-  --color-orchid: #a71580;
-  --color-leaf: #01953f;
-  --color-leaf-deep: #017a34;
-  --color-leaf-light: #6fdc98;
-  --color-steel: #7b6476;
+  --color-enamel: #eef0ec;
+  --color-plinth: #e1e4df;
+  --color-mist: #c9cfdc;
+  --color-ink: #0e1430;
+  --color-night: #070b1f;
+  --color-cobalt: #2440f0;
+  --color-cobalt-deep: #1529b8;
+  --color-cobalt-light: #4a63ff;
+  --color-signal: #ffd31a;
+  --color-signal-deep: #f2c200;
+  --color-signal-light: #ffe066;
+  --color-steel: #69728a;
 
   --font-display: var(--nf-display), var(--nf-arabic), system-ui, sans-serif;
   --font-sans: var(--nf-body), var(--nf-arabic), system-ui, sans-serif;
@@ -32,8 +32,8 @@
 :root {
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --header-h: 4.75rem;
-  --line: rgb(46 10 40 / 0.14);
-  --line-light: rgb(252 249 251 / 0.16);
+  --line: rgb(14 20 48 / 0.14);
+  --line-light: rgb(238 240 236 / 0.16);
   color-scheme: light;
 }
 
@@ -69,19 +69,19 @@ body {
 }
 
 ::selection {
-  background: var(--color-magenta);
-  color: #fff;
+  background: var(--color-signal);
+  color: var(--color-ink);
 }
 
 /* Focus: always visible, on-brand */
 :focus-visible {
-  outline: 3px solid var(--color-magenta);
+  outline: 3px solid var(--color-signal);
   outline-offset: 3px;
   border-radius: 2px;
 }
 .on-light :focus-visible,
-.focus-plum:focus-visible {
-  outline-color: var(--color-plum);
+.focus-cobalt:focus-visible {
+  outline-color: var(--color-cobalt);
 }
 
 @layer components {
@@ -162,7 +162,7 @@ body {
   width: 0.62em;
   height: 0.62em;
   border-radius: 999px;
-  background: var(--color-leaf);
+  background: var(--color-signal);
   vertical-align: baseline;
 }
 
@@ -184,26 +184,26 @@ body {
     transform 0.25s var(--ease-out-expo);
   white-space: nowrap;
 }
-.btn-leaf {
-  background: var(--color-leaf-deep);
-  color: #fff;
+.btn-signal {
+  background: var(--color-signal);
+  color: var(--color-ink);
 }
-.btn-leaf:hover {
-  background: #00742F;
+.btn-signal:hover {
+  background: #ffe066;
 }
 .btn-ink {
   background: var(--color-ink);
   color: var(--color-enamel);
 }
 .btn-ink:hover {
-  background: var(--color-plum-deep);
+  background: var(--color-cobalt-deep);
 }
-.btn-plum {
-  background: var(--color-plum);
+.btn-cobalt {
+  background: var(--color-cobalt);
   color: #fff;
 }
-.btn-plum:hover {
-  background: var(--color-plum-deep);
+.btn-cobalt:hover {
+  background: var(--color-cobalt-deep);
 }
 .btn-line {
   box-shadow: inset 0 0 0 1.5px currentColor;
@@ -236,7 +236,7 @@ body {
 
 /* Shutter slats */
 .slats {
-  background-color: #70005c;
+  background-color: #1529b8;
   background-image:
     repeating-linear-gradient(
       to bottom,
@@ -247,7 +247,7 @@ body {
       rgb(0 0 0 / 0.35) 22px,
       rgb(0 0 0 / 0.35) 24px
     ),
-    linear-gradient(90deg, #4A0A3E, #8A2574 50%, #4A0A3E);
+    linear-gradient(90deg, #121a45, #2440f0 50%, #121a45);
 }
 
 /* Fine grain to keep flat fields from looking digital */
@@ -263,7 +263,7 @@ body {
 
 /* Blueprint grid for the tech lens */
 .blueprint {
-  background-color: #4E0A42;
+  background-color: #0a1a7a;
   background-image:
     linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px),
     linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px),
@@ -353,41 +353,6 @@ body {
 }
 .airflow {
   animation: airflow 2s linear infinite;
-}
-
-/* Thermostat slider */
-.thermo {
-  appearance: none;
-  height: 2.75rem;
-  background: transparent;
-  cursor: pointer;
-}
-.thermo::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #8A2574, #f2a541);
-}
-.thermo::-moz-range-track {
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #8A2574, #f2a541);
-}
-.thermo::-webkit-slider-thumb {
-  appearance: none;
-  width: 28px;
-  height: 28px;
-  margin-top: -11px;
-  border-radius: 50%;
-  background: #01953F;
-  box-shadow: 0 0 0 4px #2E0A28;
-}
-.thermo::-moz-range-thumb {
-  width: 28px;
-  height: 28px;
-  border: 0;
-  border-radius: 50%;
-  background: #01953F;
-  box-shadow: 0 0 0 4px #2E0A28;
 }
 
 /* Sticky bars sit under the header while it is visible */
