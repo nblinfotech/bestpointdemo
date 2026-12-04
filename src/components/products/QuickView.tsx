@@ -59,7 +59,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
     <AnimatePresence>
       {product && (
         <motion.div
-          className="fixed inset-0 z-[85] flex items-end justify-center bg-ink/60 md:items-center md:p-6"
+          className="fixed inset-0 z-[85] flex items-end justify-center bg-[rgb(7_11_31/0.6)] md:items-center md:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

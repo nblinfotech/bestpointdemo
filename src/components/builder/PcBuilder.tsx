@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
-import { AlertTriangle, Check, CheckCircle2, ClipboardCopy, Plus, RotateCcw, Sparkles, Wand2, Zap } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, ClipboardCopy, Plus, RotateCcw, ShoppingBag, Sparkles, Wand2, Zap } from "lucide-react";
 import { whatsappLink } from "@/config/site";
 import {
   categories,
@@ -23,6 +23,8 @@ import { BuildPreview, type PreviewLook } from "./BuildPreview";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
+import { useCart } from "@/components/cart/CartProvider";
+import { renderSrc } from "@/data/catalog";
 
 const groups: GroupKey[] = ["hardware", "personal", "software", "accessories", "details"];
 const spinFor = (watts = 0) => (watts >= 500 ? 0.9 : watts >= 350 ? 1.3 : watts >= 280 ? 1.7 : watts >= 200 ? 2.2 : watts > 0 ? 3 : 5);
@@ -42,6 +44,25 @@ export function PcBuilder() {
   const [copied, setCopied] = useState(false);
   const [active, setActive] = useState<CategoryKey>("cpu");
   const notesId = useId();
+  const { add } = useCart();
+  const [addedBuild, setAddedBuild] = useState(false);
+
+  const addBuild = (from: HTMLElement) => {
+    const main: CategoryKey[] = ["cpu", "gpu", "ram", "storage", "board", "cooler", "psu", "case", "lighting", "os", "monitor", "peripherals", "headset"];
+    add(
+      {
+        key: `b:${main.map((k) => build[k]?.[0]).join("|")}`,
+        kind: "build",
+        name: dict.cart.build,
+        details: main.filter((k) => !(build[k]?.[0] === "none")).map((k) => `${b.cats[k].title}: ${chosen(k)}`),
+        image: renderSrc("best-point-custom-gaming-pc"),
+        line: "pc",
+      },
+      from,
+    );
+    setAddedBuild(true);
+    window.setTimeout(() => setAddedBuild(false), 1600);
+  };
 
   const apply = (next: Build, changed?: CategoryKey) => setState(normalize(next, changed));
 
@@ -322,6 +343,7 @@ export function PcBuilder() {
         <aside aria-labelledby="build-summary" className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
           <div
             data-lenis-prevent
+            data-theme="dark"
             className="overflow-hidden rounded-[12px] bg-night text-enamel lg:max-h-[calc(100svh-var(--header-h)-2.5rem)] lg:overflow-y-auto"
           >
             <div className="relative aspect-[8/5] px-3 pt-4">
@@ -445,9 +467,17 @@ export function PcBuilder() {
               </section>
 
               <div className="grid gap-2">
-                <button type="submit" form="pc-builder" className="btn btn-signal w-full justify-center">
+                <button type="submit" form="pc-builder" className="btn btn-signal press w-full justify-center">
                   <WhatsAppIcon className="size-5" />
                   {b.send}
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => addBuild(e.currentTarget)}
+                  className={cn("btn press w-full justify-center transition-colors", addedBuild ? "bg-[#2fbf71] text-white" : "bg-enamel/10 text-enamel hover:bg-enamel/20")}
+                >
+                  {addedBuild ? <Check className="size-5" strokeWidth={3} aria-hidden /> : <ShoppingBag className="size-5" aria-hidden />}
+                  {addedBuild ? dict.cart.added : dict.cart.addBuild}
                 </button>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <button
@@ -484,6 +514,32 @@ export function PcBuilder() {
             </div>
           </div>
         </aside>
+      </div>
+
+      {/* Phone: build summary bar above the tab bar */}
+      <div className="fixed inset-x-3 z-[58] lg:hidden" style={{ bottom: "calc(4.6rem + env(safe-area-inset-bottom))" }}>
+        <div className="flex items-center gap-2 rounded-[20px] bg-night/95 p-2 ps-4 text-enamel shadow-[0_18px_40px_-14px_rgb(7_11_31/0.7)] ring-1 ring-white/10 backdrop-blur-xl" data-theme="dark">
+          <a href="#build-summary" className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 text-xs text-enamel/60">
+              {notices.some((x) => x.tone === "warn") ? <AlertTriangle className="size-3.5 text-signal" aria-hidden /> : <CheckCircle2 className="size-3.5 text-[#2fbf71]" aria-hidden />}
+              {b.summary}
+            </p>
+            <p className="truncate text-sm font-semibold">
+              <bdi>{chosen("gpu")}</bdi>
+            </p>
+          </a>
+          <button
+            type="button"
+            onClick={(e) => addBuild(e.currentTarget)}
+            aria-label={dict.cart.addBuild}
+            className={cn("press grid size-11 shrink-0 place-items-center rounded-[12px]", addedBuild ? "bg-[#2fbf71] text-white" : "bg-enamel/10")}
+          >
+            {addedBuild ? <Check className="size-5" strokeWidth={3} aria-hidden /> : <ShoppingBag className="size-5" aria-hidden />}
+          </button>
+          <button type="submit" form="pc-builder" aria-label={b.send} className="press grid size-11 shrink-0 place-items-center rounded-[12px] bg-signal text-ink">
+            <WhatsAppIcon className="size-5" />
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -6,11 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { whatsappLink, generalEnquiryMessage } from "@/config/site";
 import { switchLocalePath } from "@/lib/i18n";
-import { openMenu, openSearch } from "@/lib/events";
+import { openMenu, openSearch, SHOW_HEADER } from "@/lib/events";
 import { cn } from "@/lib/cn";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useLocale } from "./LocaleProvider";
+import { ThemeToggle, useMode } from "./ThemeToggle";
+import { CartIcon } from "@/components/cart/CartButtons";
 
 /**
  * Header adapts to whatever section sits beneath it ([data-theme="dark"]),
@@ -55,7 +57,14 @@ export function Header() {
     document.documentElement.dataset.header = hidden ? "hidden" : "shown";
   }, [hidden]);
 
+  useEffect(() => {
+    const show = () => setHidden(false);
+    window.addEventListener(SHOW_HEADER, show);
+    return () => window.removeEventListener(SHOW_HEADER, show);
+  }, []);
+
   const dark = theme === "dark";
+  const mode = useMode();
   const links = [
     { href: `/${locale}/products`, label: dict.nav.showroom },
     { href: `/${locale}/laptops`, label: dict.categories.laptops.title },
@@ -68,6 +77,7 @@ export function Header() {
 
   return (
     <header
+      data-theme={theme}
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color] duration-500 ease-[var(--ease-out-expo)]",
         hidden && "-translate-y-full",
@@ -84,7 +94,7 @@ export function Header() {
       </a>
       <div className="shell flex h-[var(--header-h)] items-center gap-6 xl:gap-4 2xl:gap-6">
         <Link href={`/${locale}`} aria-label="Best Point, home" className="shrink-0">
-          <Wordmark tone={dark ? "light" : "ink"} className="text-[1.45rem] sm:text-[1.6rem]" />
+          <Wordmark tone={dark || mode === "dark" ? "light" : "ink"} className="text-[1.45rem] sm:text-[1.6rem]" />
         </Link>
 
         <nav aria-label="Primary" className="ms-2 hidden xl:block 2xl:ms-4">
@@ -107,6 +117,16 @@ export function Header() {
         </nav>
 
         <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={openSearch}
+            aria-label={dict.nav.search}
+            className={cn("press grid size-11 place-items-center rounded-full md:hidden", dark ? "bg-enamel/10" : "bg-ink/[0.06]")}
+          >
+            <Search className="size-[1.15rem]" aria-hidden />
+          </button>
+          <ThemeToggle tone={dark ? "onDark" : "auto"} />
+          <CartIcon className={cn("hidden size-11 rounded-full md:grid", dark ? "hover:bg-enamel/10" : "hover:bg-ink/[0.06]")} />
           <button
             type="button"
             onClick={openSearch}

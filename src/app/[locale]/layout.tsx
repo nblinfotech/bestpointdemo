@@ -16,6 +16,9 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { IntroShutter } from "@/components/motion/IntroShutter";
 import { RouteShutter } from "@/components/motion/RouteShutter";
 import { RevealObserver } from "@/components/motion/RevealObserver";
+import { CartProvider } from "@/components/cart/CartProvider";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { modeScript } from "@/components/layout/ThemeToggle";
 
 export const dynamicParams = false;
 
@@ -31,6 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     applicationName: site.name,
     ...pageMetadata({ locale, path: "" }),
     formatDetection: { telephone: true },
+    appleWebApp: { capable: true, title: "Best Point", statusBarStyle: "black-translucent" },
     category: "Electronics store",
     // Paste the codes from Google Search Console and Bing Webmaster Tools into
     // the hosting environment's variables; nothing is emitted until they exist.
@@ -42,9 +46,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport: Viewport = {
-  themeColor: "#eef0ec",
+  themeColor: "#0a0f24",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 /** Hide reveal targets before first paint; show everything if hydration never happens. */
@@ -68,12 +73,14 @@ export default async function LocaleLayout({
     <html
       lang={locale === "ar" ? "ar-AE" : "en-AE"}
       dir={dirFor(locale)}
+      data-mode="dark"
       className={`${displayFont.variable} ${bodyFont.variable} ${arabicFont.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
         <style>{`html[data-intro="skip"] .intro-shutter{display:none}`}</style>
         <noscript>
           <style>{`.intro-shutter,.route-shutter{display:none}`}</style>
@@ -86,6 +93,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <LocaleProvider locale={locale} dict={dict}>
+          <CartProvider>
           <IntroShutter />
           <RouteShutter />
           <SmoothScroll />
@@ -99,6 +107,8 @@ export default async function LocaleLayout({
           <Footer locale={locale} dict={dict} />
           <WhatsAppFloat />
           <MobileDock />
+          <CartDrawer />
+          </CartProvider>
         </LocaleProvider>
       </body>
     </html>

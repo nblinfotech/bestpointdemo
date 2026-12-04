@@ -12,6 +12,7 @@ import { OPEN_MENU, openSearch } from "@/lib/events";
 import { getLenis } from "@/components/motion/SmoothScroll";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useLocale } from "./LocaleProvider";
+import { ThemeToggle } from "./ThemeToggle";
 
 const cats = getCategories();
 
@@ -86,6 +87,7 @@ export function MenuOverlay() {
           aria-modal="true"
           aria-label={dict.nav.menu}
           data-lenis-prevent
+          data-theme="dark"
           className="fixed inset-0 z-[80] overflow-y-auto bg-cobalt text-enamel"
           initial={reduced ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
           animate={reduced ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
@@ -94,6 +96,8 @@ export function MenuOverlay() {
         >
           <div className="shell flex h-[var(--header-h)] items-center justify-between">
             <span className="text-sm text-enamel/75">{dict.nav.store}</span>
+            <div className="flex items-center gap-2">
+            <ThemeToggle tone="onDark" />
             <button
               type="button"
               onClick={close}
@@ -102,6 +106,7 @@ export function MenuOverlay() {
               <span>{dict.nav.close}</span>
               <X className="size-5" aria-hidden />
             </button>
+            </div>
           </div>
 
           <div className="shell grid gap-10 pb-28 pt-4 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-14">

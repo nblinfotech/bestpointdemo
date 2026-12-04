@@ -90,7 +90,7 @@ export function SearchPalette() {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[85] flex items-start justify-center bg-ink/55 px-3 pt-[9vh] backdrop-blur-[2px]"
+          className="fixed inset-0 z-[85] flex items-start justify-center bg-[rgb(7_11_31/0.55)] px-3 pt-[9vh] backdrop-blur-[2px]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

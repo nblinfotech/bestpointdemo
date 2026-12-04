@@ -16,6 +16,7 @@ import { getDictionary, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { EnquiryActions } from "@/components/products/EnquiryActions";
+import { MobileProductBar } from "@/components/products/MobileProductBar";
 import { SpecList } from "@/components/products/SpecList";
 import { RelatedProducts } from "@/components/products/RelatedProducts";
 
@@ -192,6 +193,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       </section>
 
       <RelatedProducts products={getRelatedProducts(p)} title={dict.product.related} />
+      <MobileProductBar product={p} />
     </>
   );
 }

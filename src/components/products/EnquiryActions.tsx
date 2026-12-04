@@ -6,6 +6,7 @@ import type { Product } from "@/data/types";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
+import { AddToCart } from "@/components/cart/CartButtons";
 
 export function productWhatsappHref(locale: "en" | "ar", product: Product) {
   // Gaming and custom PCs go to the PC builds line; everything else to the general line.
@@ -29,6 +30,7 @@ export function EnquiryActions({
   const { locale, dict } = useLocale();
   return (
     <div className={cn("flex flex-wrap gap-2", className)}>
+      <AddToCart product={product} tone={tone === "dark" ? "light" : "ink"} className={cn(size === "sm" && "min-h-11 px-4 text-[0.95rem]")} />
       <a
         href={productWhatsappHref(locale, product)}
         target="_blank"

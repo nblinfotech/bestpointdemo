@@ -255,7 +255,7 @@ export function RoomExplorer() {
             <p className="text-sm text-enamel/60">{product.brand}</p>
             <h3 className="display text-[1.49rem]">{product.name[locale]}</h3>
             <SpecList product={product} keys={product.keySpecs} locale={locale} dict={dict} tone="dark" />
-            <EnquiryActions product={product} showCall={false} size="sm" />
+            <EnquiryActions product={product} showCall={false} size="sm" tone="dark" />
             <Link href={productHref(locale, product)} className="link-draw w-fit font-semibold text-signal-light">
               {dict.common.viewDetails}
             </Link>

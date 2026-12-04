@@ -56,7 +56,7 @@ export function ProductGallery({ images, tint }: { images: ProductImage[]; tint:
     <div className="flex flex-col gap-3">
       <div
         ref={frame}
-        className={cn("group relative aspect-square overflow-hidden rounded-[4px]", tint, fine ? "cursor-zoom-in" : "")}
+        className={cn("tile group relative aspect-square overflow-hidden rounded-[14px]", tint, fine ? "cursor-zoom-in" : "")}
         onPointerEnter={() => fine && setZoom(true)}
         onPointerLeave={() => setZoom(false)}
         onPointerMove={fine ? onMove : undefined}

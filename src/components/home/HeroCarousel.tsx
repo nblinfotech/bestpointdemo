@@ -14,32 +14,35 @@ import { cn } from "@/lib/cn";
 
 const DURATION = 5000;
 
-/** Visual set-up for each slide; the words live in the dictionary. */
+/**
+ * Visual set-up for each slide; the words live in the dictionary. Colours use
+ * the theme tokens, so the carousel is light in light mode and navy in dark.
+ */
 const looks = [
   {
     href: "/assemble-your-pc",
-    bg: "bg-night",
+    bg: "bg-enamel",
     glow: "rgb(36 64 240 / 0.55)",
     main: "best-point-custom-gaming-pc",
     side: "samsung-odyssey-g5-27",
   },
   {
     href: "/gaming",
-    bg: "bg-[#0a1033]",
+    bg: "bg-plinth",
     glow: "rgb(63 208 255 / 0.35)",
     main: "asus-rog-strix-g16",
     side: "lenovo-legion-tower-5",
   },
   {
     href: "/laptops",
-    bg: "bg-cobalt-deep",
+    bg: "bg-enamel",
     glow: "rgb(255 211 26 / 0.3)",
     main: "dell-inspiron-15",
     side: "hp-all-in-one-24",
   },
   {
     href: "/products",
-    bg: "bg-ink",
+    bg: "bg-plinth",
     glow: "rgb(36 64 240 / 0.45)",
     main: "hp-proliant-tower-server",
     side: "pozer-pos-terminal",
@@ -85,10 +88,10 @@ export function HeroCarousel() {
 
   return (
     <section
-      data-theme="dark"
+      data-theme="light"
       aria-roledescription="carousel"
       aria-label={dict.home.carouselLabel}
-      className={cn("relative isolate flex min-h-[100svh] flex-col overflow-hidden text-enamel transition-colors duration-700", look.bg)}
+      className={cn("relative isolate flex min-h-[100svh] flex-col overflow-hidden text-ink transition-colors duration-700", look.bg)}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocusCapture={() => setHeld(true)}
@@ -129,13 +132,13 @@ export function HeroCarousel() {
             transition={{ duration: reduced ? 0.2 : 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="relative z-10 max-lg:order-2">
-              <motion.p {...line(0)} className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-signal">
+              <motion.p {...line(0)} className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-cobalt">
                 <span className="tabular">{String(index + 1).padStart(2, "0")}</span>
-                <span className="h-px w-8 bg-signal/60" aria-hidden />
+                <span className="h-px w-8 bg-cobalt/60" aria-hidden />
                 <span>{s.eyebrow}</span>
               </motion.p>
               <motion.h2 {...line(1)} className="display mt-4 max-w-[14ch] text-[clamp(2.4rem,6.2vw,5.75rem)] rtl:text-[clamp(2.2rem,5.4vw,5rem)]">{s.title}</motion.h2>
-              <motion.p {...line(2)} className="lede mt-5 max-w-[42ch] text-enamel/80">{s.text}</motion.p>
+              <motion.p {...line(2)} className="lede mt-5 max-w-[42ch] text-ink/75">{s.text}</motion.p>
               <motion.div {...line(3)} className="mt-8 flex flex-wrap gap-2">
                 <Link href={`/${locale}${look.href}`} className="btn btn-signal">
                   {s.cta}
@@ -151,7 +154,7 @@ export function HeroCarousel() {
                 </a>
               </motion.div>
             </div>
-            <div aria-hidden className="relative mx-auto aspect-[5/4] w-full max-w-[40rem] max-lg:order-1 max-lg:max-w-[26rem]">
+            <div aria-hidden className="relative mx-auto aspect-[5/4] w-full max-w-[40rem] max-lg:order-1 max-lg:max-w-[19rem] max-sm:aspect-[16/11]">
               <motion.div
                 className="absolute inset-y-0 end-0 w-[78%]"
                 initial={{ scale: reduced ? 1 : 0.92, opacity: 0 }}
@@ -184,7 +187,7 @@ export function HeroCarousel() {
               aria-current={i === index}
               className="group grid min-h-11 flex-1 content-center gap-2 text-start"
             >
-              <span className="relative block h-[3px] overflow-hidden rounded-full bg-enamel/20">
+              <span className="relative block h-[3px] overflow-hidden rounded-full bg-ink/15">
                 <span
                   key={`${index}-${running}`}
                   className={cn(
@@ -196,7 +199,7 @@ export function HeroCarousel() {
                   style={i === index && running ? { animationDuration: `${DURATION}ms` } : undefined}
                 />
               </span>
-              <span className={cn("hidden truncate text-sm transition-colors md:block", i === index ? "text-enamel" : "text-enamel/55 group-hover:text-enamel/85")}>
+              <span className={cn("hidden truncate text-sm transition-colors md:block", i === index ? "text-ink" : "text-ink/55 group-hover:text-ink/85")}>
                 {sl.eyebrow}
               </span>
             </button>
@@ -207,7 +210,7 @@ export function HeroCarousel() {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? dict.home.pause : dict.home.play}
-            className="grid size-11 place-items-center rounded-full bg-enamel/10 hover:bg-enamel/20"
+            className="press grid size-11 place-items-center rounded-full bg-ink/[0.07] hover:bg-ink/[0.13]"
           >
             {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
           </button>
@@ -215,7 +218,7 @@ export function HeroCarousel() {
             type="button"
             onClick={() => go(index - 1, -1)}
             aria-label={dict.home.previousSlide}
-            className="grid size-11 place-items-center rounded-full bg-enamel/10 hover:bg-enamel/20"
+            className="press grid size-11 place-items-center rounded-full bg-ink/[0.07] hover:bg-ink/[0.13]"
           >
             <ChevronLeft className="size-5 rtl:rotate-180" aria-hidden />
           </button>

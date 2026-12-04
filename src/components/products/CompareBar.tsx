@@ -38,6 +38,7 @@ export function CompareBar({ items, onRemove, onClear }: { items: Product[]; onR
       <AnimatePresence>
         {items.length > 0 && (
           <motion.div
+            data-theme="dark"
             className="fixed inset-x-3 bottom-[5.5rem] z-[55] mx-auto flex max-w-3xl items-center gap-3 rounded-[6px] bg-ink p-2.5 text-enamel shadow-[0_20px_50px_-15px_rgb(7_11_31/0.7)] md:bottom-6"
             initial={{ y: 120 }}
             animate={{ y: 0 }}
@@ -66,7 +67,7 @@ export function CompareBar({ items, onRemove, onClear }: { items: Product[]; onR
 
       <AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-[86] bg-ink/60 md:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
+          <motion.div className="fixed inset-0 z-[86] bg-[rgb(7_11_31/0.6)] md:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
             <motion.div
               role="dialog"
               aria-modal="true"

@@ -46,6 +46,7 @@ export function IntroShutter() {
   return (
     <div
       ref={ref}
+      data-theme="dark"
       className="intro-shutter slats fixed inset-0 z-[100] flex flex-col items-center justify-center text-enamel"
       role="status"
       aria-label={dict.shutter.opening}

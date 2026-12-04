@@ -43,7 +43,7 @@ export function RouteShutter() {
       ref={ref}
       aria-hidden
       data-state="up"
-      className="route-shutter slats pointer-events-none fixed inset-0 z-[90] -translate-y-full transition-transform duration-[650ms] ease-[var(--ease-shutter)] data-[state=down]:translate-y-0 data-[state=down]:duration-[420ms]"
+      data-theme="dark" className="route-shutter slats pointer-events-none fixed inset-0 z-[90] -translate-y-full transition-transform duration-[650ms] ease-[var(--ease-shutter)] data-[state=down]:translate-y-0 data-[state=down]:duration-[420ms]"
     >
       <span className="absolute inset-x-0 bottom-0 h-4 bg-[#0e1430]">
         <span className="absolute left-1/2 top-1 h-2 w-20 -translate-x-1/2 rounded-sm bg-signal" />

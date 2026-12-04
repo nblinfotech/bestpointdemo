@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { productWhatsappHref } from "./EnquiryActions";
+import { AddToCart } from "@/components/cart/CartButtons";
 
 const tint: Record<string, string> = {
   laptops: "bg-[#dfe1ea]",
@@ -45,7 +46,7 @@ export function ProductCard({
 
   return (
     <article className={cn("group relative flex flex-col", feature && "lg:col-span-2 lg:row-span-2")}>
-      <div className={cn("relative overflow-hidden rounded-[4px]", tint[product.category], "aspect-square")}>
+      <div className={cn("tile relative overflow-hidden rounded-[14px]", tint[product.category], "aspect-square")}>
         <Link href={productHref(locale, product)} className="absolute inset-0 z-10" aria-label={`${product.brand} ${product.name[locale]}`}>
           <span className="sr-only">{dict.common.viewDetails}</span>
         </Link>
@@ -115,15 +116,18 @@ export function ProductCard({
           <p className="tabular mt-1 text-[0.9rem] text-ink/75 sm:text-[0.95rem]">{keyLine}</p>
           <p className="mt-2 text-sm font-semibold">{dict.common.enquirePrice}</p>
         </div>
-        <a
-          href={productWhatsappHref(locale, product)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-signal text-ink transition-transform hover:-translate-y-0.5"
-          aria-label={`${dict.common.enquireWhatsapp}: ${product.brand} ${product.name[locale]}`}
-        >
-          <WhatsAppIcon className="size-5" />
-        </a>
+        <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
+          <AddToCart product={product} variant="icon" />
+          <a
+            href={productWhatsappHref(locale, product)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press grid size-11 shrink-0 place-items-center rounded-[10px] bg-signal text-ink"
+            aria-label={`${dict.common.enquireWhatsapp}: ${product.brand} ${product.name[locale]}`}
+          >
+            <WhatsAppIcon className="size-5" />
+          </a>
+        </div>
       </div>
     </article>
   );

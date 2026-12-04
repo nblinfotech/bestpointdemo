@@ -488,3 +488,75 @@ html[data-reveals] [data-reveal="rise"][data-revealed] {
 @media (prefers-reduced-motion: reduce) {
   .fan-spin { animation: none; }
 }
+
+/* ── Dark mode ──────────────────────────────────────────────
+   Light sections swap to a deep navy palette; sections that are already
+   dark (data-theme="dark") and anything marked .keep-light keep the
+   original tokens, so the brand's dark bands look the same in both modes. */
+html[data-mode="dark"] {
+  --color-enamel: #0a0f24;
+  --color-plinth: #131a36;
+  --color-mist: #232c50;
+  --color-ink: #e9ecf4;
+  --color-steel: #9aa3bf;
+  --color-cobalt: #5b72ff;
+  --line: rgb(233 236 244 / 0.12);
+  color-scheme: dark;
+}
+html[data-mode="dark"] [data-theme="dark"],
+html[data-mode="dark"] .keep-light {
+  --color-enamel: #eef0ec;
+  --color-plinth: #e1e4df;
+  --color-mist: #c9cfdc;
+  --color-ink: #0e1430;
+  --color-steel: #69728a;
+  --color-cobalt: #2440f0;
+  --line: rgb(14 20 48 / 0.14);
+}
+html[data-mode="dark"] .keep-light {
+  color: var(--color-ink);
+}
+/* Product image tiles use pale tints; in dark mode they sit on raised navy */
+html[data-mode="dark"] .tile {
+  background-color: var(--color-plinth) !important;
+}
+
+/* Fallback fade when View Transitions are not available */
+html.mode-fade,
+html.mode-fade * {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease !important;
+}
+/* Circular reveal: let the new snapshot sit on top without the default crossfade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* ── App-like touch feel ───────────────────────────────── */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+.press {
+  transition: transform 0.18s var(--ease-out-expo);
+}
+.press:active {
+  transform: scale(0.95);
+}
+@media (max-width: 767px) {
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Yellow surfaces always carry dark navy text, in both modes */
+html[data-mode="dark"] :is(.bg-signal, .btn-signal, .bg-signal-light, .bg-signal-deep) {
+  --color-ink: #0e1430;
+  color: #0e1430;
+}

@@ -60,7 +60,7 @@ export function PosHero({ count }: { count: number }) {
   const { locale, dict } = useLocale();
   const brands = brandsByLine.find((b) => b.key === "pos")!.brands;
   return (
-    <section data-theme="light" className="relative overflow-hidden bg-[#f6ebc4] pb-16 pt-[calc(var(--header-h)+3rem)]">
+    <section data-theme="light" className="keep-light relative overflow-hidden bg-[#f6ebc4] pb-16 pt-[calc(var(--header-h)+3rem)]">
       <div className="shell grid items-start gap-12 lg:grid-cols-[1fr_minmax(0,22rem)]">
         <Intro title={dict.categories.pos.title} intro={dict.categories.pos.intro} count={count} />
         <div aria-hidden className="mx-auto w-full max-w-[22rem]">

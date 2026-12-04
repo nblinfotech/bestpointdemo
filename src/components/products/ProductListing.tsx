@@ -129,7 +129,7 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
         <div className="flex flex-wrap items-center gap-2">
           <form
             role="search"
-            className="relative flex min-w-0 flex-1 items-center"
+            className="relative flex min-w-0 flex-1 basis-full items-center sm:basis-0"
             onSubmit={(e) => {
               e.preventDefault();
               update({ q: query.trim() || null });
@@ -145,7 +145,7 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
               }}
               placeholder={dict.nav.searchPlaceholder}
               aria-label={dict.listing.searchLabel}
-              className="focus-cobalt h-11 w-full rounded-[4px] bg-plinth ps-10 pe-3 outline-none placeholder:text-steel"
+              className="focus-cobalt h-11 w-full rounded-[12px] bg-plinth ps-10 pe-3 outline-none placeholder:text-steel"
             />
           </form>
           <label className="flex h-11 items-center gap-2 rounded-[4px] bg-plinth px-3">
@@ -221,7 +221,7 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
       {/* Mobile filter sheet */}
       <AnimatePresence>
         {sheet && (
-          <motion.div className="fixed inset-0 z-[85] flex items-end bg-ink/60 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && setSheet(false)}>
+          <motion.div className="fixed inset-0 z-[85] flex items-end bg-[rgb(7_11_31/0.6)] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && setSheet(false)}>
             <motion.div
               role="dialog"
               aria-modal="true"
