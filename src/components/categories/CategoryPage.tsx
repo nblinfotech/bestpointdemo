@@ -11,14 +11,16 @@ import { PrinterHero } from "./PrinterHero";
 import { NetworkHero, PosHero, ServersHero } from "./TechHeroes";
 import { GamingHero } from "./GamingHero";
 import { DronesHero } from "./DronesHero";
+import { CamerasHero } from "./CamerasHero";
 import { Swoosh } from "@/components/ui/Swoosh";
 
-export type DepartmentKey = "laptops" | "gaming" | "drones" | "printers" | "servers" | "pos" | "network";
+export type DepartmentKey = "laptops" | "gaming" | "drones" | "cameras" | "printers" | "servers" | "pos" | "network";
 
 export const departments: Record<DepartmentKey, { route: string; scope: CategoryKey[] }> = {
   laptops: { route: "laptops", scope: ["laptops"] },
   gaming: { route: "gaming", scope: ["gaming"] },
   drones: { route: "drones", scope: ["drones"] },
+  cameras: { route: "cameras", scope: ["cameras"] },
   printers: { route: "printers", scope: ["printers"] },
   servers: { route: "servers", scope: ["servers"] },
   pos: { route: "pos-systems", scope: ["pos"] },
@@ -26,6 +28,10 @@ export const departments: Record<DepartmentKey, { route: string; scope: Category
 };
 
 const seoCopy: Record<DepartmentKey, { en: string; ar: string }> = {
+  cameras: {
+    en: "Cameras in Dubai: Sony and Canon mirrorless cameras, vlogging cameras, GoPro action cameras and Hikvision CCTV cameras for homes, shops and offices. Enquire on WhatsApp at Best Point, Al Sabkha Road, Deira.",
+    ar: "كاميرات في دبي: كاميرات ميرورلس من سوني وكانون، وكاميرات فلوق، وكاميرات أكشن GoPro، وكاميرات مراقبة هيكفيجن للمنازل والمحلات والمكاتب. استفسر عبر واتساب لدى بست بوينت، شارع السبخة، ديرة.",
+  },
   drones: {
     en: "DJI drones in Dubai: Mini 4 Pro, Air 3, Avata 2 FPV and Mavic 3 Pro camera drones for travel, content creation and professional work. Enquire on WhatsApp at Best Point, Al Sabkha Road, Deira.",
     ar: "درونز DJI في دبي: ميني 4 برو وإير 3 وأفاتا 2 FPV ومافيك 3 برو للسفر وصناعة المحتوى والأعمال الاحترافية. استفسر عبر واتساب لدى بست بوينت، شارع السبخة، ديرة.",
@@ -75,6 +81,7 @@ export function CategoryPage({ department, locale }: { department: DepartmentKey
     laptops: <LaptopHero count={count} />,
     gaming: <GamingHero count={count} />,
     drones: <DronesHero count={count} />,
+    cameras: <CamerasHero count={count} />,
     printers: <PrinterHero count={count} />,
     servers: <ServersHero count={count} />,
     pos: <PosHero count={count} />,

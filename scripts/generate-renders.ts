@@ -384,6 +384,100 @@ ${prop(220, 458, 150)}${prop(780, 458, 150)}
 <circle cx="492" cy="542" r="6" fill="#fff" opacity="0.5"/>`,
       };
     }
+    case "camera-body":
+      return {
+        floor: 700,
+        shadowW: 330,
+        detail: [300, 330, 360, 360],
+        svg: `
+<path d="M400 360 L430 300 L570 300 L600 360 Z" fill="url(#bodyV)"/>
+<rect x="452" y="318" width="96" height="30" rx="6" fill="url(#dark)"/>
+<rect x="250" y="338" width="90" height="26" rx="8" fill="${p.lo}"/>
+<rect x="660" y="330" width="70" height="30" rx="10" fill="${p.lo}"/>
+<ellipse cx="695" cy="330" rx="30" ry="9" fill="${accent}"/>
+<rect x="190" y="356" width="620" height="340" rx="46" fill="url(#body)"/>
+<rect x="190" y="356" width="620" height="340" rx="46" fill="url(#rim)"/>
+<path d="M650 356 L764 356 Q810 356 810 402 L810 650 Q810 696 764 696 L680 696 Q640 600 650 356 Z" fill="${p.lo}" opacity="0.55"/>
+${sheenStrip(230, 372, 540, 14, 7)}
+<circle cx="200" cy="440" r="8" fill="${p.edge}"/>
+<circle cx="470" cy="532" r="182" fill="${p.edge}"/>
+<circle cx="470" cy="532" r="170" fill="url(#chrome)"/>
+<circle cx="470" cy="532" r="150" fill="url(#dark)"/>
+<circle cx="470" cy="532" r="150" fill="none" stroke="${accent}" stroke-width="6" opacity="0.9"/>
+${Array.from({ length: 36 }, (_, i) => { const a = (i / 36) * Math.PI * 2; return `<path d="M${(470 + Math.cos(a) * 128).toFixed(1)} ${(532 + Math.sin(a) * 128).toFixed(1)} L${(470 + Math.cos(a) * 144).toFixed(1)} ${(532 + Math.sin(a) * 144).toFixed(1)}" stroke="#3a3f4a" stroke-width="5"/>`; }).join("")}
+<circle cx="470" cy="532" r="112" fill="#05070F"/>
+<circle cx="470" cy="532" r="86" fill="url(#glass)"/>
+<circle cx="470" cy="532" r="50" fill="#05070F"/>
+<circle cx="470" cy="532" r="50" fill="none" stroke="#3F4F8F" stroke-width="3" opacity="0.6"/>
+<ellipse cx="432" cy="492" rx="30" ry="18" fill="#fff" opacity="0.35" transform="rotate(-35 432 492)"/>
+<circle cx="508" cy="572" r="8" fill="#fff" opacity="0.25"/>
+<circle cx="735" cy="410" r="10" fill="${accent}" opacity="0.85"/>`,
+      };
+    case "action-cam":
+      return {
+        floor: 700,
+        shadowW: 200,
+        detail: [340, 380, 320, 320],
+        svg: `
+<rect x="330" y="390" width="340" height="310" rx="44" fill="url(#body)"/>
+<rect x="330" y="390" width="340" height="310" rx="44" fill="url(#rim)"/>
+<path d="M330 600 L670 600 L670 656 Q670 700 626 700 L374 700 Q330 700 330 656 Z" fill="${p.lo}" opacity="0.6"/>
+<rect x="430" y="370" width="80" height="24" rx="8" fill="${p.lo}"/><rect x="440" y="366" width="60" height="10" rx="5" fill="${accent}"/>
+${sheenStrip(360, 404, 280, 10, 5)}
+<rect x="360" y="420" width="170" height="170" rx="34" fill="url(#dark)"/>
+<circle cx="445" cy="505" r="66" fill="url(#chrome)"/>
+<circle cx="445" cy="505" r="56" fill="#05070F"/>
+<circle cx="445" cy="505" r="40" fill="url(#glass)"/>
+<circle cx="445" cy="505" r="17" fill="#05070F"/>
+<ellipse cx="428" cy="486" rx="14" ry="8" fill="#fff" opacity="0.4" transform="rotate(-35 428 486)"/>
+<rect x="550" y="430" width="94" height="130" rx="14" fill="#05070F"/>
+<rect x="558" y="438" width="78" height="114" rx="9" fill="url(#screen)"/>
+<rect x="558" y="438" width="78" height="114" rx="9" fill="url(#sheen)" opacity="0.2"/>
+<circle cx="626" cy="630" r="10" fill="#E5484D"/>
+${digits(352, 660, "13", p.ink, 40)}`,
+      };
+    case "cctv-bullet":
+      return {
+        floor: 780,
+        shadowW: 230,
+        detail: [180, 300, 380, 380],
+        svg: `
+<rect x="430" y="740" width="200" height="40" rx="12" fill="url(#bodyV)"/>
+<path d="M500 740 L520 560 L560 560 L560 740 Z" fill="url(#body)"/>
+<circle cx="540" cy="560" r="34" fill="url(#bodyV)"/>
+<g transform="rotate(-10 540 470)">
+<rect x="190" y="390" width="560" height="160" rx="70" fill="url(#body)"/>
+<rect x="190" y="390" width="560" height="160" rx="70" fill="url(#rim)"/>
+<path d="M150 380 Q150 350 190 350 L760 350 Q790 350 790 380 L790 420 L150 420 Z" fill="url(#bodyV)"/>
+${sheenStrip(230, 360, 520, 10, 5)}
+<rect x="176" y="406" width="40" height="128" rx="18" fill="${p.lo}"/>
+<ellipse cx="190" cy="470" rx="22" ry="62" fill="#05070F"/>
+<ellipse cx="190" cy="470" rx="14" ry="30" fill="url(#glass)"/>
+<circle cx="190" cy="430" r="7" fill="#FFB35C"/><circle cx="190" cy="512" r="7" fill="#FFB35C"/>
+<circle cx="190" cy="430" r="14" fill="#FFB35C" opacity="0.3" filter="url(#glow)"/><circle cx="190" cy="512" r="14" fill="#FFB35C" opacity="0.3" filter="url(#glow)"/>
+<rect x="240" y="520" width="480" height="8" rx="4" fill="${accent}" opacity="0.8"/>
+</g>`,
+      };
+    case "cctv-dome":
+      return {
+        floor: 640,
+        shadowW: 280,
+        detail: [320, 300, 360, 360],
+        svg: `
+<ellipse cx="500" cy="610" rx="290" ry="40" fill="${p.lo}"/>
+<rect x="210" y="560" width="580" height="50" fill="url(#body)"/>
+<ellipse cx="500" cy="560" rx="290" ry="40" fill="url(#bodyV)"/>
+<rect x="228" y="588" width="544" height="6" rx="3" fill="${accent}" opacity="0.8"/>
+<path d="M270 560 A230 230 0 0 1 730 560 Z" fill="#0E1430" opacity="0.92"/>
+<path d="M270 560 A230 230 0 0 1 730 560 Z" fill="url(#glass)" opacity="0.75"/>
+<path d="M330 520 A180 180 0 0 1 430 360" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.28"/>
+<rect x="420" y="410" width="160" height="120" rx="36" fill="url(#dark)"/>
+<circle cx="500" cy="470" r="44" fill="url(#chrome)"/>
+<circle cx="500" cy="470" r="34" fill="#05070F"/>
+<circle cx="500" cy="470" r="22" fill="url(#glass)"/>
+<circle cx="490" cy="460" r="6" fill="#fff" opacity="0.5"/>
+${[440, 560].map((x) => `<circle cx="${x}" cy="510" r="6" fill="#E5484D" opacity="0.7"/>`).join("")}`,
+      };
     case "monitor":
       return {
         floor: 800,

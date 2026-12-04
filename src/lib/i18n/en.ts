@@ -201,8 +201,17 @@ export const en = {
     camera: "Camera",
     flightTime: "Flight time",
     range: "Video range",
+    sensor: "Sensor",
+    video: "Video",
+    lens: "Lens",
+    nightVision: "Night vision",
+    protection: "Weather rating",
   },
   categories: {
+    cameras: {
+      title: "Cameras",
+      intro: "Mirrorless and vlogging cameras, action cams and CCTV for homes, shops and offices. Tell us what you shoot or what you need to watch over.",
+    },
     drones: {
       title: "Drones",
       intro: "Camera drones for travel, content and FPV flying, from palm-sized to professional. Ask us which model suits how you fly.",
@@ -304,6 +313,7 @@ export const en = {
     pages: "Pages",
     follow: "Follow us",
     rights: "Best Point Electronics Trading LLC",
+    developedBy: "Developed by",
     demoNote:
       "Product listings on this website are demonstrations until the store's inventory is added. Images are demonstration renders.",
   },

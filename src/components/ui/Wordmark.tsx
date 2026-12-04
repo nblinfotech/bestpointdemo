@@ -11,7 +11,7 @@ export function BpMark({ className, tone = "ink" }: { className?: string; tone?:
   );
 }
 
-/** Logo lock-up: mark + "Best point" set in Poppins, as on the profile cover. */
+/** Logo lock-up: mark + "Bestpoint" set in Poppins, as on the profile cover. */
 export function Wordmark({
   className,
   tone = "ink",
@@ -31,7 +31,7 @@ export function Wordmark({
             tone === "light" ? "text-white" : "text-[#A71580]",
           )}
         >
-          Best point
+          Bestpoint
         </span>
         {tagline && (
           <span className={cn("mt-[0.3em] font-sans text-[0.32em] font-medium tracking-normal", tone === "light" ? "text-white/75" : "text-ink/65")}>

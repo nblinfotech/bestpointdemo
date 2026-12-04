@@ -47,6 +47,7 @@ const tint: Record<string, string> = {
   printers: "bg-[#dfe1ea]",
   gaming: "bg-[#d9dcf0]",
   drones: "bg-[#dbe4f4]",
+  cameras: "bg-[#e4e2ee]",
   servers: "bg-[#dfe1ea]",
   pos: "bg-[#f6ebc4]",
   network: "bg-[#dfe5f8]",

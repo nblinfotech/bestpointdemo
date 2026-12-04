@@ -19,6 +19,7 @@ import { RevealObserver } from "@/components/motion/RevealObserver";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { modeScript } from "@/components/layout/ThemeToggle";
+import { OfferBanner } from "@/components/layout/OfferBanner";
 
 export const dynamicParams = false;
 
@@ -106,6 +107,7 @@ export default async function LocaleLayout({
           </main>
           <Footer locale={locale} dict={dict} />
           <WhatsAppFloat />
+          <OfferBanner />
           <MobileDock />
           <CartDrawer />
           </CartProvider>

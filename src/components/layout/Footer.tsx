@@ -73,6 +73,12 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <p>© {year} {dict.footer.rights}</p>
         <p className="max-w-3xl md:text-end">{dict.footer.demoNote}</p>
       </div>
+      <div className="shell mt-6 flex justify-center border-t border-enamel/10 py-5 text-xs text-enamel/55">
+        <p>
+          {dict.footer.developedBy}{" "}
+          <bdi className="font-display font-semibold tracking-[0.18em] text-enamel/85">AVRQO</bdi>
+        </p>
+      </div>
     </footer>
   );
 }

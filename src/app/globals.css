@@ -560,6 +560,15 @@ html[data-mode="dark"] :is(.bg-signal, .btn-signal, .bg-signal-light, .bg-signal
   --color-ink: #0e1430;
   color: #0e1430;
 }
+/* …and navy buttons on them keep light text */
+:is(.bg-signal, .bg-signal-light, .bg-signal-deep) .btn-ink {
+  --color-enamel: #eef0ec;
+  background: #0e1430;
+  color: #eef0ec;
+}
+:is(.bg-signal, .bg-signal-light, .bg-signal-deep) .btn-ink:hover {
+  background: var(--color-cobalt-deep);
+}
 
 /* ── Adaptive bands ─────────────────────────────────────────
    Page headers and content bands marked [data-adaptive] are navy in dark

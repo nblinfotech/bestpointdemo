@@ -17,9 +17,10 @@ const palette: Record<CategoryKey, { bg: string; fg: string; sub: string }> = {
   network: { bg: "bg-[#1a2148]", fg: "text-white", sub: "text-white/75" },
   gaming: { bg: "bg-signal", fg: "text-ink", sub: "text-ink/70" },
   drones: { bg: "bg-[#0e1a5c]", fg: "text-white", sub: "text-white/75" },
+  cameras: { bg: "bg-[#232a4d]", fg: "text-white", sub: "text-white/75" },
 };
 
-const order: CategoryKey[] = ["laptops", "gaming", "drones", "printers", "servers", "pos", "network"];
+const order: CategoryKey[] = ["laptops", "gaming", "drones", "cameras", "printers", "servers", "pos", "network"];
 
 export function CategoryAccordion() {
   const { locale, dict } = useLocale();

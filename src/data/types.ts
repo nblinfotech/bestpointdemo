@@ -11,6 +11,7 @@ export type CategoryKey =
   | "printers"
   | "gaming"
   | "drones"
+  | "cameras"
   | "servers"
   | "pos"
   | "network";
@@ -23,6 +24,10 @@ export type RenderKind =
   | "gaming-laptop"
   | "monitor"
   | "drone"
+  | "camera-body"
+  | "action-cam"
+  | "cctv-bullet"
+  | "cctv-dome"
   | "desktop"
   | "server-tower"
   | "server-rack"
@@ -57,7 +62,12 @@ export type SpecKey =
   | "formFactor"
   | "camera"
   | "flightTime"
-  | "range";
+  | "range"
+  | "sensor"
+  | "video"
+  | "lens"
+  | "nightVision"
+  | "protection";
 
 export type Spec = { key: SpecKey; value: string | Localized };
 
