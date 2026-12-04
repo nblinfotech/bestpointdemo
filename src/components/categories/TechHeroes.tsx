@@ -21,7 +21,7 @@ export function ServersHero({ count }: { count: number }) {
   const { dict } = useLocale();
   const units = Array.from({ length: 11 });
   return (
-    <section data-theme="dark" className="relative overflow-hidden bg-night pb-20 pt-[calc(var(--header-h)+3rem)] text-white">
+    <section data-theme="dark" data-adaptive className="relative overflow-hidden bg-night pb-20 pt-[calc(var(--header-h)+3rem)] text-white">
       <div className="shell grid items-end gap-12 lg:grid-cols-[1fr_minmax(0,26rem)]">
         <Intro title={dict.categories.servers.title} intro={dict.categories.servers.intro} count={count} light />
         <div aria-hidden className="mx-auto w-full max-w-[26rem] rounded-[10px] bg-[#070b1f] p-3 shadow-[0_40px_80px_-30px_rgb(36_64_240/0.45)] ring-1 ring-white/10">

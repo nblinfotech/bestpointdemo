@@ -560,3 +560,47 @@ html[data-mode="dark"] :is(.bg-signal, .btn-signal, .bg-signal-light, .bg-signal
   --color-ink: #0e1430;
   color: #0e1430;
 }
+
+/* ── Adaptive bands ─────────────────────────────────────────
+   Page headers and content bands marked [data-adaptive] are navy in dark
+   mode (their original design) and turn light in light mode: the navy
+   background becomes enamel, white and enamel text become navy, and yellow
+   text becomes cobalt so it stays readable on a light ground. */
+html:not([data-mode="dark"]) [data-adaptive] {
+  --color-night: #eef0ec;
+  --color-ink: #e1e4df;
+  --color-enamel: #0e1430;
+  --color-white: #0e1430;
+  --color-steel: #69728a;
+  --color-cobalt: #2440f0;
+  --line: rgb(14 20 48 / 0.14);
+  --line-light: rgb(14 20 48 / 0.14);
+  color: var(--color-enamel);
+}
+html:not([data-mode="dark"]) [data-adaptive] :is(.text-signal, .text-signal-light) {
+  color: var(--color-cobalt);
+}
+/* Coloured panels inside a light band keep white text */
+html:not([data-mode="dark"]) [data-adaptive] :is(.bg-cobalt, .bg-cobalt-deep, .bg-cobalt-light, .bg-\[\#2fbf71\]) {
+  --color-white: #ffffff;
+}
+
+/* Drones header: dusk sky in dark mode, bright sky in light mode */
+.drones-sky {
+  background: linear-gradient(180deg, #070b1f 0%, #0e1a5c 70%, #1529b8 100%);
+}
+html:not([data-mode="dark"]) .drones-sky {
+  background: linear-gradient(180deg, #eef0ec 0%, #dfe6ff 65%, #b9c7ff 100%);
+}
+
+/* Inside a light band: yellow surfaces keep navy text, and anything drawn on
+   a screen or dark object (.keep-dark) keeps its light text. */
+html:not([data-mode="dark"]) [data-adaptive] :is(.bg-signal, .btn-signal, .bg-signal-light, .bg-signal-deep) {
+  --color-ink: #0e1430;
+  color: #0e1430;
+}
+html:not([data-mode="dark"]) [data-adaptive] .keep-dark {
+  --color-enamel: #eef0ec;
+  --color-white: #ffffff;
+  color: var(--color-enamel);
+}

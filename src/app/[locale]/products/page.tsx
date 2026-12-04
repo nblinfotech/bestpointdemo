@@ -29,7 +29,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
   const total = getAllProducts().length;
   return (
     <>
-      <section data-theme="dark" className="relative overflow-hidden bg-night pb-14 pt-[calc(var(--header-h)+3rem)] text-enamel">
+      <section data-theme="dark" data-adaptive className="relative overflow-hidden bg-night pb-14 pt-[calc(var(--header-h)+3rem)] text-enamel">
         <div aria-hidden className="pointer-events-none absolute -end-[10%] -top-[25%] size-[60vw] max-w-[48rem] rounded-full bg-[radial-gradient(circle,rgb(36_64_240/0.45),transparent_65%)]" />
         <div aria-hidden className="pointer-events-none absolute bottom-[-30%] start-[20%] size-[40vw] max-w-[30rem] rounded-full bg-[radial-gradient(circle,rgb(255_211_26/0.14),transparent_65%)]" />
         <div className="shell relative grid gap-6 md:grid-cols-[1fr_auto] md:items-end">

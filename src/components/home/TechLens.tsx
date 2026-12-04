@@ -97,7 +97,7 @@ export function TechLens() {
   );
 
   return (
-    <section data-theme="dark" aria-labelledby="tech-title" className="relative overflow-hidden bg-night py-24 text-enamel md:py-32">
+    <section data-theme="dark" data-adaptive aria-labelledby="tech-title" className="relative overflow-hidden bg-night py-24 text-enamel md:py-32">
       <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
         <div>
           <h2 id="tech-title" data-reveal="rise" className="display display-lg">

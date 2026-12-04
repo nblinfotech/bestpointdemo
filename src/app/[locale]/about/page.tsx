@@ -37,7 +37,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       {/* Hero */}
-      <section data-theme="dark" className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-enamel">
+      <section data-theme="dark" data-adaptive className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-enamel">
         <div aria-hidden className="pointer-events-none absolute -end-[10%] -top-[20%] size-[60vw] max-w-[50rem] rounded-full bg-[radial-gradient(circle,rgb(36_64_240/0.45),transparent_65%)]" />
         <div aria-hidden className="pointer-events-none absolute bottom-[-30%] start-[10%] size-[40vw] max-w-[32rem] rounded-full bg-[radial-gradient(circle,rgb(255_211_26/0.14),transparent_65%)]" />
         <div className="shell relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
@@ -80,7 +80,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 {a.storeTag}
               </p>
             </div>
-            <span className="absolute -start-5 -top-5 grid size-24 place-items-center rounded-[22px] bg-white shadow-[0_24px_50px_-20px_rgb(0_0_0/0.6)]">
+            <span className="absolute -start-5 -top-5 grid size-24 place-items-center rounded-[22px] bg-[#ffffff] shadow-[0_24px_50px_-20px_rgb(0_0_0/0.6)]">
               <BpMark className="h-14 w-auto" />
             </span>
           </div>
@@ -148,7 +148,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Brands */}
-      <section data-theme="dark" aria-labelledby="brands-title" className="bg-ink py-24 text-enamel md:py-32">
+      <section data-theme="dark" data-adaptive aria-labelledby="brands-title" className="bg-ink py-24 text-enamel md:py-32">
         <div className="shell">
           <h2 id="brands-title" data-reveal="rise" className="display display-lg">
             {dict.home.brandsTitle}

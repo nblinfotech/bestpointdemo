@@ -25,6 +25,7 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const lastY = useRef(0);
+  const mode = useMode();
 
   useEffect(() => {
     let frame = 0;
@@ -37,8 +38,11 @@ export function Header() {
       lastY.current = y;
       const probe = document.elementsFromPoint(window.innerWidth / 2, 40);
       const owner = probe.find((el) => !el.closest("header") && el.closest("[data-theme]"));
-      const t = owner?.closest("[data-theme]")?.getAttribute("data-theme");
-      setTheme(t === "dark" ? "dark" : "light");
+      const section = owner?.closest("[data-theme]");
+      const t = section?.getAttribute("data-theme");
+      // Adaptive bands are light while the site is in light mode.
+      const lightBand = section?.hasAttribute("data-adaptive") && document.documentElement.dataset.mode !== "dark";
+      setTheme(t === "dark" && !lightBand ? "dark" : "light");
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -51,7 +55,7 @@ export function Header() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [pathname]);
+  }, [pathname, mode]);
 
   useEffect(() => {
     document.documentElement.dataset.header = hidden ? "hidden" : "shown";
@@ -64,7 +68,6 @@ export function Header() {
   }, []);
 
   const dark = theme === "dark";
-  const mode = useMode();
   const links = [
     { href: `/${locale}/products`, label: dict.nav.showroom },
     { href: `/${locale}/laptops`, label: dict.categories.laptops.title },

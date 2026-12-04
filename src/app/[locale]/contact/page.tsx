@@ -52,7 +52,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <section data-theme="dark" className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-enamel">
+      <section data-theme="dark" data-adaptive className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-enamel">
         <div aria-hidden className="pointer-events-none absolute -end-[10%] -top-[25%] size-[60vw] max-w-[48rem] rounded-full bg-[radial-gradient(circle,rgb(36_64_240/0.45),transparent_65%)]" />
         <div className="shell relative">
           <p data-reveal="fade" className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-signal">

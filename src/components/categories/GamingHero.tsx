@@ -9,7 +9,7 @@ import { useLocale } from "@/components/layout/LocaleProvider";
 export function GamingHero({ count }: { count: number }) {
   const { locale, dict } = useLocale();
   return (
-    <section data-theme="dark" className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-white">
+    <section data-theme="dark" data-adaptive className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-white">
       <div aria-hidden className="pointer-events-none absolute -end-[10%] top-[10%] size-[60vw] max-w-[48rem] rounded-full bg-[radial-gradient(circle,rgb(36_64_240/0.45),transparent_65%)]" />
       <div aria-hidden className="pointer-events-none absolute bottom-[-20%] start-[30%] size-[40vw] max-w-[32rem] rounded-full bg-[radial-gradient(circle,rgb(255_211_26/0.18),transparent_65%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,#2440f0,#3fd0ff,#ffd31a)]" />

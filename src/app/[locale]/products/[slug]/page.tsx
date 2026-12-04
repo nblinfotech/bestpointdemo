@@ -158,7 +158,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section data-theme="dark" className="bg-ink py-20 text-enamel md:py-28" aria-labelledby="features-title">
+      <section data-theme="dark" data-adaptive className="bg-ink py-20 text-enamel md:py-28" aria-labelledby="features-title">
         <div className="shell">
           <h2 id="features-title" className="text-sm text-enamel/60">
             {dict.product.features}

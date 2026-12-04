@@ -28,13 +28,13 @@ export function LaptopHero({ count }: { count: number }) {
   );
 
   return (
-    <section ref={root} data-theme="dark" className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-enamel">
+    <section ref={root} data-theme="dark" data-adaptive className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-enamel">
       <div className="pointer-events-none absolute inset-x-0 top-1/3 h-2/3 bg-[radial-gradient(ellipse_at_center,rgb(36_64_240/0.35),transparent_65%)]" aria-hidden />
       <div data-laptop className="relative mx-auto w-[min(92vw,64rem)] [perspective:1800px]">
         <div data-lid className="relative origin-bottom [transform-style:preserve-3d]" style={{ transform: "rotateX(-8deg)" }}>
           <div className="aspect-[16/10] rounded-t-[14px] bg-[#1d212b] p-[1.6%] shadow-[0_0_0_1px_rgb(255_255_255/0.08)]">
             <div className="relative h-full overflow-hidden rounded-[4px] bg-[linear-gradient(135deg,#0e1430,#2440f0_60%,#ffd31a)]">
-              <div data-screen-text className="absolute inset-0 flex flex-col justify-end p-[6%]">
+              <div data-screen-text className="keep-dark absolute inset-0 flex flex-col justify-end p-[6%]">
                 <p className="tabular text-[clamp(0.7rem,1.3vw,0.95rem)] text-enamel/70">
                   {count} {dict.common.products}
                 </p>

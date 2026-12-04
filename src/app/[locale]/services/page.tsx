@@ -40,7 +40,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
 
-      <section data-theme="dark" className="relative overflow-hidden bg-night pb-14 pt-[calc(var(--header-h)+3rem)] text-enamel">
+      <section data-theme="dark" data-adaptive className="relative overflow-hidden bg-night pb-14 pt-[calc(var(--header-h)+3rem)] text-enamel">
         <div aria-hidden className="pointer-events-none absolute -end-[10%] -top-[20%] size-[55vw] max-w-[44rem] rounded-full bg-[radial-gradient(circle,rgb(36_64_240/0.45),transparent_65%)]" />
         <div className="shell relative">
           <h1 data-reveal="rise" className="display display-xl max-w-[14ch]">
@@ -107,7 +107,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
         ))}
       </section>
 
-      <section data-theme="dark" aria-labelledby="faq-title" className="bg-ink py-20 text-enamel md:py-28">
+      <section data-theme="dark" data-adaptive aria-labelledby="faq-title" className="bg-ink py-20 text-enamel md:py-28">
         <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
             <h2 id="faq-title" data-reveal="rise" className="display display-lg">

@@ -58,7 +58,7 @@ export function ExportsBoard() {
   ];
 
   return (
-    <section ref={root} data-theme="dark" aria-labelledby="exports-title" className="bg-night pb-24 pt-10 text-white md:pb-32">
+    <section ref={root} data-theme="dark" data-adaptive aria-labelledby="exports-title" className="bg-night pb-24 pt-10 text-white md:pb-32">
       <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
         <div>
           <p data-reveal className="flex items-center gap-3 text-white/60">

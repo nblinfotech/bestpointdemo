@@ -13,7 +13,8 @@ export function DronesHero({ count }: { count: number }) {
   return (
     <section
       data-theme="dark"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#070b1f_0%,#0e1a5c_70%,#1529b8_100%)] pb-16 pt-[calc(var(--header-h)+3rem)] text-white"
+      data-adaptive
+      className="drones-sky relative overflow-hidden pb-16 pt-[calc(var(--header-h)+3rem)] text-white"
     >
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[radial-gradient(ellipse_at_50%_100%,rgb(255_211_26/0.28),transparent_70%)]" />
       <div className="shell relative grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,34rem)]">
