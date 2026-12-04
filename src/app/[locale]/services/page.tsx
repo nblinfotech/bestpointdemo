@@ -87,7 +87,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                 </a>
                 {s.href && (
                   <Link href={`/${locale}${s.href}`} className="btn btn-ink">
-                    <span>{s.href === "/build-your-pc" ? dict.nav.buildPc : dict.nav.allProducts}</span>
+                    <span>{s.href === "/assemble-your-pc" ? dict.nav.buildPc : dict.nav.allProducts}</span>
                     <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden />
                   </Link>
                 )}

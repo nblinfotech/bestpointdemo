@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
         destination: "https://bestpointelectronics.ae/:path*",
         permanent: true,
       },
+      // The PC builder moved from "Build your PC" to "Assemble your PC".
+      { source: "/:locale(en|ar)/build-your-pc", destination: "/:locale/assemble-your-pc", permanent: true },
       { source: "/", destination: "/en", permanent: false },
     ];
   },

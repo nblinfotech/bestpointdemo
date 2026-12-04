@@ -17,7 +17,7 @@ const DURATION = 5000;
 /** Visual set-up for each slide; the words live in the dictionary. */
 const looks = [
   {
-    href: "/build-your-pc",
+    href: "/assemble-your-pc",
     bg: "bg-night",
     glow: "rgb(36 64 240 / 0.55)",
     main: "best-point-custom-gaming-pc",

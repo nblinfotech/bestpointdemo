@@ -36,7 +36,7 @@ export const services: Service[] = [
       en: ["Gaming PCs for 1080p, 1440p and 4K", "Workstations for editing, design and CAD", "Office and study PCs", "Upgrades to an existing PC"],
       ar: ["أجهزة ألعاب لدقة 1080p و1440p و4K", "محطات عمل للمونتاج والتصميم والهندسة", "أجهزة للمكتب والدراسة", "ترقية جهاز موجود"],
     },
-    href: "/build-your-pc",
+    href: "/assemble-your-pc",
     line: "pc",
   },
   {
@@ -119,8 +119,8 @@ export const faqs: Faq[] = [
   {
     q: L("Can you build a custom gaming PC in Dubai?", "هل تجمّعون أجهزة ألعاب مخصصة في دبي؟"),
     a: L(
-      "Yes. Choose your parts on our Configure your PC page or tell us your games and budget on WhatsApp. We assemble and test the PC in our Deira store.",
-      "نعم. اختر القطع من صفحة جهّز جهازك أو أخبرنا بألعابك وميزانيتك عبر واتساب. نجمّع الجهاز ونختبره في متجرنا في ديرة.",
+      "Yes. Choose your parts on our Assemble your PC page or tell us your games and budget on WhatsApp. We assemble and test the PC in our Deira store.",
+      "نعم. اختر القطع من صفحة جمّع جهازك أو أخبرنا بألعابك وميزانيتك عبر واتساب. نجمّع الجهاز ونختبره في متجرنا في ديرة.",
     ),
   },
   {

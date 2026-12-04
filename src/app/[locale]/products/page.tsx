@@ -44,7 +44,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
         <nav aria-label={dict.nav.menuCategories} className="relative mt-10">
           <ul data-reveal-group className="no-scrollbar shell flex gap-2 overflow-x-auto pb-4 pt-2 [--reveal-delay:350ms]">
             <li className="shrink-0">
-              <Link href={`/${locale}/build-your-pc`} className="lift group flex h-full w-44 flex-col rounded-[6px] bg-signal p-3 text-ink hover:bg-signal-light">
+              <Link href={`/${locale}/assemble-your-pc`} className="lift group flex h-full w-44 flex-col rounded-[6px] bg-signal p-3 text-ink hover:bg-signal-light">
                 <span className="relative aspect-[4/3]">
                   <Image src="/renders/best-point-custom-gaming-pc-front.svg" alt="" fill unoptimized sizes="11rem" className="object-contain transition-transform duration-500 group-hover:scale-105" />
                 </span>

@@ -19,7 +19,7 @@ export function WhatsAppComposer() {
 
   return (
     <form
-      className="grid gap-5 rounded-[6px] bg-ink p-6 text-enamel md:p-8"
+      className="grid gap-5 rounded-[20px] bg-ink p-6 text-enamel md:p-8"
       onSubmit={(e) => {
         e.preventDefault();
         window.open(whatsappLink(message), "_blank", "noopener,noreferrer");

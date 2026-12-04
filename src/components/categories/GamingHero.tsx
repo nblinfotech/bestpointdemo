@@ -20,7 +20,7 @@ export function GamingHero({ count }: { count: number }) {
           </p>
           <h1 className="display display-xl mt-3">{dict.categories.gaming.title}</h1>
           <p className="lede mt-5 max-w-[44ch] text-white/80">{dict.categories.gaming.intro}</p>
-          <Link href={`/${locale}/build-your-pc`} className="btn btn-signal mt-8">
+          <Link href={`/${locale}/assemble-your-pc`} className="btn btn-signal mt-8">
             {dict.categories.gaming.configure}
           </Link>
         </div>

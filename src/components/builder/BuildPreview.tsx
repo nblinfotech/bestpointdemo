@@ -4,8 +4,19 @@ import { useId } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 
-/** Fan speed follows the graphics card: more power, faster fans. */
-const fanSeconds: Record<string, number> = { igpu: 5, "4060": 3, "7800xt": 2.2, "4070s": 2, "4080s": 1.4, "4090": 1 };
+/** What the scene shows; derived from the build by the builder. */
+export type PreviewLook = {
+  white: boolean;
+  /** Three lighting colours; empty when lighting is off. */
+  glow: string[];
+  monitor: boolean;
+  keyboard: boolean;
+  headset: boolean;
+  windows: boolean;
+  wifi: boolean;
+  /** Seconds per fan turn; faster with a stronger graphics card. */
+  spin: number;
+};
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -14,19 +25,13 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * monitor, keyboard and mouse, and headset when they are added. Case colour,
  * RGB lighting, Wi-Fi and the graphics card all show on the tower.
  */
-export function BuildPreview({ build }: { build: Record<string, string[]> }) {
+export function BuildPreview({ look }: { look: PreviewLook }) {
   const reduced = useReducedMotion();
   const uid = useId().replace(/:/g, "");
   const id = (name: string) => `${name}-${uid}`;
-  const has = (key: string, id: string) => build[key]?.includes(id) ?? false;
-  const white = has("case", "white-rgb");
-  const rgb = !has("case", "black-plain");
-  const monitor = has("extras", "monitor");
-  const keyboard = has("extras", "keyboard");
-  const headset = has("extras", "headset");
-  const windows = has("extras", "windows");
-  const wifi = has("extras", "wifi");
-  const spin = fanSeconds[build.gpu?.[0] ?? "4060"] ?? 3;
+  const { white, monitor, keyboard, headset, windows, wifi, spin } = look;
+  const rgb = look.glow.length > 0;
+  const [c0, c1, c2] = rgb ? look.glow : ["#2440F0", "#3FD0FF", "#FFD31A"];
 
   const enter = (delay = 0) => ({
     initial: reduced ? { opacity: 0 } : { opacity: 0, y: 24 },
@@ -42,14 +47,14 @@ export function BuildPreview({ build }: { build: Record<string, string[]> }) {
     <svg viewBox="0 0 640 400" className="size-full" role="img" aria-label="Preview of your build">
       <defs>
         <linearGradient id={id("bp-rgb")} x1="0" x2="1">
-          <stop offset="0" stopColor="#2440F0" />
-          <stop offset="0.5" stopColor="#3FD0FF" />
-          <stop offset="1" stopColor="#FFD31A" />
+          <stop offset="0" stopColor={c0} />
+          <stop offset="0.5" stopColor={c1} />
+          <stop offset="1" stopColor={c2} />
         </linearGradient>
         <linearGradient id={id("bp-rgb-line")} gradientUnits="userSpaceOnUse" x1="92" y1="0" x2="346" y2="0">
-          <stop offset="0" stopColor="#2440F0" />
-          <stop offset="0.5" stopColor="#3FD0FF" />
-          <stop offset="1" stopColor="#FFD31A" />
+          <stop offset="0" stopColor={c0} />
+          <stop offset="0.5" stopColor={c1} />
+          <stop offset="1" stopColor={c2} />
         </linearGradient>
         <linearGradient id={id("bp-case")} x1="0" x2="1">
           <stop offset="0" stopColor={white ? "#FFFFFF" : "#262B38"} />
@@ -65,8 +70,8 @@ export function BuildPreview({ build }: { build: Record<string, string[]> }) {
           <stop offset="1" stopColor="#FFD31A" />
         </linearGradient>
         <radialGradient id={id("bp-glow")}>
-          <stop offset="0" stopColor={rgb ? "#2440F0" : "#2440F0"} stopOpacity={rgb ? 0.55 : 0.25} />
-          <stop offset="1" stopColor="#2440F0" stopOpacity="0" />
+          <stop offset="0" stopColor={rgb ? c0 : "#2440F0"} stopOpacity={rgb ? 0.55 : 0.2} />
+          <stop offset="1" stopColor={rgb ? c0 : "#2440F0"} stopOpacity="0" />
         </radialGradient>
         <filter id={id("bp-blur")} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="3" />
@@ -129,7 +134,7 @@ export function BuildPreview({ build }: { build: Record<string, string[]> }) {
               />
             ))}
             <ellipse cx="374" cy="346" rx="14" ry="7" fill="#1C2130" />
-            <path d="M374 340 V346" stroke={rgb ? "#3FD0FF" : "#3A4150"} strokeWidth="2" strokeLinecap="round" />
+            <path d="M374 340 V346" stroke={rgb ? c1 : "#3A4150"} strokeWidth="2" strokeLinecap="round" />
           </motion.g>
         ) : (
           <motion.g key="kb-ghost" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
@@ -184,7 +189,7 @@ export function BuildPreview({ build }: { build: Record<string, string[]> }) {
         <rect x="556" y="344" width="22" height="8" rx="3" fill="#05070F" />
         <rect x="458" y="120" width="128" height="228" rx="12" fill={`url(#${id("bp-case")})`} />
         <rect x="470" y="132" width="104" height="204" rx="7" fill={`url(#${id("bp-glass")})`} />
-        <circle cx="572" cy="126" r="2.5" fill={rgb ? "#3FD0FF" : "#9aa1ad"} />
+        <circle cx="572" cy="126" r="2.5" fill={rgb ? c1 : "#9aa1ad"} />
 
         {[176, 234, 292].map((cy) => (
           <g key={cy}>
@@ -205,7 +210,7 @@ export function BuildPreview({ build }: { build: Record<string, string[]> }) {
                   transform={`rotate(${a} 522 ${cy})`}
                 />
               ))}
-              <circle cx="522" cy={cy} r="5" fill={rgb ? "#3FD0FF" : "#3A4150"} />
+              <circle cx="522" cy={cy} r="5" fill={rgb ? c1 : "#3A4150"} />
             </g>
           </g>
         ))}

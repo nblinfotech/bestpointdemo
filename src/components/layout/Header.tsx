@@ -60,7 +60,7 @@ export function Header() {
     { href: `/${locale}/products`, label: dict.nav.showroom },
     { href: `/${locale}/laptops`, label: dict.categories.laptops.title },
     { href: `/${locale}/gaming`, label: dict.categories.gaming.title },
-    { href: `/${locale}/build-your-pc`, label: dict.nav.buildPc },
+    { href: `/${locale}/assemble-your-pc`, label: dict.nav.buildPc },
     { href: `/${locale}/services`, label: dict.home.servicesTitle },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/contact`, label: dict.nav.contact },

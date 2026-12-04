@@ -43,7 +43,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <ul className="grid gap-2">
             <li><Link className="link-draw" href={`/${locale}`}>Best Point</Link></li>
             <li><Link className="link-draw" href={`/${locale}/products`}>{dict.nav.allProducts}</Link></li>
-            <li><Link className="link-draw" href={`/${locale}/build-your-pc`}>{dict.nav.buildPc}</Link></li>
+            <li><Link className="link-draw" href={`/${locale}/assemble-your-pc`}>{dict.nav.buildPc}</Link></li>
             <li><Link className="link-draw" href={`/${locale}/services`}>{dict.home.servicesTitle}</Link></li>
             <li><Link className="link-draw" href={`/${locale}/about`}>{dict.nav.about}</Link></li>
             <li><Link className="link-draw" href={`/${locale}/contact`}>{dict.nav.contact}</Link></li>

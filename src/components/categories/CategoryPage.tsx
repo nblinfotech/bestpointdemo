@@ -31,8 +31,8 @@ const seoCopy: Record<DepartmentKey, { en: string; ar: string }> = {
     ar: "درونز DJI في دبي: ميني 4 برو وإير 3 وأفاتا 2 FPV ومافيك 3 برو للسفر وصناعة المحتوى والأعمال الاحترافية. استفسر عبر واتساب لدى بست بوينت، شارع السبخة، ديرة.",
   },
   gaming: {
-    en: "Gaming PCs built to order, gaming laptops and gaming monitors in Dubai. Configure your PC and enquire on WhatsApp at Best Point, Al Sabkha Road, Deira.",
-    ar: "أجهزة ألعاب تُجمّع حسب الطلب ولابتوب ألعاب وشاشات ألعاب في دبي. جهّز جهازك واستفسر عبر واتساب لدى بست بوينت، شارع السبخة، ديرة.",
+    en: "Gaming PCs built to order, gaming laptops and gaming monitors in Dubai. Assemble your PC and enquire on WhatsApp at Best Point, Al Sabkha Road, Deira.",
+    ar: "أجهزة ألعاب تُجمّع حسب الطلب ولابتوب ألعاب وشاشات ألعاب في دبي. جمّع جهازك واستفسر عبر واتساب لدى بست بوينت، شارع السبخة، ديرة.",
   },
   laptops: {
     en: "Laptops and desktops in Dubai from HP, Lenovo, Asus, Dell, MSI, Apple and Acer. Enquire on WhatsApp at Best Point, Al Sabkha Road, Deira.",

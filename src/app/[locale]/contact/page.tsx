@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { MapPin } from "lucide-react";
+import { Cpu, Mail, MapPin, Phone, Smartphone } from "lucide-react";
+import { Swoosh } from "@/components/ui/Swoosh";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { site, whatsappLink, generalEnquiryMessage, type Locale } from "@/config/site";
 import { getDictionary } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -24,80 +26,114 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
+  const c = dict.contact;
   const ar = locale === "ar";
-  const lines = [
-    { label: dict.contact.telephone, value: site.phone.display, href: site.phone.href },
-    { label: dict.contact.mobile, value: site.mobile.display, href: site.mobile.href },
-    { label: dict.contact.whatsapp, value: site.whatsapp.display, href: whatsappLink(generalEnquiryMessage(locale)), external: true },
-    { label: dict.contact.pcWhatsapp, value: site.pcWhatsapp.display, href: whatsappLink(generalEnquiryMessage(locale, dict.builder.title), "pc"), external: true },
-    { label: dict.contact.email, value: site.email, href: `mailto:${site.email}`, small: true },
+  const tiles = [
+    { label: c.quickCall, value: site.phone.display, href: site.phone.href, Icon: Phone, tone: "bg-enamel/[0.06] hover:bg-cobalt" },
+    { label: c.quickMobile, value: site.mobile.display, href: site.mobile.href, Icon: Smartphone, tone: "bg-enamel/[0.06] hover:bg-cobalt" },
+    {
+      label: c.quickWhatsapp,
+      value: site.whatsapp.display,
+      href: whatsappLink(generalEnquiryMessage(locale)),
+      Icon: WhatsAppIcon,
+      external: true,
+      tone: "bg-signal text-ink hover:bg-signal-light",
+    },
+    {
+      label: c.quickPc,
+      value: site.pcWhatsapp.display,
+      href: whatsappLink(generalEnquiryMessage(locale, dict.builder.title), "pc"),
+      Icon: Cpu,
+      external: true,
+      tone: "bg-enamel/[0.06] hover:bg-cobalt",
+    },
+    { label: c.quickEmail, value: site.email, href: `mailto:${site.email}`, Icon: Mail, tone: "bg-enamel/[0.06] hover:bg-cobalt", small: true },
   ];
+
   return (
     <>
-      <section data-theme="light" className="pt-[calc(var(--header-h)+3rem)]">
-        <div className="shell">
-          <h1 className="display display-xl max-w-[10ch]">{dict.contact.title}</h1>
-          <p className="lede mt-6 text-ink/80">{dict.contact.intro}</p>
+      <section data-theme="dark" className="relative overflow-hidden bg-night pb-16 pt-[calc(var(--header-h)+3rem)] text-enamel">
+        <div aria-hidden className="pointer-events-none absolute -end-[10%] -top-[25%] size-[60vw] max-w-[48rem] rounded-full bg-[radial-gradient(circle,rgb(36_64_240/0.45),transparent_65%)]" />
+        <div className="shell relative">
+          <p data-reveal="fade" className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-signal">
+            <span className="h-px w-8 bg-signal/60" aria-hidden />
+            {c.eyebrow}
+          </p>
+          <h1 data-reveal="rise" className="display display-xl mt-5 max-w-[12ch] [--reveal-delay:100ms]">
+            {c.title}
+          </h1>
+          <p data-reveal className="lede mt-6 max-w-[56ch] text-enamel/80 [--reveal-delay:250ms]">
+            {c.intro}
+          </p>
+
+          <ul data-reveal-group className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.45fr)] [--reveal-delay:300ms]">
+            {tiles.map(({ label, value, href, Icon, external, tone, small }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={`lift group flex h-full flex-col justify-between gap-8 rounded-[18px] p-5 ring-1 ring-enamel/10 ${tone}`}
+                >
+                  <span className="grid size-11 place-items-center rounded-full bg-current/10">
+                    <Icon className="size-5" />
+                  </span>
+                  <span className="grid gap-1">
+                    <span className="text-sm opacity-75">{label}</span>
+                    <span className={`ltr-num tabular font-display font-semibold ${small ? "text-[0.98rem] [overflow-wrap:anywhere]" : "text-[1.15rem]"}`}>{value}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="shell mt-14 grid gap-12 pb-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <div>
-            <dl className="border-t-2 border-ink">
-              {lines.map((l) => (
-                <div key={l.label} className="grid gap-1 border-b border-[var(--line)] py-5 sm:grid-cols-[10rem_1fr] sm:items-baseline">
-                  <dt className="text-steel">{l.label}</dt>
-                  <dd>
-                    <a
-                      href={l.href}
-                      {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className={`display link-draw ${"small" in l ? "break-all text-[clamp(1.05rem,1.8vw,1.5rem)]" : "text-[clamp(1.6rem,3.1vw,2.6rem)]"}`}
-                    >
-                      <span className="ltr-num tabular">{l.value}</span>
-                    </a>
-                  </dd>
-                </div>
-              ))}
-              <div className="grid gap-1 border-b border-[var(--line)] py-5 sm:grid-cols-[10rem_1fr] sm:items-baseline">
-                <dt className="text-steel">{dict.contact.address}</dt>
-                <dd>
-                  <address className="not-italic">
-                    <span className="display block text-[clamp(1.6rem,3.1vw,2.6rem)]">{ar ? site.address.streetAr : site.address.street}</span>
-                    <span className="mt-1 block text-ink/75">
-                      {ar
-                        ? `${site.address.buildingAr}، ${site.address.landmarkAr}، ${site.address.areaAr}، ${site.address.cityAr}، ${site.address.countryNameAr}`
-                        : `${site.address.building}, ${site.address.landmark}, ${site.address.area}, ${site.address.city}, ${site.address.countryName}`}
-                    </span>
-                  </address>
-                  <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-5">
-                    <MapPin className="size-4" aria-hidden />
-                    <span>{dict.common.getDirections}</span>
-                  </a>
-                </dd>
+      </section>
+      <Swoosh to="var(--color-enamel)" className="-mt-px" />
+
+      <section data-theme="light" className="pb-24 pt-6">
+        <div className="shell grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div data-reveal className="overflow-hidden rounded-[20px] bg-plinth">
+            <MapEmbed title={c.mapTitle} className="h-[22rem]" />
+            <div className="grid gap-6 p-6 md:p-8">
+              <div>
+                <h2 className="display display-sm">{c.visitTitle}</h2>
+                <address className="mt-4 not-italic">
+                  <span className="display block text-[clamp(1.6rem,3vw,2.4rem)]">{ar ? site.address.streetAr : site.address.street}</span>
+                  <span className="mt-1 block text-ink/75">
+                    {ar
+                      ? `${site.address.buildingAr}، ${site.address.landmarkAr}، ${site.address.areaAr}، ${site.address.cityAr}، ${site.address.countryNameAr}`
+                      : `${site.address.building}, ${site.address.landmark}, ${site.address.area}, ${site.address.city}, ${site.address.countryName}`}
+                  </span>
+                </address>
+                <p className="mt-4 max-w-[52ch] text-ink/70">{c.visitText}</p>
+                <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-6">
+                  <MapPin className="size-4" aria-hidden />
+                  <span>{dict.common.getDirections}</span>
+                </a>
               </div>
-              <div className="grid gap-1 border-b border-[var(--line)] py-5 sm:grid-cols-[10rem_1fr] sm:items-baseline">
-                <dt className="text-steel">{dict.contact.follow}</dt>
-                <dd className="flex flex-wrap gap-2">
+              <div className="border-t border-[var(--line)] pt-6">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-steel">{c.follow}</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
                   {socialLinks.map(({ key, label, handle, href, Icon }) => (
                     <a
                       key={key}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-12 items-center gap-3 rounded-[8px] bg-ink px-4 text-enamel transition-colors hover:bg-cobalt"
+                      className="lift flex min-h-12 items-center gap-3 rounded-[10px] bg-ink px-4 text-enamel hover:bg-cobalt"
                     >
                       <Icon className="size-5" />
                       <span className="font-semibold">{label}</span>
                       <span className="text-sm text-enamel/60">{handle}</span>
                     </a>
                   ))}
-                </dd>
+                </div>
               </div>
-            </dl>
+            </div>
           </div>
-          <WhatsAppComposer />
+          <div data-reveal className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start [--reveal-delay:150ms]">
+            <WhatsAppComposer />
+          </div>
         </div>
-      </section>
-      <section data-theme="dark" className="bg-cobalt p-[var(--gutter)]" aria-label={dict.contact.mapTitle}>
-        <MapEmbed title={dict.contact.mapTitle} className="h-[60vh]" />
       </section>
     </>
   );
