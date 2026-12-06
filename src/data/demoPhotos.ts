@@ -237,15 +237,15 @@ export const demoPhotos: Record<string, DemoPhoto> = {
     }
   },
   "hikvision-colorvu-bullet-4mp": {
-    "src": "/products/hikvision-colorvu-bullet-4mp-c2bc5e0e.webp",
+    "src": "/products/hikvision-colorvu-bullet-4mp-ea65b8f7.webp",
     "width": 1200,
     "height": 1200,
     "cutout": false,
     "credit": {
-      "author": "Kjetil_r",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "https://commons.wikimedia.org/wiki/File:CCTV-Lysaker.jpg"
+      "author": "MichalPL",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:CCTV_camera_in_Poland_(1).jpg"
     }
   },
   "hikvision-acusense-dome-4mp": {
@@ -273,15 +273,15 @@ export const demoPhotos: Record<string, DemoPhoto> = {
     }
   },
   "brother-laser-all-in-one": {
-    "src": "/products/brother-laser-all-in-one-f2a36e19.webp",
+    "src": "/products/brother-laser-all-in-one-f370897a.webp",
     "width": 1200,
     "height": 1200,
-    "cutout": false,
+    "cutout": true,
     "credit": {
-      "author": "TaurusEmerald",
+      "author": "Raimond Spekking",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Brother_HL-2240_Printer.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Brother_DCP-115C-1471.jpg"
     }
   },
   "hp-proliant-tower-server": {
