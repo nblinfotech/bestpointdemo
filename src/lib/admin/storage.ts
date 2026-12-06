@@ -82,6 +82,10 @@ export type Enquiry = {
   note: string;
 };
 
+/** A brand the store sells, shown in the brands strip on the homepage. */
+export type Brand = { id: string; name: string; logo: string; link: string; visible: boolean };
+export type BrandsSection = { enabled: boolean; title: Bi; text: Bi };
+
 export type Activity = { id: string; text: string; at: number };
 
 export type AdminData = {
@@ -91,6 +95,8 @@ export type AdminData = {
   slides: AdminSlide[];
   announcement: Announcement;
   ads: AdBanner[];
+  brands: Brand[];
+  brandsSection: BrandsSection;
   settings: StoreSettings;
   enquiries: Enquiry[];
   activity: Activity[];

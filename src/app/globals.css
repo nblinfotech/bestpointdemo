@@ -613,3 +613,10 @@ html:not([data-mode="dark"]) [data-adaptive] .keep-dark {
   --color-white: #ffffff;
   color: var(--color-enamel);
 }
+
+/* Brands strip on the homepage: each row holds its list twice, so moving by half loops seamlessly. */
+@keyframes brands {
+  to {
+    transform: translateX(calc(-50% - 0.375rem));
+  }
+}

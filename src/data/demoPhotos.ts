@@ -345,15 +345,15 @@ export const demoPhotos: Record<string, DemoPhoto> = {
     }
   },
   "tp-link-wifi-router": {
-    "src": "/products/tp-link-wifi-router-c59d9fd5.webp",
+    "src": "/products/tp-link-wifi-router-e67a17c5.webp",
     "width": 1200,
     "height": 1200,
     "cutout": false,
     "credit": {
-      "author": "Paowee",
+      "author": "Abhi25t",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:TP-link_Archer_A6_Router_(v4)_-_Front_Side.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:TP-Link_AX1500_Wi-Fi_6_Router_Front.jpg"
     }
   },
   "d-link-24-port-switch": {
@@ -381,15 +381,15 @@ export const demoPhotos: Record<string, DemoPhoto> = {
     }
   },
   "huawei-4g-router": {
-    "src": "/products/huawei-4g-router-49b03e02.webp",
+    "src": "/products/huawei-4g-router-2e97f62a.webp",
     "width": 1200,
     "height": 1200,
-    "cutout": false,
+    "cutout": true,
     "credit": {
-      "author": "www.digitalpush.net",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Huawei-E5576-320-4G-Reise-Hotspot-LTE-Router.2.jpg"
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Huawei_B68L-25-40122.jpg"
     }
   }
 };

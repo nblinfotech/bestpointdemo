@@ -8,6 +8,7 @@ import { site } from "@/config/site";
 import { en } from "@/lib/i18n/en";
 import { ar } from "@/lib/i18n/ar";
 import { defaultAds } from "@/data/ads";
+import { defaultBrands, defaultBrandsSection } from "@/data/brands";
 import { readRaw, subscribeRaw, writeRaw, type Activity, type AdminData, type AdminProduct, type Enquiry } from "@/lib/admin/storage";
 
 const DAY = 86_400_000;
@@ -64,6 +65,8 @@ export function seed(): AdminData {
       link: ["/assemble-your-pc", "/gaming", "/laptops", "/products"][i] ?? "/products",
       visible: true,
     })),
+    brands: defaultBrands.map((b) => ({ ...b })),
+    brandsSection: { ...defaultBrandsSection, title: { ...defaultBrandsSection.title }, text: { ...defaultBrandsSection.text } },
     announcement: {
       enabled: false,
       text: { en: "Back to school offers on laptops this week. Ask us on WhatsApp.", ar: "عروض العودة إلى المدارس على اللابتوب هذا الأسبوع. اسألنا عبر واتساب." },

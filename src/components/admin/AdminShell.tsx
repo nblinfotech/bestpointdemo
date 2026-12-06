@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  Award,
   CheckCircle2,
   ChevronsLeft,
   ExternalLink,
@@ -41,6 +42,7 @@ export const adminNav = [
   { href: "/admin/products", label: "Products", icon: Package, short: "Products" },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox, short: "Enquiries" },
   { href: "/admin/ads", label: "Ad banners", icon: ImageIcon, short: "Ads" },
+  { href: "/admin/brands", label: "Brands", icon: Award, short: "Brands" },
   { href: "/admin/homepage", label: "Homepage & offers", icon: Megaphone, short: "Homepage" },
   { href: "/admin/categories", label: "Categories", icon: LayoutGrid, short: "Categories" },
   { href: "/admin/settings", label: "Store details", icon: Store, short: "Store" },
