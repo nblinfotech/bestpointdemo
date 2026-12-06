@@ -1,0 +1,102 @@
+{
+ "dell-inspiron-15": {
+  "title": "File:DELL XPS 13 and 15 (37080596413).jpg"
+ },
+ "hp-pavilion-14": {
+  "title": "File:HP Envy X2 (edit).jpg"
+ },
+ "lenovo-ideapad-slim-5": {
+  "title": "File:Lenovo IdeaPad 320.jpg"
+ },
+ "asus-vivobook-16": {
+  "title": "File:Vivobook S16.jpg",
+  "cutout": false
+ },
+ "hp-laserjet-mono": {
+  "title": "File:Hp-laserjet-printer.png"
+ },
+ "epson-ecotank-all-in-one": {
+  "title": "File:Epson Stylus D92-9945.jpg"
+ },
+ "canon-pixma-all-in-one": {
+  "title": "File:PIXMA E3170.jpg"
+ },
+ "best-point-custom-gaming-pc": {
+  "title": "File:Corsair 4000D Airflow mid-tower ATX case.tif"
+ },
+ "lenovo-legion-tower-5": {
+  "title": "File:Rosewill Gaming Case.png"
+ },
+ "asus-rog-strix-g16": {
+  "title": "File:HP Victus 15 gaming laptop side view.jpg"
+ },
+ "msi-katana-15": {
+  "title": "File:MSI Thin GF63 12UC-667 HOF2231-HDR RAW-Export.png"
+ },
+ "dji-mini-4-pro": {
+  "title": "File:2024 Dron DJI Mini 4 Pro (01).jpg"
+ },
+ "dji-air-3": {
+  "title": "File:2024 Dron DJI Air 3S (3).jpg"
+ },
+ "dji-avata-2": {
+  "title": "File:DJI AVATA 2 cropped.jpg",
+  "cutout": false
+ },
+ "dji-mavic-3-pro": {
+  "title": "File:DJI Mavic 2 Pro und Mavic Pro.jpg"
+ },
+ "sony-alpha-7-iv": {
+  "title": "File:Sony Alpha 7R IV body with Sony Zeiss 55mm lens.jpg"
+ },
+ "canon-eos-r50": {
+  "title": "File:Canon EOS R.jpg"
+ },
+ "sony-zv-e10-ii": {
+  "title": "File:Sony ZV-E10 Mark II.tiff"
+ },
+ "gopro-hero13-black": {
+  "title": "File:GoPro Hero 10 Black with battery door open.jpg"
+ },
+ "hikvision-colorvu-bullet-4mp": {
+  "title": "File:CCTV-Lysaker.jpg"
+ },
+ "hikvision-acusense-dome-4mp": {
+  "title": "File:Vandal dome style security camera in parking garage.jpg",
+  "cutout": false
+ },
+ "hp-all-in-one-24": {
+  "title": "File:ATIV One 5.jpg"
+ },
+ "brother-laser-all-in-one": {
+  "title": "File:Brother HL-2240 Printer.jpg"
+ },
+ "hp-proliant-tower-server": {
+  "title": "File:HP-HP9000-C8000-Server 06.jpg"
+ },
+ "dell-poweredge-rack-server": {
+  "title": "File:VIA-NSR7800 (Front) (3252146097).jpg"
+ },
+ "pozer-pos-terminal": {
+  "title": "File:Clover Station with receipt printer and cash drawer.jpg"
+ },
+ "epson-thermal-receipt-printer": {
+  "title": "File:ESYPOS Label printer.jpg"
+ },
+ "honeywell-barcode-scanner": {
+  "title": "File:Honeywell 4600g-8663.jpg"
+ },
+ "tp-link-wifi-router": {
+  "title": "File:TP-link Archer A6 Router (v4) - Front Side.jpg",
+  "cutout": false
+ },
+ "d-link-24-port-switch": {
+  "title": "File:D-Link DES-1024R+-91906.jpg"
+ },
+ "ubiquiti-access-point": {
+  "title": "File:Ubiquiti Unifi AP.jpg"
+ },
+ "huawei-4g-router": {
+  "title": "File:Huawei-E5576-320-4G-Reise-Hotspot-LTE-Router.2.jpg"
+ }
+}

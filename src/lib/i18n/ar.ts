@@ -68,11 +68,11 @@ export const ar: Dictionary = {
     viewDetails: "عرض التفاصيل",
     quickView: "نظرة سريعة",
     getDirections: "الاتجاهات",
-    demo: "منتج توضيحي",
-    demoNote:
-      "هذا منتج توضيحي يبيّن طريقة عرض المنتجات. يؤكد المتجر الموديل والمواصفات والتوفر عند الاستفسار.",
-    demoShort: "منتج توضيحي، تأكد من التفاصيل مع المتجر",
-    renderNote: "الصورة توضيحية",
+    off: "خصم",
+    was: "كان",
+    now: "الآن",
+    save: "وفّر",
+    outOfStock: "غير متوفر حالياً",
     brand: "الماركة",
     model: "الموديل",
     products: "منتجات",
@@ -168,6 +168,8 @@ export const ar: Dictionary = {
     remove: "إزالة",
   },
   product: {
+    photoBy: "الصورة",
+    backgroundRemoved: "مع إزالة الخلفية",
     specifications: "المواصفات",
     features: "أهم الميزات",
     description: "نظرة عامة",
@@ -314,7 +316,6 @@ export const ar: Dictionary = {
     follow: "تابعنا",
     rights: "بست بوينت لتجارة الإلكترونيات ش.ذ.م.م",
     developedBy: "تطوير",
-    demoNote: "المنتجات المعروضة في هذا الموقع توضيحية حتى تُضاف بضاعة المتجر. الصور توضيحية.",
   },
   servicesPage: {
     title: "خدمات الكمبيوتر وتقنية المعلومات في دبي",

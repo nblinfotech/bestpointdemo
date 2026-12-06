@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Eye, Plus } from "lucide-react";
-import { getCategory, primaryImage, productHref, renderSrc } from "@/data/catalog";
+import { getCategory, hasPhoto, primaryImage, productHref, renderSrc } from "@/data/catalog";
 import type { Product } from "@/data/types";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -11,6 +11,8 @@ import { useLocale } from "@/components/layout/LocaleProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { productWhatsappHref } from "./EnquiryActions";
 import { AddToCart } from "@/components/cart/CartButtons";
+import { OfferBadge, PriceTag, usePricing } from "./LivePrice";
+import { skipOptimise } from "@/lib/admin/live";
 
 const tint: Record<string, string> = {
   laptops: "bg-[#dfe1ea]",
@@ -37,27 +39,41 @@ export function ProductCard({
   onCompare?: (p: Product) => void;
 }) {
   const { locale, dict } = useLocale();
-  const img = primaryImage(product);
-  const hasPhotos = !!product.photos?.length;
+  const { live, visible } = usePricing(product);
+  const base = primaryImage(product);
+  // A cover photo set in the admin panel replaces the catalogue image.
+  const cover = live?.images[0];
+  const own = Boolean(cover && cover !== base.src);
+  // An uploaded photo may be a cut-out or not; show it whole.
+  const img = own && cover ? { ...base, src: cover, fit: "contain" as const } : base;
+  const hasPhotos = hasPhoto(product) || own;
+  const fill = img.fit === "cover";
+  const name = !live ? product.name[locale] : live.name[locale] || (live.name.en === product.name.en ? product.name[locale] : live.name.en) || product.name[locale];
   const keyLine = product.keySpecs
     .map((k) => product.specs.find((s) => s.key === k))
     .filter((s) => s !== undefined)
     .map((s) => t(s.value, locale))
     .join(", ");
 
+  if (!visible) return null;
+
   return (
     <article className={cn("group relative flex flex-col", feature && "lg:col-span-2 lg:row-span-2")}>
       <div className={cn("tile relative overflow-hidden rounded-[14px]", tint[product.category], "aspect-square")}>
-        <Link href={productHref(locale, product)} className="absolute inset-0 z-10" aria-label={`${product.brand} ${product.name[locale]}`}>
+        <Link href={productHref(locale, product)} className="absolute inset-0 z-10" aria-label={`${product.brand} ${name}`}>
           <span className="sr-only">{dict.common.viewDetails}</span>
         </Link>
         <Image
           src={img.src}
           alt={img.alt[locale]}
           fill
-          unoptimized={img.src.endsWith(".svg")}
+          unoptimized={skipOptimise(img.src)}
           sizes={feature ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-          className="object-contain p-[6%] transition-[transform,opacity] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04] group-hover:opacity-0"
+          className={cn(
+            "transition-[transform,opacity] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]",
+            fill ? "object-cover" : "object-contain p-[6%]",
+            !hasPhotos && "group-hover:opacity-0",
+          )}
         />
         {!hasPhotos && (
           <Image
@@ -97,11 +113,7 @@ export function ProductCard({
             </button>
           )}
         </div>
-        {!product.verified && (
-          <span className="absolute bottom-2 start-2 z-20 rounded-[3px] bg-enamel/85 px-2 py-0.5 text-[0.72rem] text-ink/70">
-            {dict.common.demo}
-          </span>
-        )}
+        <OfferBadge product={product} className="absolute start-2 top-2 z-20" />
       </div>
 
       <div className="flex items-start justify-between gap-3 pt-3">
@@ -111,11 +123,11 @@ export function ProductCard({
           </p>
           <h3 className={cn("display mt-1", feature ? "text-[clamp(2rem,3.4vw,3.4rem)]" : "text-[clamp(1.4rem,2.2vw,1.75rem)]")}>
             <Link href={productHref(locale, product)} className="hover:text-cobalt">
-              {product.name[locale]}
+              {name}
             </Link>
           </h3>
           <p className="tabular mt-1 text-[0.9rem] text-ink/75 sm:text-[0.95rem]">{keyLine}</p>
-          <p className="mt-2 text-sm font-semibold">{dict.common.enquirePrice}</p>
+          <PriceTag product={product} size="sm" className="mt-2" />
         </div>
         <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
           <AddToCart product={product} variant="icon" />

@@ -71,13 +71,22 @@ export type SpecKey =
 
 export type Spec = { key: SpecKey; value: string | Localized };
 
-export type ProductImage = { src: string; alt: Localized; width: number; height: number };
+export type ProductImage = {
+  src: string;
+  alt: Localized;
+  width: number;
+  height: number;
+  /** "cover" fills the frame (photos with their own background); default "contain". */
+  fit?: "contain" | "cover";
+  /** Credit for freely licensed photos. */
+  credit?: { author: string; license: string; licenseUrl: string; source: string; cutout: boolean };
+};
 
 export type Product = {
   slug: string;
   name: Localized;
   brand: string;
-  /** Model reference. Demonstration products carry a DEMO reference. */
+  /** Model reference. */
   model: string;
   category: CategoryKey;
   /** Short line shown under the name in listings. */
@@ -87,7 +96,7 @@ export type Product = {
   specs: Spec[];
   /** Spec keys to surface in listings, in order. */
   keySpecs: SpecKey[];
-  /** Generated demonstration render used until real photography exists. */
+  /** Generated render used until real photography exists. */
   render: { kind: RenderKind; finish: Finish; accent: string };
   /** Real store photography. When present it replaces the renders. */
   photos?: ProductImage[];
@@ -96,6 +105,8 @@ export type Product = {
   verified: boolean;
   /** Confirmed price in AED. Null shows "Enquire for price". */
   price: number | null;
+  /** Percent off the price while an offer runs. */
+  offer?: number;
   /** Ordering helper for "newest" sort until real dates exist. */
   addedOrder: number;
 };

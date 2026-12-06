@@ -8,6 +8,7 @@ import { getDictionary } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { ProductListing } from "@/components/products/ProductListing";
 import { Swoosh } from "@/components/ui/Swoosh";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -65,6 +66,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
         </nav>
       </section>
       <Swoosh to="var(--color-enamel)" className="-mt-px" />
+      <AdSlot placement="showroom" className="pb-2 pt-4 md:pb-4 md:pt-6" />
       <section data-theme="light" className="pt-4">
         <Suspense>
           <ProductListing />

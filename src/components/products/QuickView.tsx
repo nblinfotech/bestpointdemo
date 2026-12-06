@@ -1,5 +1,6 @@
 "use client";
 
+import { PriceTag } from "@/components/products/LivePrice";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -117,11 +118,12 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
               </h2>
               <p className="text-ink/80">{product.description[locale]}</p>
               <SpecList product={product} locale={locale} dict={dict} />
-              <p className="text-sm">
-                <span className="font-semibold">{dict.common.enquirePrice}</span>
-                <span className="text-steel">. {dict.common.model}: {product.model}</span>
-              </p>
-              {!product.verified && <p className="rounded-[4px] bg-plinth p-3 text-sm text-ink/70">{dict.common.demoNote}</p>}
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <PriceTag product={product} />
+                <span className="text-steel">
+                  {dict.common.model}: {product.model}
+                </span>
+              </div>
               <EnquiryActions product={product} size="sm" />
               <Link href={productHref(locale, product)} className="link-draw w-fit font-semibold text-cobalt">
                 {dict.common.viewDetails}

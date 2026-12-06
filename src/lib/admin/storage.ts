@@ -19,13 +19,35 @@ export type AdminProduct = {
   description: Bi;
   /** AED. Null shows "Ask for price". */
   price: number | null;
-  image: string;
+  /** Percent off the price, 0 for no offer. Only applies when a price is set. */
+  discount: number;
+  /** Photos in order; the first one is the cover. */
+  images: string[];
   visible: boolean;
   featured: boolean;
   inStock: boolean;
-  /** Demo listings that came with the site, not the store's real stock. */
-  demo: boolean;
   updatedAt: number;
+};
+
+export type AdPlacement = "home-top" | "home-middle" | "showroom";
+export type AdBanner = {
+  id: string;
+  /** "designed": text and a picture laid out for you. "image": your own finished banner image. */
+  style: "designed" | "image";
+  label: Bi;
+  title: Bi;
+  text: Bi;
+  cta: Bi;
+  link: string;
+  image: string;
+  /** Wide banner image for the "image" style; optional phone version. */
+  mobileImage: string;
+  theme: "navy" | "cobalt" | "yellow" | "light";
+  placement: AdPlacement;
+  active: boolean;
+  /** Optional dates, yyyy-mm-dd. Empty means always. */
+  starts: string;
+  ends: string;
 };
 
 export type AdminCategory = { key: string; name: Bi; blurb: Bi; cover: string; visible: boolean };
@@ -68,6 +90,7 @@ export type AdminData = {
   categories: AdminCategory[];
   slides: AdminSlide[];
   announcement: Announcement;
+  ads: AdBanner[];
   settings: StoreSettings;
   enquiries: Enquiry[];
   activity: Activity[];
@@ -105,4 +128,17 @@ export function subscribeRaw(cb: () => void) {
     window.removeEventListener("storage", onStorage);
     window.removeEventListener(ADMIN_EVENT, cb);
   };
+}
+
+/** Price after the offer, rounded to whole dirhams. */
+export function offerPrice(price: number, discount: number) {
+  return Math.round(price * (1 - Math.min(90, Math.max(0, discount)) / 100));
+}
+
+/** Whether an ad should show today, given its switch and optional dates. */
+export function adIsLive(ad: AdBanner, today = new Date().toISOString().slice(0, 10)) {
+  if (!ad.active) return false;
+  if (ad.starts && today < ad.starts) return false;
+  if (ad.ends && today > ad.ends) return false;
+  return true;
 }

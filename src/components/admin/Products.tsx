@@ -2,21 +2,26 @@
 
 import { Suspense, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
-import { Copy, ImagePlus, Pencil, Plus, Search, Star, Trash2, Upload, X } from "lucide-react";
+import { AnimatePresence, motion, Reorder } from "motion/react";
+import { ArrowLeft, ArrowRight, Copy, Download, FileSpreadsheet, ImagePlus, Images, Loader2, Pencil, Percent, Plus, Search, Star, Trash2, Undo2, Upload, Wand2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import type { AdminData, AdminProduct } from "@/lib/admin/storage";
+import { offerPrice, type AdminData, type AdminProduct } from "@/lib/admin/storage";
 import { slugify, timeAgo, useAdmin } from "./useAdmin";
+import { cutoutImage, shrinkImage } from "./images";
+import { downloadTemplate, ImportDialog } from "./ProductImport";
 import { BiField, Btn, Confirm, Field, PageHeader, Pill, Switch, Toggle, useToast } from "./ui";
 
-type Filter = "all" | "live" | "hidden" | "featured" | "demo";
+type Filter = "all" | "live" | "hidden" | "featured" | "offer" | "nophoto";
 const filters: { key: Filter; label: string }[] = [
   { key: "all", label: "All" },
   { key: "live", label: "On website" },
   { key: "hidden", label: "Hidden" },
   { key: "featured", label: "Featured" },
-  { key: "demo", label: "Samples" },
+  { key: "offer", label: "On offer" },
+  { key: "nophoto", label: "No photo" },
 ];
+
+const MAX_PHOTOS = 8;
 
 export function ProductsAdmin() {
   return (
@@ -34,13 +39,15 @@ const blank = (category: string): AdminProduct => ({
   tagline: { en: "", ar: "" },
   description: { en: "", ar: "" },
   price: null,
-  image: "",
+  discount: 0,
+  images: [],
   visible: true,
   featured: false,
   inStock: true,
-  demo: false,
   updatedAt: Date.now(),
 });
+
+const aed = (n: number) => `AED ${n.toLocaleString("en-US")}`;
 
 function Products() {
   const { data, save } = useAdmin();
@@ -53,6 +60,7 @@ function Products() {
   const [editing, setEditing] = useState<AdminProduct | null>(() => (params.get("new") ? blank(data.categories[0]?.key ?? "laptops") : null));
   const [isNew, setIsNew] = useState(Boolean(params.get("new")));
   const [deleting, setDeleting] = useState<AdminProduct | null>(null);
+  const [importing, setImporting] = useState(false);
 
   const catName = (key: string) => data.categories.find((c) => c.key === key)?.name.en ?? key;
 
@@ -60,17 +68,29 @@ function Products() {
     const term = q.trim().toLowerCase();
     return [...data.products]
       .filter((p) => cat === "all" || p.category === cat)
-      .filter((p) => (filter === "live" ? p.visible : filter === "hidden" ? !p.visible : filter === "featured" ? p.featured : filter === "demo" ? p.demo : true))
+      .filter((p) =>
+        filter === "live" ? p.visible : filter === "hidden" ? !p.visible : filter === "featured" ? p.featured : filter === "offer" ? p.discount > 0 && p.price !== null : filter === "nophoto" ? p.images.length === 0 : true,
+      )
       .filter((p) => !term || `${p.brand} ${p.name.en} ${p.name.ar}`.toLowerCase().includes(term))
       .sort((a, b) => b.updatedAt - a.updatedAt);
   }, [data.products, q, cat, filter]);
 
+  const commit = (fn: (d: AdminData) => AdminData, log: string) => {
+    const ok = save(fn, log);
+    if (!ok) toast("The browser is out of space for photos. Remove some photos or use smaller ones.", { tone: "warn" });
+    return ok;
+  };
+
   const patch = (slug: string, change: Partial<AdminProduct>, log: string) =>
-    save((d) => ({ ...d, products: d.products.map((p) => (p.slug === slug ? { ...p, ...change, updatedAt: Date.now() } : p)) }), log);
+    commit((d) => ({ ...d, products: d.products.map((p) => (p.slug === slug ? { ...p, ...change, updatedAt: Date.now() } : p)) }), log);
 
   const openNew = () => {
     setIsNew(true);
     setEditing(blank(cat !== "all" ? cat : data.categories[0]?.key ?? "laptops"));
+  };
+  const openEdit = (p: AdminProduct) => {
+    setIsNew(false);
+    setEditing(p);
   };
   const close = () => {
     setEditing(null);
@@ -86,9 +106,8 @@ function Products() {
   const duplicate = (p: AdminProduct) => {
     let slug = `${p.slug}-copy`;
     while (data.products.some((x) => x.slug === slug)) slug += "-1";
-    const copy = { ...p, slug, name: { en: `${p.name.en} (copy)`, ar: p.name.ar }, visible: false, demo: false, updatedAt: Date.now() };
-    save((d) => ({ ...d, products: [copy, ...d.products] }), `Duplicated “${p.name.en}”`);
-    toast("Copy made. It stays hidden until you switch it on.");
+    const copy = { ...p, slug, name: { en: `${p.name.en} (copy)`, ar: p.name.ar }, visible: false, updatedAt: Date.now() };
+    if (commit((d) => ({ ...d, products: [copy, ...d.products] }), `Duplicated “${p.name.en}”`)) toast("Copy made. It stays hidden until you switch it on.");
   };
 
   return (
@@ -97,19 +116,29 @@ function Products() {
         title="Products"
         intro="Add, edit or hide products. Switch a product off to hide it from the website without deleting it."
         action={
-          <Btn size="lg" onClick={openNew}>
-            <Plus className="size-5" aria-hidden /> Add a product
-          </Btn>
+          <div className="flex flex-wrap gap-2">
+            <Btn tone="plain" size="lg" onClick={() => setImporting(true)}>
+              <FileSpreadsheet className="size-5 text-[#1fa463]" aria-hidden /> Import from Excel
+            </Btn>
+            <Btn size="lg" onClick={openNew}>
+              <Plus className="size-5" aria-hidden /> Add a product
+            </Btn>
+          </div>
         }
       />
 
       {/* Search and filters */}
       <div className="sticky top-16 z-20 -mx-4 mb-5 grid gap-3 bg-[#f3f4f8]/95 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
-        <label className="relative block">
-          <span className="sr-only">Search products</span>
-          <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#8a91a6]" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or brand…" className="h-13 w-full rounded-[14px] border border-[#d5d9e3] bg-white pl-12 pr-4 text-[1.02rem] outline-none focus:border-[#2440f0] focus:ring-4 focus:ring-[#2440f0]/15" />
-        </label>
+        <div className="flex gap-2">
+          <label className="relative block flex-1">
+            <span className="sr-only">Search products</span>
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-[#8a91a6]" aria-hidden />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or brand…" className="h-13 w-full rounded-[14px] border border-[#d5d9e3] bg-white pl-12 pr-4 text-[1.02rem] outline-none focus:border-[#2440f0] focus:ring-4 focus:ring-[#2440f0]/15" />
+          </label>
+          <button type="button" onClick={() => downloadTemplate(data, true)} title="Download all products as Excel" aria-label="Download all products as Excel" className="grid size-13 shrink-0 place-items-center rounded-[14px] border border-[#d5d9e3] bg-white text-[#4b5470] hover:bg-[#eef1ff] hover:text-[#2440f0]">
+            <Download className="size-5" aria-hidden />
+          </button>
+        </div>
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           {filters.map((f) => (
             <Chip key={f.key} active={filter === f.key} onClick={() => setFilter(f.key)}>
@@ -133,66 +162,96 @@ function Products() {
       </p>
 
       {list.length === 0 ? (
-        <div className="rounded-[18px] border-2 border-dashed border-[#d5d9e3] p-10 text-center">
+        <div className="rounded-[20px] border-2 border-dashed border-[#d5d9e3] p-10 text-center">
           <p className="font-display text-lg font-semibold">No products match</p>
           <p className="mt-1 text-[#5b6480]">Try a different word or choose “All”.</p>
         </div>
       ) : (
-        <motion.ul layout className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <motion.ul layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence initial={false}>
-            {list.map((p) => (
-              <motion.li key={p.slug} layout initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className={cn("flex flex-col overflow-hidden rounded-[18px] bg-white ring-1 ring-[#e3e6ee]", !p.visible && "opacity-70")}>
-                <button type="button" onClick={() => (setIsNew(false), setEditing(p))} className="relative block aspect-[16/10] bg-[#eef0f4]" aria-label={`Edit ${p.brand} ${p.name.en}`}>
-                  {p.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.image} alt="" className="size-full object-contain p-4" />
-                  ) : (
-                    <ImagePlus className="m-auto size-8 text-[#9aa1b5]" aria-hidden />
-                  )}
-                  <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                    {!p.visible && <Pill tone="grey">Hidden</Pill>}
-                    {p.demo && <Pill tone="amber">Sample</Pill>}
-                    {!p.inStock && <Pill tone="red">Out of stock</Pill>}
-                  </span>
-                </button>
-                <div className="flex flex-1 flex-col gap-3 p-4">
-                  <div className="flex items-start gap-2">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm text-[#5b6480]">
-                        {p.brand} · {catName(p.category)}
-                      </p>
-                      <p className="truncate font-display text-[1.08rem] font-semibold">{p.name.en || "Untitled"}</p>
-                      <p className="mt-0.5 font-semibold tabular-nums text-[#2440f0]">{p.price !== null ? `AED ${p.price.toLocaleString("en-US")}` : "Ask for price"}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => patch(p.slug, { featured: !p.featured }, `${p.featured ? "Removed" : "Featured"} “${p.name.en}” ${p.featured ? "from" : "on"} the homepage`)}
-                      aria-pressed={p.featured}
-                      aria-label={p.featured ? "Remove from homepage" : "Feature on homepage"}
-                      title={p.featured ? "Featured on homepage" : "Feature on homepage"}
-                      className={cn("grid size-10 place-items-center rounded-[10px] transition-colors", p.featured ? "bg-[#fff3cf] text-[#d29a00]" : "text-[#9aa1b5] hover:bg-[#f3f4f8]")}
-                    >
-                      <Star className="size-5" fill={p.featured ? "currentColor" : "none"} aria-hidden />
-                    </button>
-                  </div>
-                  <div className="mt-auto flex items-center gap-2 border-t border-[#eef0f4] pt-3">
-                    <Switch checked={p.visible} label={`Show ${p.name.en} on website`} onChange={(v) => patch(p.slug, { visible: v }, `${v ? "Showed" : "Hid"} “${p.name.en}” ${v ? "on" : "from"} the website`)} />
-                    <span className="text-sm font-medium text-[#4b5470]">{p.visible ? "On website" : "Hidden"}</span>
-                    <span className="ml-auto flex gap-1">
-                      <IconBtn label="Duplicate" onClick={() => duplicate(p)}>
-                        <Copy className="size-[1.1rem]" aria-hidden />
-                      </IconBtn>
-                      <IconBtn label="Delete" danger onClick={() => setDeleting(p)}>
-                        <Trash2 className="size-[1.1rem]" aria-hidden />
-                      </IconBtn>
-                      <Btn tone="plain" onClick={() => (setIsNew(false), setEditing(p))} className="min-h-10 px-3">
-                        <Pencil className="size-4" aria-hidden /> Edit
-                      </Btn>
+            {list.map((p) => {
+              const onOffer = p.discount > 0 && p.price !== null;
+              return (
+                <motion.li
+                  key={p.slug}
+                  layout
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  className={cn("group flex flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_1px_2px_rgb(14_20_48/0.05)] ring-1 ring-[#e3e6ee] transition-shadow hover:shadow-[0_18px_40px_-22px_rgb(14_20_48/0.35)]", !p.visible && "opacity-70")}
+                >
+                  <button type="button" onClick={() => openEdit(p)} className="relative block aspect-[16/11] bg-[linear-gradient(160deg,#f3f5fa,#e4e8f2)]" aria-label={`Edit ${p.brand} ${p.name.en}`}>
+                    {p.images[0] ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={p.images[0]} alt="" className="size-full object-contain p-5 transition-transform duration-500 group-hover:scale-[1.04]" />
+                    ) : (
+                      <span className="grid size-full place-items-center text-[#9aa1b5]">
+                        <span className="grid justify-items-center gap-1 text-sm">
+                          <ImagePlus className="size-8" aria-hidden /> No photo yet
+                        </span>
+                      </span>
+                    )}
+                    <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                      {onOffer && <span className="rounded-full bg-[#e5484d] px-2.5 py-0.5 text-[0.78rem] font-bold text-white">{p.discount}% off</span>}
+                      {!p.visible && <Pill tone="grey">Hidden</Pill>}
+                      {!p.inStock && <Pill tone="red">Out of stock</Pill>}
                     </span>
+                    {p.images.length > 1 && (
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#0e1430]/75 px-2 py-0.5 text-xs font-semibold text-white">
+                        <Images className="size-3.5" aria-hidden /> {p.images.length}
+                      </span>
+                    )}
+                  </button>
+                  <div className="flex flex-1 flex-col gap-3 p-4">
+                    <div className="flex items-start gap-2">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm text-[#5b6480]">
+                          {p.brand} · {catName(p.category)}
+                        </p>
+                        <p className="truncate font-display text-[1.08rem] font-semibold">{p.name.en || "Untitled"}</p>
+                        <p className="mt-0.5 flex flex-wrap items-baseline gap-2 font-semibold tabular-nums">
+                          {p.price === null ? (
+                            <span className="text-[#2440f0]">Ask for price</span>
+                          ) : onOffer ? (
+                            <>
+                              <span className="text-[#2440f0]">{aed(offerPrice(p.price, p.discount))}</span>
+                              <span className="text-sm font-normal text-[#8a91a6] line-through">{aed(p.price)}</span>
+                            </>
+                          ) : (
+                            <span className="text-[#2440f0]">{aed(p.price)}</span>
+                          )}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => patch(p.slug, { featured: !p.featured }, `${p.featured ? "Removed" : "Featured"} “${p.name.en}” ${p.featured ? "from" : "on"} the homepage`)}
+                        aria-pressed={p.featured}
+                        aria-label={p.featured ? "Remove from homepage" : "Feature on homepage"}
+                        title={p.featured ? "Featured on homepage" : "Feature on homepage"}
+                        className={cn("grid size-10 place-items-center rounded-[10px] transition-colors", p.featured ? "bg-[#fff3cf] text-[#d29a00]" : "text-[#9aa1b5] hover:bg-[#f3f4f8]")}
+                      >
+                        <Star className="size-5" fill={p.featured ? "currentColor" : "none"} aria-hidden />
+                      </button>
+                    </div>
+                    <div className="mt-auto flex items-center gap-2 border-t border-[#eef0f4] pt-3">
+                      <Switch checked={p.visible} label={`Show ${p.name.en} on website`} onChange={(v) => patch(p.slug, { visible: v }, `${v ? "Showed" : "Hid"} “${p.name.en}” ${v ? "on" : "from"} the website`)} />
+                      <span className="text-sm font-medium text-[#4b5470]">{p.visible ? "On website" : "Hidden"}</span>
+                      <span className="ml-auto flex gap-1">
+                        <IconBtn label="Duplicate" onClick={() => duplicate(p)}>
+                          <Copy className="size-[1.1rem]" aria-hidden />
+                        </IconBtn>
+                        <IconBtn label="Delete" danger onClick={() => setDeleting(p)}>
+                          <Trash2 className="size-[1.1rem]" aria-hidden />
+                        </IconBtn>
+                        <Btn tone="plain" onClick={() => openEdit(p)} className="min-h-10 px-3">
+                          <Pencil className="size-4" aria-hidden /> Edit
+                        </Btn>
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </motion.li>
-            ))}
+                </motion.li>
+              );
+            })}
           </AnimatePresence>
         </motion.ul>
       )}
@@ -206,17 +265,34 @@ function Products() {
             data={data}
             onClose={close}
             onSave={(p) => {
+              let ok: boolean;
               if (isNew) {
                 let slug = slugify(`${p.brand} ${p.name.en}`);
                 while (data.products.some((x) => x.slug === slug)) slug += "-2";
-                save((d) => ({ ...d, products: [{ ...p, slug, updatedAt: Date.now() }, ...d.products] }), `Added “${p.brand} ${p.name.en}”`);
-                toast(`“${p.name.en}” added`);
+                ok = commit((d) => ({ ...d, products: [{ ...p, slug, updatedAt: Date.now() }, ...d.products] }), `Added “${p.brand} ${p.name.en}”`);
+                if (ok) toast(`“${p.name.en}” added`);
               } else {
-                save((d) => ({ ...d, products: d.products.map((x) => (x.slug === p.slug ? { ...p, updatedAt: Date.now() } : x)) }), `Edited “${p.brand} ${p.name.en}”`);
-                toast("Changes saved");
+                ok = commit((d) => ({ ...d, products: d.products.map((x) => (x.slug === p.slug ? { ...p, updatedAt: Date.now() } : x)) }), `Edited “${p.brand} ${p.name.en}”`);
+                if (ok) toast("Changes saved");
               }
-              close();
+              if (ok) close();
             }}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {importing && (
+          <ImportDialog
+            data={data}
+            onClose={() => setImporting(false)}
+            onImport={(items, log) =>
+              commit((d) => {
+                const bySlug = new Map(items.filter((i) => d.products.some((p) => p.slug === i.slug)).map((i) => [i.slug, i]));
+                const added = items.filter((i) => !bySlug.has(i.slug));
+                return { ...d, products: [...added, ...d.products.map((p) => bySlug.get(p.slug) ?? p)] };
+              }, log)
+            }
           />
         )}
       </AnimatePresence>
@@ -249,62 +325,115 @@ function IconBtn({ label, onClick, danger, children }: { label: string; onClick:
   );
 }
 
-/** Shrinks a photo in the browser so it saves quickly. */
-function shrink(file: File, max = 900): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(reader.error);
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("Not an image"));
-      img.onload = () => {
-        const scale = Math.min(1, max / Math.max(img.width, img.height));
-        const c = document.createElement("canvas");
-        c.width = Math.round(img.width * scale);
-        c.height = Math.round(img.height * scale);
-        c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
-        resolve(c.toDataURL("image/webp", 0.82));
-      };
-      img.src = String(reader.result);
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
 function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProduct; isNew: boolean; data: AdminData; onClose: () => void; onSave: (p: AdminProduct) => void }) {
   const [p, setP] = useState(initial);
   const [drag, setDrag] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(0);
   const [tried, setTried] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const toast = useToast();
   const set = (change: Partial<AdminProduct>) => setP((x) => ({ ...x, ...change }));
+  // Cut-out photo -> the photo before its background was removed (this visit only).
+  const [originals, setOriginals] = useState<Record<string, string>>({});
+  const [working, setWorking] = useState<string | null>(null);
+  const [autoCut, setAutoCut] = useState(() => {
+    try {
+      return localStorage.getItem("bp-admin-autocut") !== "off";
+    } catch {
+      return true;
+    }
+  });
+  const toggleAuto = (v: boolean) => {
+    setAutoCut(v);
+    try {
+      localStorage.setItem("bp-admin-autocut", v ? "on" : "off");
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const busyNote = "Its background is too busy to remove automatically. Photos on a plain wall, table or white sheet work best.";
+
+  /** Remove the background of one photo already in the list. */
+  const cutOne = async (src: string) => {
+    setWorking(src);
+    try {
+      const r = await cutoutImage(src);
+      if (!r.removed) {
+        toast(r.reason === "nothing" ? "This photo already has no background to remove." : r.reason === "error" ? "This photo could not be edited here." : busyNote, { tone: "warn" });
+        return;
+      }
+      setOriginals((o) => ({ ...o, [r.src]: src }));
+      setP((x) => ({ ...x, images: x.images.map((im) => (im === src ? r.src : im)) }));
+      toast("Background removed");
+    } finally {
+      setWorking(null);
+    }
+  };
+  const restore = (src: string) => {
+    const orig = originals[src];
+    if (!orig) return;
+    setP((x) => ({ ...x, images: x.images.map((im) => (im === src ? orig : im)) }));
+  };
 
   const missing = [!p.name.en.trim() && "a product name", !p.brand.trim() && "a brand"].filter(Boolean) as string[];
 
-  const pick = async (file?: File) => {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) return toast("Please choose a photo (JPG, PNG or WebP).", { tone: "warn" });
-    setBusy(true);
-    try {
-      set({ image: await shrink(file) });
-    } catch {
-      toast("That photo could not be opened. Try another one.", { tone: "warn" });
-    } finally {
-      setBusy(false);
+  const addFiles = async (files: FileList | File[] | null | undefined) => {
+    const list = Array.from(files ?? []).filter((f) => f.type.startsWith("image/"));
+    if (!list.length) return toast("Please choose photos (JPG, PNG or WebP).", { tone: "warn" });
+    const room = MAX_PHOTOS - p.images.length;
+    if (room <= 0) return toast(`A product can have up to ${MAX_PHOTOS} photos.`, { tone: "warn" });
+    const take = list.slice(0, room);
+    setBusy(take.length);
+    const out: string[] = [];
+    const cut: Record<string, string> = {};
+    let busyCount = 0;
+    for (const f of take) {
+      try {
+        const small = await shrinkImage(f, 1200, 0.9);
+        if (autoCut) {
+          const r = await cutoutImage(small);
+          if (r.removed) {
+            cut[r.src] = small;
+            out.push(r.src);
+          } else {
+            if (r.reason === "busy") busyCount++;
+            out.push(small);
+          }
+        } else out.push(small);
+      } catch {
+        toast(`“${f.name}” could not be opened.`, { tone: "warn" });
+      }
+      setBusy((n) => n - 1);
     }
+    setOriginals((o) => ({ ...o, ...cut }));
+    setP((x) => ({ ...x, images: [...x.images, ...out] }));
+    if (busyCount) toast(`${busyCount === 1 ? "One photo was" : `${busyCount} photos were`} kept as taken. ${busyNote}`, { tone: "warn" });
+    if (list.length > room) toast(`Only ${room} more photo${room === 1 ? "" : "s"} fit. A product can have up to ${MAX_PHOTOS}.`, { tone: "warn" });
   };
+
+  const makeCover = (i: number) => setP((x) => ({ ...x, images: [x.images[i], ...x.images.filter((_, k) => k !== i)] }));
+  const shift = (i: number, dir: -1 | 1) =>
+    setP((x) => {
+      const imgs = [...x.images];
+      const j = i + dir;
+      if (j < 0 || j >= imgs.length) return x;
+      [imgs[i], imgs[j]] = [imgs[j], imgs[i]];
+      return { ...x, images: imgs };
+    });
 
   const submit = () => {
     setTried(true);
     if (missing.length) return;
-    onSave({ ...p, demo: isNew ? false : p.demo && p === initial });
+    onSave({ ...p, discount: p.price === null ? 0 : p.discount });
   };
 
   const catName = data.categories.find((c) => c.key === p.category)?.name.en ?? "";
+  const final = p.price !== null ? offerPrice(p.price, p.discount) : null;
+  const onOffer = p.price !== null && p.discount > 0;
 
   return (
-    <motion.div className="fixed inset-0 z-[60] flex justify-end bg-[#0e1430]/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+    <motion.div className="fixed inset-0 z-[60] flex justify-end bg-[#0e1430]/45 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.div
         role="dialog"
         aria-modal="true"
@@ -325,7 +454,9 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
             <Btn tone="plain" onClick={onClose} className="hidden sm:inline-flex">
               Cancel
             </Btn>
-            <Btn onClick={submit}>{isNew ? "Add product" : "Save changes"}</Btn>
+            <Btn onClick={submit} disabled={busy > 0}>
+              {isNew ? "Add product" : "Save changes"}
+            </Btn>
           </div>
         </div>
 
@@ -337,39 +468,95 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
               </p>
             )}
 
-            <Step n={1} title="Photo" text="A clear photo on a plain background works best. It is resized for you.">
+            <Step n={1} title="Photos" text={`Optional. Add up to ${MAX_PHOTOS} photos. The first one is the cover customers see first.`}>
               <div
                 onDragOver={(e) => (e.preventDefault(), setDrag(true))}
                 onDragLeave={() => setDrag(false)}
                 onDrop={(e) => {
                   e.preventDefault();
                   setDrag(false);
-                  pick(e.dataTransfer.files[0]);
+                  addFiles(e.dataTransfer.files);
                 }}
-                className={cn("flex flex-col items-center gap-4 rounded-[16px] border-2 border-dashed p-5 text-center transition-colors sm:flex-row sm:text-left", drag ? "border-[#2440f0] bg-[#eef1ff]" : "border-[#d5d9e3] bg-white")}
+                className={cn("rounded-[16px] border-2 border-dashed p-3 transition-colors", drag ? "border-[#2440f0] bg-[#eef1ff]" : "border-[#d5d9e3] bg-[#fafbfd]")}
               >
-                <div className="grid size-28 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-[#eef0f4]">
-                  {p.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.image} alt="" className="size-full object-contain p-2" />
-                  ) : (
-                    <ImagePlus className="size-8 text-[#9aa1b5]" aria-hidden />
-                  )}
+                {p.images.length > 0 && (
+                  <Reorder.Group axis="x" values={p.images} onReorder={(images) => set({ images })} className="mb-3 flex flex-wrap gap-3">
+                    {p.images.map((src, i) => (
+                      <Reorder.Item key={src} value={src} className={cn("group relative w-[7.5rem] cursor-grab overflow-hidden rounded-[14px] bg-white ring-1 active:cursor-grabbing", i === 0 ? "ring-2 ring-[#2440f0]" : "ring-[#e3e6ee]")}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={src} alt={`Photo ${i + 1}`} draggable={false} className="aspect-square w-full bg-[conic-gradient(#eef0f4_25%,#fff_0_50%,#eef0f4_0_75%,#fff_0)] bg-[length:16px_16px] object-contain p-2" />
+                        {working === src && (
+                          <span className="absolute inset-0 grid place-items-center bg-white/70 text-xs font-semibold text-[#2440f0]">
+                            <Loader2 className="size-6 animate-spin" aria-hidden />
+                          </span>
+                        )}
+                        {i === 0 ? (
+                          <span className="absolute left-1.5 top-1.5 rounded-full bg-[#2440f0] px-2 py-0.5 text-[0.7rem] font-bold text-white">Cover</span>
+                        ) : (
+                          <button type="button" onClick={() => makeCover(i)} className="absolute left-1.5 top-1.5 rounded-full bg-white/95 px-2 py-0.5 text-[0.7rem] font-bold text-[#2440f0] shadow ring-1 ring-[#dfe3ee] hover:bg-[#2440f0] hover:text-white">
+                            Make cover
+                          </button>
+                        )}
+                        <button type="button" onClick={() => set({ images: p.images.filter((_, k) => k !== i) })} aria-label={`Remove photo ${i + 1}`} className="absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-white/95 text-[#c62828] shadow ring-1 ring-[#dfe3ee] hover:bg-[#fdecec]">
+                          <X className="size-4" aria-hidden />
+                        </button>
+                        <span className="flex border-t border-[#eef0f4]">
+                          {originals[src] ? (
+                            <button type="button" onClick={() => restore(src)} title="Put the original background back" aria-label={`Put back the original background of photo ${i + 1}`} className="grid h-8 flex-1 place-items-center text-[#5b6480] hover:bg-[#f3f4f8]">
+                              <Undo2 className="size-4" aria-hidden />
+                            </button>
+                          ) : (
+                            <button type="button" onClick={() => cutOne(src)} disabled={Boolean(working)} title="Remove background" aria-label={`Remove the background of photo ${i + 1}`} className="grid h-8 flex-1 place-items-center text-[#2440f0] hover:bg-[#eef1ff] disabled:opacity-40">
+                              <Wand2 className="size-4" aria-hidden />
+                            </button>
+                          )}
+                          <button type="button" onClick={() => shift(i, -1)} disabled={i === 0} aria-label={`Move photo ${i + 1} left`} className="grid h-8 flex-1 place-items-center text-[#5b6480] hover:bg-[#f3f4f8] disabled:opacity-30">
+                            <ArrowLeft className="size-4" aria-hidden />
+                          </button>
+                          <button type="button" onClick={() => shift(i, 1)} disabled={i === p.images.length - 1} aria-label={`Move photo ${i + 1} right`} className="grid h-8 flex-1 place-items-center text-[#5b6480] hover:bg-[#f3f4f8] disabled:opacity-30">
+                            <ArrowRight className="size-4" aria-hidden />
+                          </button>
+                        </span>
+                      </Reorder.Item>
+                    ))}
+                    {Array.from({ length: busy }, (_, k) => (
+                      <li key={`busy-${k}`} className="grid aspect-square w-[7.5rem] animate-pulse place-items-center rounded-[14px] bg-[#e8ebf3] text-xs text-[#5b6480]">
+                        Preparing…
+                      </li>
+                    ))}
+                  </Reorder.Group>
+                )}
+                <div className="flex flex-col items-center gap-2 py-4 text-center sm:flex-row sm:justify-center sm:gap-4">
+                  <ImagePlus className="size-8 text-[#9aa1b5]" aria-hidden />
+                  <p className="text-[#4b5470]">{p.images.length ? "Drag more photos here, or" : "Drag photos here, or"}</p>
+                  <Btn onClick={() => fileRef.current?.click()} disabled={p.images.length >= MAX_PHOTOS}>
+                    <Upload className="size-4" aria-hidden /> Choose photos
+                  </Btn>
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="sr-only"
+                    onChange={(e) => {
+                      addFiles(e.target.files);
+                      e.target.value = "";
+                    }}
+                  />
                 </div>
-                <div className="flex-1">
-                  <p className="font-semibold">{busy ? "Preparing photo…" : "Drag a photo here, or"}</p>
-                  <div className="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
-                    <Btn tone="primary" onClick={() => fileRef.current?.click()}>
-                      <Upload className="size-4" aria-hidden /> Choose photo
-                    </Btn>
-                    {p.image && (
-                      <Btn tone="ghost" onClick={() => set({ image: "" })}>
-                        Remove
-                      </Btn>
-                    )}
-                  </div>
-                  <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
-                </div>
+                {p.images.length > 1 && <p className="pb-1 text-center text-xs text-[#8a91a6]">Drag photos to change the order, or tap “Make cover”.</p>}
+              </div>
+              <div className="mt-3 flex items-center justify-between gap-4 rounded-[14px] bg-[linear-gradient(135deg,#eef1ff,#f8f9ff)] p-3.5 ring-1 ring-[#dfe4ff]">
+                <span className="flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-[#2440f0] text-white">
+                    <Wand2 className="size-5" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block font-semibold">Remove backgrounds automatically</span>
+                    <span className="block text-sm text-[#5b6480]">New photos get a clean, see-through background. Use the wand on a photo to do it later, or the arrow to undo.</span>
+                  </span>
+                </span>
+                <Switch checked={autoCut} onChange={toggleAuto} label="Remove backgrounds automatically" />
               </div>
             </Step>
 
@@ -399,14 +586,55 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
               </div>
             </Step>
 
-            <Step n={4} title="Price">
+            <Step n={4} title="Price and offer">
               <div className="grid gap-3 sm:grid-cols-2">
                 <Choice active={p.price === null} onClick={() => set({ price: null })} title="Ask for price" text="Customers message you for the price" />
                 <Choice active={p.price !== null} onClick={() => set({ price: p.price ?? 0 })} title="Show a price" text="The price appears on the website" />
               </div>
               {p.price !== null && (
-                <div className="mt-4 max-w-xs">
-                  <Field label="Price in AED" inputMode="decimal" value={p.price ? String(p.price) : ""} onChange={(v) => set({ price: Number(v.replace(/[^0-9.]/g, "")) || 0 })} placeholder="2499" />
+                <div className="mt-4 grid gap-4">
+                  <div className="max-w-xs">
+                    <Field label="Price in AED" inputMode="decimal" value={p.price ? String(p.price) : ""} onChange={(v) => set({ price: Number(v.replace(/[^0-9.]/g, "")) || 0 })} placeholder="2499" />
+                  </div>
+                  <div className="rounded-[16px] bg-[linear-gradient(135deg,#fff5f5,#fff)] p-4 ring-1 ring-[#f6d5d5]">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="flex items-center gap-3">
+                        <span className="grid size-10 place-items-center rounded-[12px] bg-[#e5484d] text-white">
+                          <Percent className="size-5" aria-hidden />
+                        </span>
+                        <span>
+                          <span className="block font-semibold">Put this product on offer</span>
+                          <span className="block text-sm text-[#5b6480]">Shows the old price crossed out and the new price.</span>
+                        </span>
+                      </span>
+                      <Switch checked={p.discount > 0} onChange={(on) => set({ discount: on ? p.discount || 10 : 0 })} label="Put this product on offer" />
+                    </div>
+                    <AnimatePresence initial={false}>
+                      {p.discount > 0 && (
+                        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                          <div className="mt-4 flex flex-wrap items-center gap-2">
+                            {[5, 10, 15, 20, 25, 30, 40, 50].map((d) => (
+                              <button key={d} type="button" aria-pressed={p.discount === d} onClick={() => set({ discount: d })} className={cn("min-h-10 rounded-full px-3.5 font-semibold tabular-nums transition-colors", p.discount === d ? "bg-[#e5484d] text-white" : "bg-white ring-1 ring-[#f0c9c9] hover:bg-[#fff0f0]")}>
+                                {d}%
+                              </button>
+                            ))}
+                            <label className="flex items-center gap-1.5 rounded-full bg-white px-3 ring-1 ring-[#f0c9c9]">
+                              <span className="text-sm text-[#5b6480]">Other</span>
+                              <input inputMode="numeric" value={p.discount} onChange={(e) => set({ discount: Math.min(90, Math.max(0, Number(e.target.value.replace(/[^0-9]/g, "")) || 0)) })} className="h-10 w-12 bg-transparent text-center font-semibold tabular-nums outline-none" aria-label="Offer percent" />
+                              <span className="font-semibold">%</span>
+                            </label>
+                          </div>
+                          {final !== null && p.price ? (
+                            <p className="mt-3 text-[1.02rem]">
+                              Customers see <b className="tabular-nums text-[#e5484d]">{aed(final)}</b> instead of <span className="tabular-nums text-[#8a91a6] line-through">{aed(p.price)}</span>, saving {aed(p.price - final)}.
+                            </p>
+                          ) : (
+                            <p className="mt-3 text-sm text-[#8a5a00]">Enter the price above to see the offer price.</p>
+                          )}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </div>
               )}
             </Step>
@@ -431,13 +659,21 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
           {/* Live preview */}
           <aside className="lg:sticky lg:top-0 lg:self-start">
             <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#5b6480]">Preview</p>
-            <div className="overflow-hidden rounded-[18px] bg-white ring-1 ring-[#e3e6ee]">
-              <div className="aspect-square bg-[#dfe1ea]">
-                {p.image ? (
+            <div className="overflow-hidden rounded-[20px] bg-white shadow-[0_20px_40px_-28px_rgb(14_20_48/0.4)] ring-1 ring-[#e3e6ee]">
+              <div className="relative aspect-square bg-[linear-gradient(160deg,#e9ecf4,#dfe1ea)]">
+                {p.images[0] ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image} alt="" className="size-full object-contain p-6" />
+                  <img src={p.images[0]} alt="" className="size-full object-contain p-6" />
                 ) : (
                   <div className="grid size-full place-items-center text-[#8a91a6]">No photo yet</div>
+                )}
+                {onOffer && <span className="absolute left-3 top-3 rounded-full bg-[#e5484d] px-2.5 py-1 text-[0.78rem] font-bold text-white">{p.discount}% off</span>}
+                {p.images.length > 1 && (
+                  <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+                    {p.images.map((_, i) => (
+                      <span key={i} className={cn("size-1.5 rounded-full", i === 0 ? "bg-[#0e1430]" : "bg-[#0e1430]/25")} />
+                    ))}
+                  </span>
                 )}
               </div>
               <div className="p-4">
@@ -446,11 +682,22 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
                 </p>
                 <p className="font-display text-xl font-bold">{p.name.en || "Product name"}</p>
                 <p className="mt-1 text-sm text-[#4b5470]">{p.tagline.en || "Short line under the name"}</p>
-                <p className="mt-2 font-semibold text-[#2440f0]">{p.price !== null ? `AED ${(p.price || 0).toLocaleString("en-US")}` : "Enquire for price"}</p>
+                <p className="mt-2 flex flex-wrap items-baseline gap-2 font-semibold">
+                  {p.price === null || final === null ? (
+                    "Enquire for price"
+                  ) : onOffer ? (
+                    <>
+                      <span className="tabular-nums">{aed(final)}</span>
+                      <span className="text-sm font-normal tabular-nums text-[#8a91a6] line-through">{aed(p.price)}</span>
+                    </>
+                  ) : (
+                    <span className="tabular-nums">{aed(p.price)}</span>
+                  )}
+                </p>
                 {!p.inStock && <p className="mt-1 text-sm font-semibold text-[#b42318]">Out of stock</p>}
               </div>
             </div>
-            <p className="mt-3 text-sm text-[#5b6480]">This is how the product card will look to customers.{!isNew && ` Last changed ${timeAgo(initial.updatedAt)}.`}</p>
+            <p className="mt-3 text-sm text-[#5b6480]">This is how the product card looks to customers.{!isNew && ` Last changed ${timeAgo(initial.updatedAt)}.`}</p>
           </aside>
         </div>
       </motion.div>
@@ -460,9 +707,9 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
 
 function Step({ n, title, text, children }: { n: number; title: string; text?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[18px] bg-white p-5 ring-1 ring-[#e3e6ee]">
+    <section className="rounded-[20px] bg-white p-5 shadow-[0_1px_2px_rgb(14_20_48/0.04)] ring-1 ring-[#e3e6ee]">
       <div className="mb-4 flex items-start gap-3">
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#2440f0] font-display text-sm font-bold text-white">{n}</span>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#2440f0,#4a63ff)] font-display text-sm font-bold text-white shadow-[0_6px_14px_-6px_#2440f0]">{n}</span>
         <div>
           <h3 className="font-display text-[1.1rem] font-semibold">{title}</h3>
           {text && <p className="text-sm text-[#5b6480]">{text}</p>}

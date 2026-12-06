@@ -1,12 +1,13 @@
 "use client";
 
+import { PriceTag } from "@/components/products/LivePrice";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { getCategory, getFeaturedProducts, primaryImage, productHref, renderSrc } from "@/data/catalog";
+import { getCategory, getFeaturedProducts, primaryImage, productHref } from "@/data/catalog";
 import { SpecList } from "@/components/products/SpecList";
 import { EnquiryActions } from "@/components/products/EnquiryActions";
 import { useLocale } from "@/components/layout/LocaleProvider";
@@ -96,7 +97,7 @@ export function FeaturedShowcase() {
         ref={track}
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-16 pt-8 lg:h-full lg:snap-none lg:gap-0 lg:overflow-visible lg:p-0"
       >
-        {featured.map((p, i) => {
+        {featured.map((p) => {
           const cat = getCategory(p.category);
           return (
             <article
@@ -117,7 +118,7 @@ export function FeaturedShowcase() {
                 <div aria-hidden className="absolute inset-[14%] rounded-full bg-enamel lg:inset-[10%_14%]" />
                 <div data-slide-product className="absolute inset-[2%_8%_10%] lg:inset-[0%_10%_12%]">
                   <Image
-                    src={i % 2 ? renderSrc(p.slug, "lit") : primaryImage(p).src}
+                    src={primaryImage(p).src}
                     alt={primaryImage(p).alt[locale]}
                     fill
                     unoptimized
@@ -134,10 +135,7 @@ export function FeaturedShowcase() {
                 <h3 className="display text-[clamp(1.49rem,2.85vw,3.1rem)]">{p.name[locale]}</h3>
                 <p className="max-w-[40ch] text-ink/80">{p.tagline[locale]}</p>
                 <SpecList product={p} keys={p.keySpecs} locale={locale} dict={dict} className="max-w-md" />
-                <p className="flex items-center gap-3 text-sm">
-                  <span className="font-semibold">{dict.common.enquirePrice}</span>
-                  <span className="text-steel">{dict.common.demoShort}</span>
-                </p>
+                <PriceTag product={p} />
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                   <EnquiryActions product={p} showCall={false} size="sm" />
                   <Link href={productHref(locale, p)} className="link-draw font-semibold">

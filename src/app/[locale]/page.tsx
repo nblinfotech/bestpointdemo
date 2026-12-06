@@ -10,6 +10,7 @@ import { TechLens } from "@/components/home/TechLens";
 import { StoreSection } from "@/components/home/StoreSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ExportsBoard } from "@/components/home/ExportsBoard";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -22,8 +23,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <HeroCarousel />
+      <AdSlot placement="home-top" className="pb-0 md:pb-0" />
       <CategoryAccordion />
       <FeaturedShowcase />
+      <AdSlot placement="home-middle" />
       <RoomExplorer />
       <TechLens />
       <ServicesSection locale={locale} dict={dict} />

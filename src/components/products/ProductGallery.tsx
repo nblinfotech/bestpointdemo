@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { skipOptimise } from "@/lib/admin/live";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
@@ -50,7 +51,7 @@ export function ProductGallery({ images, tint }: { images: ProductImage[]; tint:
   }, [box, go, rtl]);
 
   const img = images[i];
-  const svg = img.src.endsWith(".svg");
+  const svg = skipOptimise(img.src);
 
   return (
     <div className="flex flex-col gap-3">
@@ -122,7 +123,7 @@ export function ProductGallery({ images, tint }: { images: ProductImage[]; tint:
             aria-current={k === i}
             className={cn("focus-cobalt relative size-20 overflow-hidden rounded-[4px] transition-[box-shadow]", tint, k === i ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "opacity-70 hover:opacity-100")}
           >
-            <Image src={im.src} alt="" fill unoptimized={im.src.endsWith(".svg")} sizes="80px" className="object-contain p-1.5" />
+            <Image src={im.src} alt="" fill unoptimized={skipOptimise(im.src)} sizes="80px" className="object-contain p-1.5" />
           </button>
         ))}
         <div className="ms-auto flex gap-1.5">

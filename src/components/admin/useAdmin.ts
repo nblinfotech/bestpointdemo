@@ -2,15 +2,17 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import { categories, products } from "@/data/products";
-import { renderSrc } from "@/data/catalog";
+import { primaryImage } from "@/data/catalog";
+import { upgradeImages } from "@/lib/admin/live";
 import { site } from "@/config/site";
 import { en } from "@/lib/i18n/en";
 import { ar } from "@/lib/i18n/ar";
-import { readRaw, subscribeRaw, writeRaw, type Activity, type AdminData, type Enquiry } from "@/lib/admin/storage";
+import { defaultAds } from "@/data/ads";
+import { readRaw, subscribeRaw, writeRaw, type Activity, type AdminData, type AdminProduct, type Enquiry } from "@/lib/admin/storage";
 
 const DAY = 86_400_000;
 
-/** Sample enquiries so the inbox shows how it works. Clearly marked as samples. */
+/** Example enquiries so the inbox shows how it works (not real customers). */
 function sampleEnquiries(now: number): Enquiry[] {
   const rows: [string, string, string, string, Enquiry["source"], number, Enquiry["status"]][] = [
     ["Ahmed K.", "+971 50 123 4567", "Gaming PC build", "Budget around AED 6,000 for a gaming PC. Can you build it this week?", "PC build", 0.08, "new"],
@@ -45,11 +47,11 @@ export function seed(): AdminData {
       tagline: { ...p.tagline },
       description: { ...p.description },
       price: p.price,
-      image: p.photos?.[0]?.src ?? renderSrc(p.slug),
+      discount: p.offer ?? 0,
+      images: p.photos?.length ? p.photos.map((ph) => ph.src) : [primaryImage(p).src],
       visible: true,
       featured: Boolean(p.featured),
       inStock: true,
-      demo: !p.verified,
       updatedAt: now - (60 - p.addedOrder) * DAY * 0.3,
     })),
     categories: categories.map((c) => ({ key: c.key, name: { ...c.name }, blurb: { ...c.blurb }, cover: c.cover, visible: true })),
@@ -68,6 +70,7 @@ export function seed(): AdminData {
       tone: "yellow",
       link: "/laptops",
     },
+    ads: defaultAds.map((a) => ({ ...a })),
     settings: {
       storeName: { en: site.name, ar: site.nameAr },
       phone: site.phone.display,
@@ -103,11 +106,23 @@ function snapshot(): AdminData {
     cacheRaw = raw;
     const stored = raw ? readRaw() : null;
     const base = seed();
-    cacheData = stored ? ({ ...base, ...stored } as AdminData) : memory ?? base;
+    cacheData = stored ? migrate({ ...base, ...stored } as AdminData) : memory ?? base;
   }
   return cacheData;
 }
 let memory: AdminData | null = null;
+
+/** Brings data saved by an older version of the panel up to date. */
+function migrate(d: AdminData): AdminData {
+  type Old = AdminProduct & { image?: string; demo?: boolean };
+  return {
+    ...d,
+    products: (d.products as Old[]).map(({ image, demo, ...p }) => {
+      void demo;
+      return { ...p, discount: p.discount ?? 0, images: upgradeImages(p.slug, p.images ?? (image ? [image] : [])) };
+    }),
+  };
+}
 let serverSnap: AdminData | null = null;
 const serverSnapshot = () => (serverSnap ??= seed());
 

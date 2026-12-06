@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Check, Eye, EyeOff, ImagePlus, Inbox, Megaphone, Package, PackagePlus, Phone, Star } from "lucide-react";
+import { ArrowRight, Check, Eye, Image as ImageIcon, Inbox, Package, PackagePlus, Percent, Phone, Sparkles, Star } from "lucide-react";
+import { adIsLive } from "@/lib/admin/storage";
+import { usingDefaultPassword } from "@/lib/admin/auth";
 import { cn } from "@/lib/cn";
 import { timeAgo, useAdmin } from "./useAdmin";
 import { Card } from "./ui";
@@ -18,16 +20,17 @@ function greeting() {
 export function Dashboard() {
   const { data } = useAdmin();
   const live = data.products.filter((p) => p.visible).length;
-  const hidden = data.products.length - live;
+  const onOffer = data.products.filter((p) => p.visible && p.discount > 0 && p.price !== null).length;
   const featured = data.products.filter((p) => p.featured && p.visible).length;
   const fresh = data.enquiries.filter((e) => e.status === "new").length;
-  const demoLeft = data.products.filter((p) => p.demo).length;
+  const adsLive = data.ads.filter((a) => adIsLive(a)).length;
+  const [ownPassword] = useState(() => !usingDefaultPassword());
 
   const steps = [
-    { done: demoLeft < data.products.length, label: "Add your first real product", href: "/admin/products?new=1" },
-    { done: data.products.some((p) => p.image.startsWith("data:")), label: "Upload a real product photo", href: "/admin/products" },
+    { done: ownPassword, label: "Set your own password", href: "/admin/security" },
+    { done: data.products.some((p) => p.images.some((src) => src.startsWith("data:"))), label: "Upload a product photo", href: "/admin/products" },
+    { done: onOffer > 0, label: "Put a product on offer", href: "/admin/products" },
     { done: Boolean(data.settings.hours.en.trim()), label: "Add your opening hours", href: "/admin/settings" },
-    { done: data.announcement.enabled, label: "Switch on an offer banner", href: "/admin/homepage" },
     { done: data.enquiries.every((e) => e.status !== "new"), label: "Reply to new enquiries", href: "/admin/enquiries" },
   ];
   const doneCount = steps.filter((s) => s.done).length;
@@ -36,22 +39,39 @@ export function Dashboard() {
     { label: "Products on the website", value: live, icon: Eye, href: "/admin/products", tone: "bg-[#e8ecff] text-[#2440f0]" },
     { label: "New enquiries", value: fresh, icon: Inbox, href: "/admin/enquiries", tone: "bg-[#fff3cf] text-[#8a5a00]" },
     { label: "Featured on homepage", value: featured, icon: Star, href: "/admin/products", tone: "bg-[#e3f6ec] text-[#137a47]" },
-    { label: "Hidden products", value: hidden, icon: EyeOff, href: "/admin/products", tone: "bg-[#eef0f4] text-[#4b5470]" },
+    { label: "Products on offer", value: onOffer, icon: Percent, href: "/admin/products?filter=offer", tone: "bg-[#fdecec] text-[#c62828]" },
   ];
 
   const actions = [
     { label: "Add a product", text: "Photo, name and price", icon: PackagePlus, href: "/admin/products?new=1" },
     { label: "Change prices", text: "Update or hide prices", icon: Package, href: "/admin/products" },
-    { label: "Post an offer", text: "Banner on every page", icon: Megaphone, href: "/admin/homepage" },
+    { label: "Add an ad banner", text: "Promote an offer", icon: ImageIcon, href: "/admin/ads" },
     { label: "Update phone numbers", text: "WhatsApp, phone, email", icon: Phone, href: "/admin/settings" },
   ];
 
   return (
     <div className="grid gap-6">
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-        <p className="text-[#5b6480]">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
-        <h1 className="mt-1 font-display text-[1.9rem] font-bold leading-tight md:text-[2.3rem]">{greeting()} 👋</h1>
-        <p className="mt-1 text-[1.05rem] text-[#4b5470]">Here is what is happening with your website today.</p>
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(125deg,#0b1028,#1529b8_65%,#2440f0)] p-6 text-white md:p-8">
+        <div aria-hidden className="absolute -right-16 -top-24 size-72 rounded-full bg-[#ffd31a]/25 blur-[70px]" />
+        <div aria-hidden className="absolute -bottom-24 left-1/3 size-72 rounded-full bg-[#4a63ff]/40 blur-[80px]" />
+        <div className="relative flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="text-white/70">{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
+            <h1 className="mt-1 font-display text-[1.9rem] font-bold leading-tight md:text-[2.4rem]">{greeting()} 👋</h1>
+            <p className="mt-1 text-[1.05rem] text-white/80">Here is what is happening with your website today.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/products?new=1" className="press inline-flex min-h-12 items-center gap-2 rounded-[14px] bg-[#ffd31a] px-5 font-display font-semibold text-[#0e1430] hover:bg-[#ffe066]">
+              <PackagePlus className="size-5" aria-hidden /> Add a product
+            </Link>
+            <Link href="/admin/enquiries" className="press inline-flex min-h-12 items-center gap-2 rounded-[14px] bg-white/10 px-5 font-display font-semibold text-white ring-1 ring-white/20 hover:bg-white/15">
+              <Inbox className="size-5" aria-hidden /> {fresh} new {fresh === 1 ? "enquiry" : "enquiries"}
+            </Link>
+          </div>
+        </div>
+        <p className="relative mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm text-white/85">
+          <Sparkles className="size-4 text-[#ffd31a]" aria-hidden /> {adsLive} ad {adsLive === 1 ? "banner" : "banners"} showing · {data.announcement.enabled ? "offer bar on" : "offer bar off"}
+        </p>
       </motion.div>
 
       {/* Stats */}
@@ -90,7 +110,7 @@ export function Dashboard() {
       </Card>
 
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <EnquiryChart />
+        <EnquiryChart enquiries={data.enquiries} />
 
         {/* Getting started */}
         <Card title="Getting started" hint="A short checklist to get the website ready for customers. Each step opens the right page.">
@@ -155,43 +175,29 @@ export function Dashboard() {
         </Card>
       </div>
 
-      {demoLeft > 0 && (
-        <div className="flex flex-wrap items-center gap-4 rounded-[18px] bg-[#0e1430] p-5 text-white md:p-6">
-          <span className="grid size-12 place-items-center rounded-[14px] bg-[#ffd31a] text-[#0e1430]">
-            <ImagePlus className="size-6" aria-hidden />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-lg font-semibold">{demoLeft} sample products are still on the website</p>
-            <p className="text-white/70">Replace them with your real stock and photos so customers see what is in the shop.</p>
-          </div>
-          <Link href="/admin/products?filter=demo" className="press inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-[#ffd31a] px-5 font-display font-semibold text-[#0e1430]">
-            Review samples <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </div>
-      )}
     </div>
   );
 }
 
-/** Enquiries per day for the last 14 days: sample data until a backend records real ones. */
-function EnquiryChart() {
+/** Enquiries per day for the last 14 days, counted from the inbox. */
+function EnquiryChart({ enquiries }: { enquiries: { at: number }[] }) {
   const [now] = useState(() => Date.now());
   const days = Array.from({ length: 14 }, (_, i) => {
     const d = new Date(now - (13 - i) * DAY);
-    // Stable sample numbers derived from the date.
-    const seedN = (d.getDate() * 7 + d.getMonth() * 3) % 11;
-    return { label: d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), short: d.toLocaleDateString("en-GB", { weekday: "narrow" }), value: 3 + seedN + (d.getDay() === 5 ? 0 : 2) };
+    const start = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const value = enquiries.filter((e) => e.at >= start && e.at < start + DAY).length;
+    return { label: d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }), short: d.toLocaleDateString("en-GB", { weekday: "narrow" }), value };
   });
-  const max = Math.max(...days.map((d) => d.value));
+  const max = Math.max(1, ...days.map((d) => d.value));
   const total = days.reduce((n, d) => n + d.value, 0);
   const [hover, setHover] = useState<number | null>(null);
   const H = 160;
 
   return (
-    <Card title="Enquiries, last 14 days" hint="WhatsApp, cart and PC build enquiries per day. These are sample numbers; real counts appear once the website is connected to the full system.">
+    <Card title="Enquiries, last 14 days" hint="WhatsApp, cart, PC build and phone enquiries per day, counted from your Enquiries inbox.">
       <div className="mb-4 flex items-end gap-3">
         <span className="font-display text-[2.2rem] font-bold leading-none tabular-nums">{total}</span>
-        <span className="pb-1 text-sm text-[#5b6480]">enquiries · sample data</span>
+        <span className="pb-1 text-sm text-[#5b6480]">enquiries in the last two weeks</span>
       </div>
       <div className="relative" onMouseLeave={() => setHover(null)}>
         <svg viewBox={`0 0 ${days.length * 40} ${H + 24}`} className="h-auto w-full" role="img" aria-label={`Enquiries per day over the last 14 days, ${total} in total`}>

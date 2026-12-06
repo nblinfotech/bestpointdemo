@@ -14,7 +14,8 @@ import {
 import type { Product } from "@/data/types";
 import { getDictionary, locales } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { ProductGallery } from "@/components/products/ProductGallery";
+import { LiveGallery, LiveText } from "@/components/products/LiveProduct";
+import { PriceTag } from "@/components/products/LivePrice";
 import { EnquiryActions } from "@/components/products/EnquiryActions";
 import { MobileProductBar } from "@/components/products/MobileProductBar";
 import { SpecList } from "@/components/products/SpecList";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   const p = getProduct(slug);
   if (!p) return {};
-  const raster = p.photos?.[0]?.src;
+  const raster = getProductImages(p).find((i) => !i.src.endsWith(".svg"))?.src;
   return pageMetadata({
     locale,
     path: `/products/${slug}`,
@@ -120,14 +121,37 @@ export default async function ProductPage({ params }: { params: Params }) {
         </nav>
 
         <div className="shell relative mt-6 grid gap-10 pb-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
-          <ProductGallery images={images} tint={tint[p.category]} />
+          <div>
+            <LiveGallery product={p} images={images} tint={tint[p.category]} />
+            {images[0]?.credit && (
+              <p className="mt-3 text-xs text-steel">
+                {dict.product.photoBy}:{" "}
+                <a href={images[0].credit.source} target="_blank" rel="noopener noreferrer" className="link-draw">
+                  <bdi>{images[0].credit.author}</bdi>
+                </a>
+                ,{" "}
+                {images[0].credit.licenseUrl ? (
+                  <a href={images[0].credit.licenseUrl} target="_blank" rel="noopener noreferrer license" className="link-draw">
+                    <bdi>{images[0].credit.license}</bdi>
+                  </a>
+                ) : (
+                  <bdi>{images[0].credit.license}</bdi>
+                )}
+                , Wikimedia Commons{images[0].credit.cutout ? `, ${dict.product.backgroundRemoved}` : ""}
+              </p>
+            )}
+          </div>
 
           <div className="lg:sticky lg:top-24 lg:self-start">
             <p className="text-steel">
               {p.brand}, {cat.name[locale]}
             </p>
-            <h1 className="display mt-2 text-[clamp(1.86rem,3.97vw,4.03rem)]">{p.name[locale]}</h1>
-            <p className="lede mt-4 text-ink/80">{p.tagline[locale]}</p>
+            <h1 className="display mt-2 text-[clamp(1.86rem,3.97vw,4.03rem)]">
+              <LiveText product={p} field="name" />
+            </h1>
+            <p className="lede mt-4 text-ink/80">
+              <LiveText product={p} field="tagline" />
+            </p>
 
             <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[4px] bg-[var(--line)]">
               <div className="bg-enamel p-4">
@@ -140,7 +164,9 @@ export default async function ProductPage({ params }: { params: Params }) {
               </div>
               <div className="col-span-2 bg-cobalt p-4 text-white">
                 <dt className="text-sm text-white/75">{dict.product.priceLabel}</dt>
-                <dd className="display text-[1.24rem]">{p.price !== null ? `AED ${p.price.toLocaleString("en-AE")}` : dict.common.enquirePrice}</dd>
+                <dd className="mt-1">
+                  <PriceTag product={p} size="lg" tone="light" />
+                </dd>
               </div>
             </dl>
 
@@ -154,7 +180,6 @@ export default async function ProductPage({ params }: { params: Params }) {
               </a>
             </div>
 
-            {!p.verified && <p className="mt-8 border-s-4 border-signal ps-4 text-sm text-ink/70">{dict.common.demoNote}</p>}
           </div>
         </div>
       </section>
@@ -179,7 +204,6 @@ export default async function ProductPage({ params }: { params: Params }) {
           <div>
             <h2 className="display display-md">{dict.product.description}</h2>
             <p className="lede mt-6 max-w-[44ch] text-ink/85">{p.description[locale]}</p>
-            <p className="mt-6 text-sm text-steel">{dict.common.renderNote}</p>
           </div>
           <div>
             <h2 id="specs-title" className="display display-md">

@@ -1,4 +1,5 @@
 import { categories, products } from "./products";
+import { demoPhotos } from "./demoPhotos";
 import type { Category, CategoryKey, Product, ProductImage } from "./types";
 
 /**
@@ -51,9 +52,31 @@ export function renderSrc(slug: string, view: RenderView = "front") {
   return `/renders/${slug}-${view}.svg`;
 }
 
-/** Images for a product: real photos when supplied, otherwise generated renders. */
+/** Sample photo for a product, when one is on file (see scripts/demo-photos.ts). */
+export function demoPhoto(product: Pick<Product, "slug" | "brand" | "name">): ProductImage | null {
+  const d = demoPhotos[product.slug];
+  if (!d) return null;
+  return {
+    src: d.src,
+    alt: { en: `${product.brand} ${product.name.en}`, ar: `${product.brand} ${product.name.ar}` },
+    width: d.width,
+    height: d.height,
+    // Square studio shots on white: fill the frame.
+    fit: "cover",
+    credit: { ...d.credit, cutout: d.cutout },
+  };
+}
+
+/** True when the product shows a photo rather than a generated drawing. */
+export function hasPhoto(product: Product) {
+  return Boolean(product.photos?.length || demoPhotos[product.slug]);
+}
+
+/** Images for a product: the store's photos, else a sample photo, else generated renders. */
 export function getProductImages(product: Product): ProductImage[] {
   if (product.photos?.length) return product.photos;
+  const photo = demoPhoto(product);
+  if (photo) return [photo];
   const label = { en: `${product.brand} ${product.name.en}`, ar: `${product.brand} ${product.name.ar}` };
   const viewNames = {
     front: { en: "front view", ar: "منظر أمامي" },
@@ -63,8 +86,8 @@ export function getProductImages(product: Product): ProductImage[] {
   return renderViews.map((v) => ({
     src: renderSrc(product.slug, v),
     alt: {
-      en: `${label.en}, ${viewNames[v].en} (demonstration render)`,
-      ar: `${label.ar}، ${viewNames[v].ar} (صورة توضيحية)`,
+      en: `${label.en}, ${viewNames[v].en}`,
+      ar: `${label.ar}، ${viewNames[v].ar}`,
     },
     width: RENDER_SIZE,
     height: RENDER_SIZE,

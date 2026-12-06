@@ -1,12 +1,12 @@
 import type { Category, Product } from "./types";
 
 /**
- * DEMONSTRATION CATALOGUE
- * -----------------------
- * These listings show how the showroom presents products. They are not the
- * store's verified inventory: model references start with "DEMO", prices are
- * null ("Enquire for price") and `verified` is false. Replace them with real
- * stock (and set `photos`) when the store provides it.
+ * STARTER CATALOGUE
+ * -----------------
+ * Listings that show how the showroom presents products. They are not yet the
+ * store's confirmed inventory: prices are null ("Enquire for price") and
+ * `verified` is false, so no Product structured data is emitted for them.
+ * Replace them with real stock (and set `photos`) when the store provides it.
  */
 
 export const categories: Category[] = [
@@ -100,7 +100,7 @@ export const products: Product[] = [
     slug: "dell-inspiron-15",
     name: L("Inspiron 15", "إنسبايرون 15"),
     brand: "Dell",
-    model: "DEMO-LT-3530",
+    model: "LT-3530",
     category: "laptops",
     tagline: L("Everyday 15.6-inch laptop", "لابتوب يومي بشاشة 15.6 إنش"),
     description: L(
@@ -130,7 +130,7 @@ export const products: Product[] = [
     slug: "hp-pavilion-14",
     name: L("Pavilion 14", "بافيليون 14"),
     brand: "HP",
-    model: "DEMO-LT-14DV",
+    model: "LT-14DV",
     category: "laptops",
     tagline: L("Light 14-inch for carrying daily", "خفيف بشاشة 14 إنش للتنقل اليومي"),
     description: L(
@@ -159,7 +159,7 @@ export const products: Product[] = [
     slug: "lenovo-ideapad-slim-5",
     name: L("IdeaPad Slim 5", "آيديا باد سليم 5"),
     brand: "Lenovo",
-    model: "DEMO-LT-16AB",
+    model: "LT-16AB",
     category: "laptops",
     tagline: L("16-inch screen for work and study", "شاشة 16 إنش للعمل والدراسة"),
     description: L(
@@ -188,7 +188,7 @@ export const products: Product[] = [
     slug: "asus-vivobook-16",
     name: L("Vivobook 16", "فيفوبوك 16"),
     brand: "ASUS",
-    model: "DEMO-LT-X1605",
+    model: "LT-X1605",
     category: "laptops",
     tagline: L("Large screen, everyday value", "شاشة كبيرة وقيمة يومية"),
     description: L(
@@ -219,7 +219,7 @@ export const products: Product[] = [
     slug: "hp-laserjet-mono",
     name: L("LaserJet Mono Printer", "طابعة ليزر جت أحادية اللون"),
     brand: "HP",
-    model: "DEMO-PR-M211",
+    model: "PR-M211",
     category: "printers",
     tagline: L("Fast black-and-white office printing", "طباعة سريعة بالأبيض والأسود للمكتب"),
     description: L(
@@ -247,7 +247,7 @@ export const products: Product[] = [
     slug: "epson-ecotank-all-in-one",
     name: L("EcoTank All-in-One", "إيكوتانك متعددة الوظائف"),
     brand: "Epson",
-    model: "DEMO-PR-L3250",
+    model: "PR-L3250",
     category: "printers",
     tagline: L("Refillable ink tanks, colour printing", "خزانات حبر قابلة لإعادة التعبئة"),
     description: L(
@@ -276,7 +276,7 @@ export const products: Product[] = [
     slug: "canon-pixma-all-in-one",
     name: L("PIXMA All-in-One", "بيكسما متعددة الوظائف"),
     brand: "Canon",
-    model: "DEMO-PR-G3420",
+    model: "PR-G3420",
     category: "printers",
     tagline: L("Photos and homework at home", "صور وواجبات مدرسية في المنزل"),
     description: L(
@@ -306,7 +306,7 @@ export const products: Product[] = [
     slug: "best-point-custom-gaming-pc",
     name: L("Custom Gaming PC", "جهاز ألعاب مخصص"),
     brand: "Best Point",
-    model: "DEMO-GPC-4070",
+    model: "GPC-4070",
     category: "gaming",
     tagline: L("Built to your spec in Deira", "يُجمّع حسب طلبك في ديرة"),
     description: L(
@@ -335,7 +335,7 @@ export const products: Product[] = [
     slug: "lenovo-legion-tower-5",
     name: L("Legion Tower 5", "ليجن تاور 5"),
     brand: "Lenovo",
-    model: "DEMO-GPC-LT5",
+    model: "GPC-LT5",
     category: "gaming",
     tagline: L("Ready-to-play gaming desktop", "جهاز ألعاب جاهز للعب"),
     description: L(
@@ -363,7 +363,7 @@ export const products: Product[] = [
     slug: "asus-rog-strix-g16",
     name: L("ROG Strix G16", "روج ستريكس G16"),
     brand: "ASUS",
-    model: "DEMO-GLT-G16",
+    model: "GLT-G16",
     category: "gaming",
     tagline: L("16-inch 240 Hz gaming laptop", "لابتوب ألعاب 16 إنش 240 هرتز"),
     description: L(
@@ -393,7 +393,7 @@ export const products: Product[] = [
     slug: "msi-katana-15",
     name: L("Katana 15", "كاتانا 15"),
     brand: "MSI",
-    model: "DEMO-GLT-K15",
+    model: "GLT-K15",
     category: "gaming",
     tagline: L("Value gaming laptop", "لابتوب ألعاب اقتصادي"),
     description: L(
@@ -422,7 +422,7 @@ export const products: Product[] = [
     slug: "samsung-odyssey-g5-27",
     name: L("Odyssey G5 27\"", "أوديسي G5 27 إنش"),
     brand: "Samsung",
-    model: "DEMO-GMN-G5",
+    model: "GMN-G5",
     category: "gaming",
     tagline: L("27-inch curved QHD gaming monitor", "شاشة ألعاب منحنية 27 إنش QHD"),
     description: L(
@@ -451,7 +451,7 @@ export const products: Product[] = [
     slug: "dji-mini-4-pro",
     name: L("Mini 4 Pro", "ميني 4 برو"),
     brand: "DJI",
-    model: "DEMO-DRN-M4P",
+    model: "DRN-M4P",
     category: "drones",
     tagline: L("Under 249 g with 4K HDR", "أقل من 249 غ مع 4K HDR"),
     description: L(
@@ -479,7 +479,7 @@ export const products: Product[] = [
     slug: "dji-air-3",
     name: L("Air 3", "إير 3"),
     brand: "DJI",
-    model: "DEMO-DRN-A3",
+    model: "DRN-A3",
     category: "drones",
     tagline: L("Dual-camera travel drone", "درون سفر بكاميرتين"),
     description: L(
@@ -507,7 +507,7 @@ export const products: Product[] = [
     slug: "dji-avata-2",
     name: L("Avata 2", "أفاتا 2"),
     brand: "DJI",
-    model: "DEMO-DRN-AV2",
+    model: "DRN-AV2",
     category: "drones",
     tagline: L("Immersive FPV flying", "طيران FPV غامر"),
     description: L(
@@ -534,7 +534,7 @@ export const products: Product[] = [
     slug: "dji-mavic-3-pro",
     name: L("Mavic 3 Pro", "مافيك 3 برو"),
     brand: "DJI",
-    model: "DEMO-DRN-M3P",
+    model: "DRN-M3P",
     category: "drones",
     tagline: L("Triple-camera professional drone", "درون احترافية بثلاث كاميرات"),
     description: L(
@@ -563,7 +563,7 @@ export const products: Product[] = [
     slug: "sony-alpha-7-iv",
     name: L("Alpha 7 IV", "ألفا 7 IV"),
     brand: "Sony",
-    model: "DEMO-CAM-A7IV",
+    model: "CAM-A7IV",
     category: "cameras",
     tagline: L("Full-frame hybrid for photo and video", "كاميرا فل فريم للصور والفيديو"),
     description: L(
@@ -592,7 +592,7 @@ export const products: Product[] = [
     slug: "canon-eos-r50",
     name: L("EOS R50", "EOS R50"),
     brand: "Canon",
-    model: "DEMO-CAM-R50",
+    model: "CAM-R50",
     category: "cameras",
     tagline: L("Light first mirrorless camera", "أول كاميرا ميرورلس خفيفة"),
     description: L(
@@ -621,7 +621,7 @@ export const products: Product[] = [
     slug: "sony-zv-e10-ii",
     name: L("ZV-E10 II", "ZV-E10 II"),
     brand: "Sony",
-    model: "DEMO-CAM-ZVE10II",
+    model: "CAM-ZVE10II",
     category: "cameras",
     tagline: L("Interchangeable-lens vlogging camera", "كاميرا فلوق بعدسات قابلة للتبديل"),
     description: L(
@@ -649,7 +649,7 @@ export const products: Product[] = [
     slug: "gopro-hero13-black",
     name: L("HERO13 Black", "HERO13 بلاك"),
     brand: "GoPro",
-    model: "DEMO-CAM-H13",
+    model: "CAM-H13",
     category: "cameras",
     tagline: L("Waterproof 5.3K action camera", "كاميرا أكشن 5.3K مقاومة للماء"),
     description: L(
@@ -678,7 +678,7 @@ export const products: Product[] = [
     slug: "hikvision-colorvu-bullet-4mp",
     name: L("ColorVu Bullet Camera 4 MP", "كاميرا بوليت ColorVu بدقة 4 ميجابكسل"),
     brand: "Hikvision",
-    model: "DEMO-CCTV-CVB4",
+    model: "CCTV-CVB4",
     category: "cameras",
     tagline: L("Colour CCTV, day and night", "مراقبة بالألوان ليلاً ونهاراً"),
     description: L(
@@ -706,7 +706,7 @@ export const products: Product[] = [
     slug: "hikvision-acusense-dome-4mp",
     name: L("AcuSense Dome Camera 4 MP", "كاميرا دوم AcuSense بدقة 4 ميجابكسل"),
     brand: "Hikvision",
-    model: "DEMO-CCTV-ASD4",
+    model: "CCTV-ASD4",
     category: "cameras",
     tagline: L("Indoor CCTV that tells people from motion", "مراقبة داخلية تميّز الأشخاص من الحركة"),
     description: L(
@@ -736,7 +736,7 @@ export const products: Product[] = [
     slug: "hp-all-in-one-24",
     name: L("All-in-One Desktop 24\"", "كمبيوتر مكتبي متكامل 24 إنش"),
     brand: "HP",
-    model: "DEMO-PC-AIO24",
+    model: "PC-AIO24",
     category: "laptops",
     tagline: L("Screen and computer in one", "الشاشة والكمبيوتر في جهاز واحد"),
     description: L(
@@ -765,7 +765,7 @@ export const products: Product[] = [
     slug: "brother-laser-all-in-one",
     name: L("Mono Laser All-in-One", "طابعة ليزر أحادية متعددة الوظائف"),
     brand: "Brother",
-    model: "DEMO-PR-L2540",
+    model: "PR-L2540",
     category: "printers",
     tagline: L("Print, scan, copy for small offices", "طباعة ومسح ونسخ للمكاتب الصغيرة"),
     description: L(
@@ -794,7 +794,7 @@ export const products: Product[] = [
     slug: "hp-proliant-tower-server",
     name: L("ProLiant Tower Server", "خادم برجي ProLiant"),
     brand: "HP",
-    model: "DEMO-SV-ML30",
+    model: "SV-ML30",
     category: "servers",
     tagline: L("A first server for a growing office", "أول خادم لمكتب في طور النمو"),
     description: L(
@@ -823,7 +823,7 @@ export const products: Product[] = [
     slug: "dell-poweredge-rack-server",
     name: L("PowerEdge Rack Server 1U", "خادم رف PowerEdge بارتفاع 1U"),
     brand: "Dell",
-    model: "DEMO-SV-R1U",
+    model: "SV-R1U",
     category: "servers",
     tagline: L("Compact 1U for server rooms", "خادم مدمج 1U لغرف الخوادم"),
     description: L(
@@ -851,7 +851,7 @@ export const products: Product[] = [
     slug: "lenovo-thinksystem-tower-server",
     name: L("ThinkSystem Tower Server", "خادم برجي ThinkSystem"),
     brand: "Lenovo",
-    model: "DEMO-SV-ST50",
+    model: "SV-ST50",
     category: "servers",
     tagline: L("Entry server for files and backups", "خادم مبدئي للملفات والنسخ الاحتياطي"),
     description: L(
@@ -880,7 +880,7 @@ export const products: Product[] = [
     slug: "pozer-pos-terminal",
     name: L("Touch POS Terminal 15\"", "جهاز نقاط بيع لمسي 15 إنش"),
     brand: "Pozer",
-    model: "DEMO-POS-T15",
+    model: "POS-T15",
     category: "pos",
     tagline: L("All-in-one till for shops and cafés", "جهاز كاشير متكامل للمحلات والمقاهي"),
     description: L(
@@ -909,7 +909,7 @@ export const products: Product[] = [
     slug: "epson-thermal-receipt-printer",
     name: L("Thermal Receipt Printer", "طابعة إيصالات حرارية"),
     brand: "Epson",
-    model: "DEMO-POS-TM80",
+    model: "POS-TM80",
     category: "pos",
     tagline: L("Fast 80 mm receipts", "إيصالات سريعة بعرض 80 مم"),
     description: L(
@@ -935,7 +935,7 @@ export const products: Product[] = [
     slug: "honeywell-barcode-scanner",
     name: L("Handheld Barcode Scanner", "ماسح باركود يدوي"),
     brand: "Honeywell",
-    model: "DEMO-POS-SC14",
+    model: "POS-SC14",
     category: "pos",
     tagline: L("Reads 1D and 2D codes", "يقرأ الرموز أحادية وثنائية الأبعاد"),
     description: L(
@@ -962,7 +962,7 @@ export const products: Product[] = [
     slug: "tp-link-wifi-router",
     name: L("Wi-Fi 6 Router", "راوتر واي فاي 6"),
     brand: "TP-Link",
-    model: "DEMO-NW-AX18",
+    model: "NW-AX18",
     category: "network",
     tagline: L("Dual-band Wi-Fi 6 for homes and offices", "واي فاي 6 ثنائي النطاق للمنازل والمكاتب"),
     description: L(
@@ -988,7 +988,7 @@ export const products: Product[] = [
     slug: "d-link-24-port-switch",
     name: L("24-Port Gigabit Switch", "سويتش جيجابت 24 منفذ"),
     brand: "D-Link",
-    model: "DEMO-NW-SW24",
+    model: "NW-SW24",
     category: "network",
     tagline: L("Rack-mount switch for office cabling", "سويتش للتركيب على الرف لشبكات المكاتب"),
     description: L(
@@ -1013,7 +1013,7 @@ export const products: Product[] = [
     slug: "ubiquiti-access-point",
     name: L("Ceiling Wi-Fi Access Point", "نقطة وصول واي فاي للسقف"),
     brand: "Ubiquiti",
-    model: "DEMO-NW-AP6",
+    model: "NW-AP6",
     category: "network",
     tagline: L("Even Wi-Fi across a whole floor", "واي فاي متساوٍ في الطابق كله"),
     description: L(
@@ -1038,7 +1038,7 @@ export const products: Product[] = [
     slug: "huawei-4g-router",
     name: L("4G LTE Router", "راوتر 4G LTE"),
     brand: "Huawei",
-    model: "DEMO-NW-B311",
+    model: "NW-B311",
     category: "network",
     tagline: L("Internet from a SIM card", "إنترنت من شريحة الاتصال"),
     description: L(

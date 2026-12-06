@@ -66,11 +66,11 @@ export const en = {
     viewDetails: "View details",
     quickView: "Quick view",
     getDirections: "Get directions",
-    demo: "Demonstration listing",
-    demoNote:
-      "This is a demonstration listing that shows how products will appear. Model, specifications and availability are confirmed by the store on enquiry.",
-    demoShort: "Demo listing, confirm details with the store",
-    renderNote: "Image is a demonstration render",
+    off: "off",
+    was: "Was",
+    now: "Now",
+    save: "Save",
+    outOfStock: "Out of stock",
     brand: "Brand",
     model: "Model",
     products: "products",
@@ -167,6 +167,8 @@ export const en = {
     remove: "Remove",
   },
   product: {
+    photoBy: "Photo",
+    backgroundRemoved: "background removed",
     specifications: "Specifications",
     features: "Key features",
     description: "Overview",
@@ -314,8 +316,6 @@ export const en = {
     follow: "Follow us",
     rights: "Best Point Electronics Trading LLC",
     developedBy: "Developed by",
-    demoNote:
-      "Product listings on this website are demonstrations until the store's inventory is added. Images are demonstration renders.",
   },
   servicesPage: {
     title: "Computer and IT services in Dubai",

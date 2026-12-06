@@ -82,7 +82,6 @@ export function HomepageAdmin() {
               <SlideRow key={s.id} slide={s} index={i} total={data.slides.length} />
             ))}
           </ol>
-          <p className="mt-4 text-sm text-[#5b6480]">The slide pictures stay as they are. Changing slide pictures comes with the full version.</p>
         </Card>
       </div>
     </>

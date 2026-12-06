@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { BarChart3, Bell, Boxes, Check, CreditCard, FileText, Globe2, Languages, ShieldCheck, Sparkles, Star, Tag, Truck, Users } from "lucide-react";
+import { BarChart3, Bell, Boxes, Check, CreditCard, FileText, Globe2, Languages, ShieldCheck, Sparkles, Star, Tag, Truck, Users, Wand2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useAdmin } from "./useAdmin";
 import { PageHeader, Pill, useToast } from "./ui";
@@ -17,6 +17,7 @@ const features = [
   { key: "staff", icon: Users, title: "Staff accounts", text: "Give each team member their own login. Choose who can change prices and who can only reply to enquiries." },
   { key: "quotes", icon: FileText, title: "Quotations and invoices", text: "Send a branded PDF quotation for a PC build or office order in one tap, with VAT worked out." },
   { key: "reviews", icon: Star, title: "Google reviews on the website", text: "Show your best Google reviews and ask happy customers for a review after a sale." },
+  { key: "ai-cutout", icon: Wand2, title: "AI background removal for any photo", text: "Clean, see-through backgrounds even for photos taken on a busy shop counter, done automatically on upload." },
   { key: "translate", icon: Languages, title: "Automatic Arabic translation", text: "Write in English and get a ready Arabic version to check, for every product and page." },
   { key: "b2b", icon: Globe2, title: "Export and wholesale portal", text: "A private price list for trade customers in Oman, Qatar, Africa and beyond, with bulk enquiry forms." },
   { key: "backup", icon: ShieldCheck, title: "Daily backups and security", text: "Your content is saved in the cloud every day and protected with secure sign-in." },

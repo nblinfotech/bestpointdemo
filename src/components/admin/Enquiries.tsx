@@ -45,10 +45,6 @@ export function EnquiriesAdmin() {
     <>
       <PageHeader title="Enquiries" intro="Customers who messaged you from the website. Reply on WhatsApp, then mark them done so nothing gets missed." />
 
-      <div className="mb-5 rounded-[14px] bg-[#fff8db] px-4 py-3 text-sm text-[#5c4500]">
-        These are <b>sample enquiries</b> to show how the inbox works. With the full version, every WhatsApp, cart and PC build enquiry from the website lands here automatically.
-      </div>
-
       <div role="tablist" aria-label="Enquiry status" className="mb-5 flex gap-2 overflow-x-auto pb-1">
         {tabs.map((t) => (
           <button

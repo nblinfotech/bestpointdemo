@@ -78,7 +78,7 @@ export function SettingsAdmin() {
           </div>
         </Card>
 
-        <Card title="Start again" hint="Puts every product, slide and setting in this panel back to how the website shipped. Use it if you want a clean start for a demo.">
+        <Card title="Start again" hint="Puts every product, slide, banner and setting in this panel back to the original website content.">
           <div className="flex flex-wrap items-center gap-4">
             <p className="flex-1 text-[#4b5470]">Undo everything changed in this admin panel.</p>
             <Btn tone="danger" onClick={() => setConfirmReset(true)}>
@@ -91,7 +91,7 @@ export function SettingsAdmin() {
       <Confirm
         open={confirmReset}
         title="Reset all content?"
-        text="All products, slides, offers and store details in this panel go back to the original website content. This cannot be undone."
+        text="All products, slides, banners, offers and store details in this panel go back to the original website content. This cannot be undone."
         confirmLabel="Reset everything"
         onConfirm={() => {
           reset();
