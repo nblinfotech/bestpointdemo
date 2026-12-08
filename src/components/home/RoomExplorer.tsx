@@ -10,6 +10,7 @@ import { SpecList } from "@/components/products/SpecList";
 import { EnquiryActions } from "@/components/products/EnquiryActions";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/asset";
 
 /**
  * Signature experience: an architectural section of an office and a shop.
@@ -203,7 +204,7 @@ export function RoomExplorer() {
                         transition={{ delay: 0.25 + i * 0.08, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                       >
                         <Image
-                          src={primaryImage(p).src}
+                          src={asset(primaryImage(p).src)}
                           alt=""
                           width={1000}
                           height={1000}
@@ -250,7 +251,7 @@ export function RoomExplorer() {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="relative -mx-2 aspect-[4/3] rounded-[4px] bg-enamel/[0.06]">
-              <Image src={primaryImage(product).src} alt={primaryImage(product).alt[locale]} fill unoptimized sizes="22rem" className="object-contain p-3" />
+              <Image src={asset(primaryImage(product).src)} alt={primaryImage(product).alt[locale]} fill unoptimized sizes="22rem" className="object-contain p-3" />
             </div>
             <p className="text-sm text-enamel/60">{product.brand}</p>
             <h3 className="display text-[1.49rem]">{product.name[locale]}</h3>

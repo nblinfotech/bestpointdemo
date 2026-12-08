@@ -12,6 +12,7 @@ import { OPEN_SEARCH } from "@/lib/events";
 import { getLenis } from "@/components/motion/SmoothScroll";
 import { cn } from "@/lib/cn";
 import { useLocale } from "./LocaleProvider";
+import { asset } from "@/lib/asset";
 
 const all = getAllProducts();
 
@@ -151,7 +152,7 @@ export function SearchPalette() {
                       )}
                     >
                       <span className="relative size-16 shrink-0 rounded-[4px] bg-plinth">
-                        <Image src={primaryImage(p).src} alt="" fill unoptimized sizes="64px" className="object-contain p-1" />
+                        <Image src={asset(primaryImage(p).src)} alt="" fill unoptimized sizes="64px" className="object-contain p-1" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm text-steel">

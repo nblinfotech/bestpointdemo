@@ -7,6 +7,7 @@ import { categoryHref, getCategories, getProductsByCategory } from "@/data/catal
 import type { CategoryKey } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/components/layout/LocaleProvider";
+import { asset } from "@/lib/asset";
 
 /** Each department keeps its own colour, like the pages of the company profile. */
 const palette: Record<CategoryKey, { bg: string; fg: string; sub: string }> = {
@@ -94,7 +95,7 @@ export function CategoryAccordion() {
                 </div>
                 <div className="pointer-events-none relative order-1 mb-3 min-h-0 flex-1 md:order-2 md:mb-0 md:-my-6">
                   <Image
-                    src={c.cover}
+                    src={asset(c.cover)}
                     alt=""
                     fill
                     unoptimized

@@ -8,6 +8,7 @@ import { adIsLive, type AdBanner, type AdPlacement, type AdminData } from "@/lib
 import { useAdmin } from "./useAdmin";
 import { shrinkImage } from "./images";
 import { BiField, Btn, Card, Confirm, Field, PageHeader, Pill, Switch, useToast } from "./ui";
+import { asset } from "@/lib/asset";
 
 export const placements: { key: AdPlacement; label: string; text: string }[] = [
   { key: "home-top", label: "Homepage, under the big slides", text: "The first thing visitors see after the slides. Best for your main offer." },
@@ -228,7 +229,7 @@ function MiniAd({ ad }: { ad: AdBanner }) {
   if (ad.style === "image") {
     return ad.image ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={ad.image} alt="" className="aspect-[16/6] w-full rounded-[12px] object-cover" />
+      <img src={asset(ad.image)} alt="" className="aspect-[16/6] w-full rounded-[12px] object-cover" />
     ) : (
       <span className="grid aspect-[16/6] w-full place-items-center rounded-[12px] bg-[#eef0f4] text-sm text-[#8a91a6]">No image yet</span>
     );
@@ -242,7 +243,7 @@ function MiniAd({ ad }: { ad: AdBanner }) {
       </span>
       {ad.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={ad.image} alt="" className="h-full w-full object-contain p-1.5" />
+        <img src={asset(ad.image)} alt="" className="h-full w-full object-contain p-1.5" />
       ) : (
         <span />
       )}
@@ -309,7 +310,7 @@ function AdEditor({ initial, isNew, data, onClose, onSave }: { initial: AdBanner
             {ad.style === "image" ? (
               ad.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={ad.image} alt="" className="w-full rounded-[22px] shadow-lg" />
+                <img src={asset(ad.image)} alt="" className="w-full rounded-[22px] shadow-lg" />
               ) : (
                 <div className="grid aspect-[16/5] place-items-center rounded-[22px] border-2 border-dashed border-[#c9cfdc] bg-white text-[#5b6480]">Your banner image shows here</div>
               )
@@ -328,7 +329,7 @@ function AdEditor({ initial, isNew, data, onClose, onSave }: { initial: AdBanner
                 <div className="relative h-44 md:h-auto md:min-h-[14rem]">
                   {ad.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={ad.image} alt="" className="absolute inset-4 size-[calc(100%-2rem)] object-contain" />
+                    <img src={asset(ad.image)} alt="" className="absolute inset-4 size-[calc(100%-2rem)] object-contain" />
                   ) : (
                     <span className="absolute inset-4 grid place-items-center rounded-[14px] border-2 border-dashed border-current/30 text-sm opacity-60">Picture</span>
                   )}
@@ -388,7 +389,7 @@ function AdEditor({ initial, isNew, data, onClose, onSave }: { initial: AdBanner
                               className="aspect-square w-full rounded-[10px] bg-[#eef0f4] p-1.5 ring-1 ring-[#e3e6ee] hover:ring-2 hover:ring-[#2440f0]"
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={p.images[0]} alt={`${p.brand} ${p.name.en}`} className="size-full object-contain" />
+                              <img src={asset(p.images[0])} alt={`${p.brand} ${p.name.en}`} className="size-full object-contain" />
                             </button>
                           </li>
                         ))}
@@ -479,7 +480,7 @@ function ImagePick({ value, onUpload, onClear, onPickProduct, hint, wide }: { va
       <div className={cn("grid place-items-center overflow-hidden rounded-[12px] bg-[#eef0f4]", wide ? "aspect-[16/5]" : "aspect-[16/9]")}>
         {value ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={value} alt="" className="size-full object-contain p-2" />
+          <img src={asset(value)} alt="" className="size-full object-contain p-2" />
         ) : (
           <ImagePlus className="size-8 text-[#9aa1b5]" aria-hidden />
         )}

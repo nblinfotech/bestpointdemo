@@ -9,6 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ProductListing } from "@/components/products/ProductListing";
 import { Swoosh } from "@/components/ui/Swoosh";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { asset } from "@/lib/asset";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -47,7 +48,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
             <li className="shrink-0">
               <Link href={`/${locale}/assemble-your-pc`} className="lift group flex h-full w-44 flex-col rounded-[6px] bg-signal p-3 text-ink hover:bg-signal-light">
                 <span className="relative aspect-[4/3]">
-                  <Image src="/renders/best-point-custom-gaming-pc-front.svg" alt="" fill unoptimized sizes="11rem" className="object-contain transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={asset("/renders/best-point-custom-gaming-pc-front.svg")} alt="" fill unoptimized sizes="11rem" className="object-contain transition-transform duration-500 group-hover:scale-105" />
                 </span>
                 <span className="mt-2 font-semibold">{dict.nav.buildPc}</span>
               </Link>
@@ -56,7 +57,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
               <li key={c.key} className="shrink-0">
                 <Link href={categoryHref(locale, c)} className="lift group flex h-full w-44 flex-col rounded-[6px] bg-enamel/[0.06] p-3 ring-1 ring-enamel/10 hover:bg-cobalt">
                   <span className="relative aspect-[4/3]">
-                    <Image src={c.cover} alt="" fill unoptimized sizes="11rem" className="object-contain transition-transform duration-500 group-hover:scale-105" />
+                    <Image src={asset(c.cover)} alt="" fill unoptimized sizes="11rem" className="object-contain transition-transform duration-500 group-hover:scale-105" />
                   </span>
                   <span className="mt-2 font-semibold">{c.name[locale]}</span>
                 </Link>

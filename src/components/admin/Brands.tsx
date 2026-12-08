@@ -9,6 +9,7 @@ import type { Brand, BrandsSection } from "@/lib/admin/storage";
 import { useAdmin } from "./useAdmin";
 import { cutoutImage, shrinkImage } from "./images";
 import { BiField, Btn, Card, Confirm, Field, PageHeader, Pill, Switch, Toggle, useToast } from "./ui";
+import { asset } from "@/lib/asset";
 
 export function BrandsAdmin() {
   const { data, save } = useAdmin();
@@ -52,7 +53,7 @@ export function BrandsAdmin() {
             >
               {dirty ? "Save section" : "Saved"}
             </Btn>
-            <a href="/en#brands-title" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] px-3 font-semibold text-[#2440f0] hover:bg-[#eef1ff]">
+            <a href={asset("/en#brands-title")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] px-3 font-semibold text-[#2440f0] hover:bg-[#eef1ff]">
               <ExternalLink className="size-4" aria-hidden /> See it on the website
             </a>
           </div>
@@ -147,7 +148,7 @@ function BrandRow({ brand, index, total, open, onToggle }: { brand: Brand; index
         <span className="grid h-14 w-24 shrink-0 place-items-center overflow-hidden rounded-[12px] bg-white px-2 ring-1 ring-[#e3e6ee]">
           {brand.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brand.logo} alt="" className="max-h-10 max-w-full object-contain" />
+            <img src={asset(brand.logo)} alt="" className="max-h-10 max-w-full object-contain" />
           ) : (
             <span className="truncate font-display text-sm font-extrabold uppercase tracking-wide text-[#0e1430]">{brand.name}</span>
           )}
@@ -200,7 +201,7 @@ function BrandRow({ brand, index, total, open, onToggle }: { brand: Brand; index
                     <span className="text-sm text-[#5b6480]">Working…</span>
                   ) : draft.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={draft.logo} alt="" className="max-h-24 max-w-full object-contain" />
+                    <img src={asset(draft.logo)} alt="" className="max-h-24 max-w-full object-contain" />
                   ) : (
                     <span className="font-display text-xl font-extrabold uppercase tracking-wide text-[#0e1430]">{draft.name || "Brand"}</span>
                   )}

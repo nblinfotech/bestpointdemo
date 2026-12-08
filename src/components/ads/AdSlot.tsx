@@ -10,6 +10,7 @@ import { freshSrc, useAdminData } from "@/lib/admin/live";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/asset";
 
 const themes: Record<AdBanner["theme"], { box: string; label: string; text: string; cta: string; glow: string }> = {
   navy: { box: "bg-[#0e1430] text-white", label: "bg-white/10 text-[#ffd31a]", text: "text-white/75", cta: "bg-[#ffd31a] text-[#0e1430] hover:bg-[#ffe066]", glow: "rgb(36 64 240 / 0.55)" },
@@ -113,7 +114,7 @@ function DesignedAd({ ad }: { ad: AdBanner }) {
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={freshSrc(ad.image)} alt="" className="size-full object-contain transition-transform duration-700 group-hover:scale-[1.04]" />
+            <img src={asset(freshSrc(ad.image))} alt="" className="size-full object-contain transition-transform duration-700 group-hover:scale-[1.04]" />
           </motion.div>
         </div>
       )}
@@ -127,8 +128,8 @@ function ImageAd({ ad }: { ad: AdBanner }) {
   return (
     <AdLink link={ad.link} label={alt} className="block overflow-hidden rounded-[24px] shadow-[0_20px_50px_-30px_rgb(7_11_31/0.5)]">
       <picture>
-        {ad.mobileImage && <source media="(max-width: 767px)" srcSet={ad.mobileImage} />}
-        <img src={freshSrc(ad.image)} alt={alt} className="block h-auto w-full transition-transform duration-700 hover:scale-[1.01]" />
+        {ad.mobileImage && <source media="(max-width: 767px)" srcSet={asset(ad.mobileImage)} />}
+        <img src={asset(freshSrc(ad.image))} alt={alt} className="block h-auto w-full transition-transform duration-700 hover:scale-[1.01]" />
       </picture>
     </AdLink>
   );

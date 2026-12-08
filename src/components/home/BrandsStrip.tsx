@@ -7,6 +7,7 @@ import type { Brand } from "@/lib/admin/storage";
 import { useAdminData } from "@/lib/admin/live";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { useLocale } from "@/components/layout/LocaleProvider";
+import { asset } from "@/lib/asset";
 
 /**
  * The brands the store sells, as a slowly moving logo wall. Set in the admin
@@ -191,7 +192,7 @@ function BrandTile({ brand, hidden }: { brand: Brand; hidden?: boolean }) {
   const href = !link ? null : external ? link : `/${locale}${link.startsWith("/") ? link : `/${link}`}`;
   const inner = brand.logo ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={brand.logo} alt={brand.name} draggable={false} className="max-h-11 max-w-[72%] object-contain transition-transform duration-300 group-hover:scale-105 md:max-h-12" />
+    <img src={asset(brand.logo)} alt={brand.name} draggable={false} className="max-h-11 max-w-[72%] object-contain transition-transform duration-300 group-hover:scale-105 md:max-h-12" />
   ) : (
     <span className="font-display text-[1.35rem] font-extrabold uppercase tracking-[0.04em] text-[#0e1430] transition-colors group-hover:text-[#2440f0]">{brand.name}</span>
   );

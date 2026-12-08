@@ -10,6 +10,7 @@ import { getLenis } from "@/components/motion/SmoothScroll";
 import { useFinePointer } from "@/hooks/useMediaQuery";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/asset";
 
 /** Gallery with hover zoom (desktop), swipe (touch) and a full-screen viewer. */
 export function ProductGallery({ images, tint }: { images: ProductImage[]; tint: string }) {
@@ -80,7 +81,7 @@ export function ProductGallery({ images, tint }: { images: ProductImage[]; tint:
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
             <Image
-              src={img.src}
+              src={asset(img.src)}
               alt={img.alt[locale]}
               fill
               preload={i === 0}
@@ -123,7 +124,7 @@ export function ProductGallery({ images, tint }: { images: ProductImage[]; tint:
             aria-current={k === i}
             className={cn("focus-cobalt relative size-20 overflow-hidden rounded-[4px] transition-[box-shadow]", tint, k === i ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : "opacity-70 hover:opacity-100")}
           >
-            <Image src={im.src} alt="" fill unoptimized={skipOptimise(im.src)} sizes="80px" className="object-contain p-1.5" />
+            <Image src={asset(im.src)} alt="" fill unoptimized={skipOptimise(im.src)} sizes="80px" className="object-contain p-1.5" />
           </button>
         ))}
         <div className="ms-auto flex gap-1.5">
@@ -150,7 +151,7 @@ export function ProductGallery({ images, tint }: { images: ProductImage[]; tint:
           >
             <div className={cn("absolute inset-0 overflow-auto", boxZoom ? "cursor-zoom-out" : "cursor-zoom-in")} onClick={() => setBoxZoom((z) => !z)}>
               <div className={cn("relative mx-auto transition-[width,height] duration-500", boxZoom ? "h-[200vh] w-[200vw] max-w-none" : "h-full w-full")}>
-                <Image src={img.src} alt={img.alt[locale]} fill unoptimized={svg} sizes="200vw" className="object-contain p-6" />
+                <Image src={asset(img.src)} alt={img.alt[locale]} fill unoptimized={svg} sizes="200vw" className="object-contain p-6" />
               </div>
             </div>
             <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">

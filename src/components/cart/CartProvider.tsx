@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { showHeader } from "@/lib/events";
+import { asset } from "@/lib/asset";
 
 /**
  * Enquiry cart. Items live in this browser only (localStorage) until a
@@ -166,7 +167,7 @@ function FlyToCart({ flyer, onDone }: { flyer: Flyer; onDone: () => void }) {
     >
       {flyer.src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={flyer.src} alt="" className="size-[85%] object-contain" />
+        <img src={asset(flyer.src)} alt="" className="size-[85%] object-contain" />
       ) : (
         <span className="size-3 rounded-full bg-signal" />
       )}

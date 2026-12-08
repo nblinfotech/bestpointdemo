@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { renderSrc } from "@/data/catalog";
 import { useLocale } from "@/components/layout/LocaleProvider";
+import { asset } from "@/lib/asset";
 
 /** A gaming tower with its fans lit, in a dark room with RGB spill. */
 export function GamingHero({ count }: { count: number }) {
@@ -25,9 +26,9 @@ export function GamingHero({ count }: { count: number }) {
           </Link>
         </div>
         <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[32rem]">
-          <Image src={renderSrc("best-point-custom-gaming-pc")} alt="" fill unoptimized priority className="object-contain" />
+          <Image src={asset(renderSrc("best-point-custom-gaming-pc"))} alt="" fill unoptimized priority className="object-contain" />
           <div className="absolute -bottom-[4%] -start-[18%] w-[70%]">
-            <Image src={renderSrc("asus-rog-strix-g16")} alt="" width={1000} height={1000} unoptimized />
+            <Image src={asset(renderSrc("asus-rog-strix-g16"))} alt="" width={1000} height={1000} unoptimized />
           </div>
         </div>
       </div>

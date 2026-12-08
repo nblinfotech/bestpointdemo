@@ -12,6 +12,7 @@ import { getLenis } from "@/components/motion/SmoothScroll";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { productWhatsappHref } from "./EnquiryActions";
+import { asset } from "@/lib/asset";
 
 /** Tray of up to three products, opening into a side-by-side table. */
 export function CompareBar({ items, onRemove, onClear }: { items: Product[]; onRemove: (p: Product) => void; onClear: () => void }) {
@@ -48,7 +49,7 @@ export function CompareBar({ items, onRemove, onClear }: { items: Product[]; onR
             <ul className="flex gap-2">
               {items.map((p) => (
                 <li key={p.slug} className="relative size-12 rounded-[4px] bg-enamel/10">
-                  <Image src={primaryImage(p).src} alt={`${p.brand} ${p.name[locale]}`} fill unoptimized sizes="48px" className="object-contain p-1" />
+                  <Image src={asset(primaryImage(p).src)} alt={`${p.brand} ${p.name[locale]}`} fill unoptimized sizes="48px" className="object-contain p-1" />
                 </li>
               ))}
             </ul>
@@ -94,7 +95,7 @@ export function CompareBar({ items, onRemove, onClear }: { items: Product[]; onR
                       {items.map((p) => (
                         <th key={p.slug} scope="col" className="p-3 align-top font-normal">
                           <div className="relative aspect-square rounded-[4px] bg-plinth">
-                            <Image src={primaryImage(p).src} alt="" fill unoptimized sizes="15rem" className="object-contain p-4" />
+                            <Image src={asset(primaryImage(p).src)} alt="" fill unoptimized sizes="15rem" className="object-contain p-4" />
                           </div>
                           <p className="mt-3 text-start text-sm text-steel">{p.brand}</p>
                           <Link href={productHref(locale, p)} className="display block text-start text-[0.99rem] hover:text-cobalt">
