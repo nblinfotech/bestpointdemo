@@ -8,7 +8,7 @@ import type { Brand, BrandsSection } from "@/lib/admin/storage";
 const names = ["HP", "Dell", "Lenovo", "ASUS", "MSI", "Samsung", "Canon", "Epson", "Brother", "Sony", "DJI", "GoPro", "Hikvision", "TP-Link", "D-Link", "Ubiquiti", "Huawei", "Honeywell"];
 
 /** Brand logos in public/brands, named after the brand id (e.g. "tp-link.svg"). */
-const logos = new Set(["hp", "dell", "lenovo", "asus", "msi", "samsung", "canon", "epson", "brother", "sony", "dji", "hikvision", "tp-link", "ubiquiti", "huawei", "honeywell"]);
+const logos = new Set(["hp", "dell", "lenovo", "asus", "msi", "samsung", "canon", "epson", "brother", "sony", "dji", "gopro", "hikvision", "tp-link", "d-link", "ubiquiti", "huawei", "honeywell"]);
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export const brandLink = (name: string) => `/products?brand=${encodeURIComponent(name)}`;
