@@ -31,7 +31,6 @@ import { cn } from "@/lib/cn";
 import { currentUser, lockedFor, signIn, usingDefaultPassword } from "@/lib/admin/auth";
 import { useAdmin } from "./useAdmin";
 import { Btn, ToastProvider } from "./ui";
-import { asset } from "@/lib/asset";
 
 const SESSION = "bp-admin-session";
 const NAV_KEY = "bp-admin-nav";
@@ -317,7 +316,7 @@ function Frame({ children }: { children: ReactNode }) {
           <p className="ml-auto hidden items-center gap-1.5 rounded-full bg-[#e3f6ec] px-3 py-1 text-sm font-medium text-[#137a47] sm:flex">
             <CheckCircle2 className="size-4" aria-hidden /> All changes saved
           </p>
-          <a href={asset("/en")} target="_blank" rel="noopener noreferrer" className="press ml-auto inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-[#0e1430] px-4 font-display text-[0.92rem] font-semibold text-white hover:bg-[#1529b8] sm:ml-0">
+          <a href="/en" target="_blank" rel="noopener noreferrer" className="press ml-auto inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-[#0e1430] px-4 font-display text-[0.92rem] font-semibold text-white hover:bg-[#1529b8] sm:ml-0">
             <ExternalLink className="size-4" aria-hidden />
             <span>View website</span>
           </a>

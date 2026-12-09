@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
-import { basePath } from "./src/config/base-path";
 
 const nextConfig: NextConfig = {
-  // The site is served from a folder (see src/config/base-path.ts).
-  basePath: basePath || undefined,
   async redirects() {
     return [
       // One canonical host: www and any other alias go to the bare domain.

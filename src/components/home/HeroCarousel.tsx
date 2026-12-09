@@ -11,7 +11,6 @@ import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
-import { asset } from "@/lib/asset";
 
 const DURATION = 5000;
 
@@ -162,7 +161,7 @@ export function HeroCarousel() {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
               >
-                <Image src={asset(renderSrc(look.main))} alt="" fill unoptimized priority={index === 0} className="object-contain" sizes="(min-width: 1024px) 40vw, 80vw" />
+                <Image src={renderSrc(look.main)} alt="" fill unoptimized priority={index === 0} className="object-contain" sizes="(min-width: 1024px) 40vw, 80vw" />
               </motion.div>
               <motion.div
                 className="absolute bottom-0 start-0 w-[48%]"
@@ -170,7 +169,7 @@ export function HeroCarousel() {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               >
-                <Image src={asset(renderSrc(look.side))} alt="" width={1000} height={1000} unoptimized />
+                <Image src={renderSrc(look.side)} alt="" width={1000} height={1000} unoptimized />
               </motion.div>
             </div>
           </motion.div>

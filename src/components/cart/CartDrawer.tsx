@@ -13,7 +13,6 @@ import { getLenis } from "@/components/motion/SmoothScroll";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
 import { useCart, type CartItem } from "./CartProvider";
-import { asset } from "@/lib/asset";
 
 /**
  * Cart drawer: a side panel on larger screens and a draggable bottom sheet
@@ -150,7 +149,7 @@ export function CartDrawer() {
                           <div className="flex gap-3 border-b border-[var(--line)] py-3.5">
                             <span className="tile relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-plinth">
                               {src ? (
-                                <Image src={asset(src)} alt="" fill unoptimized sizes="5rem" className="object-contain p-1.5" />
+                                <Image src={src} alt="" fill unoptimized sizes="5rem" className="object-contain p-1.5" />
                               ) : (
                                 <Cpu className="size-8 text-cobalt" aria-hidden />
                               )}

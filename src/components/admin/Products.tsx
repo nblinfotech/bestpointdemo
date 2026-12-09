@@ -10,7 +10,6 @@ import { slugify, timeAgo, useAdmin } from "./useAdmin";
 import { cutoutImage, shrinkImage } from "./images";
 import { downloadTemplate, ImportDialog } from "./ProductImport";
 import { BiField, Btn, Confirm, Field, PageHeader, Pill, Switch, Toggle, useToast } from "./ui";
-import { asset } from "@/lib/asset";
 
 type Filter = "all" | "live" | "hidden" | "featured" | "offer" | "nophoto";
 const filters: { key: Filter; label: string }[] = [
@@ -184,7 +183,7 @@ function Products() {
                   <button type="button" onClick={() => openEdit(p)} className="relative block aspect-[16/11] bg-[linear-gradient(160deg,#f3f5fa,#e4e8f2)]" aria-label={`Edit ${p.brand} ${p.name.en}`}>
                     {p.images[0] ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={asset(p.images[0])} alt="" className="size-full object-contain p-5 transition-transform duration-500 group-hover:scale-[1.04]" />
+                      <img src={p.images[0]} alt="" className="size-full object-contain p-5 transition-transform duration-500 group-hover:scale-[1.04]" />
                     ) : (
                       <span className="grid size-full place-items-center text-[#9aa1b5]">
                         <span className="grid justify-items-center gap-1 text-sm">
@@ -485,7 +484,7 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
                     {p.images.map((src, i) => (
                       <Reorder.Item key={src} value={src} className={cn("group relative w-[7.5rem] cursor-grab overflow-hidden rounded-[14px] bg-white ring-1 active:cursor-grabbing", i === 0 ? "ring-2 ring-[#2440f0]" : "ring-[#e3e6ee]")}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={asset(src)} alt={`Photo ${i + 1}`} draggable={false} className="aspect-square w-full bg-[conic-gradient(#eef0f4_25%,#fff_0_50%,#eef0f4_0_75%,#fff_0)] bg-[length:16px_16px] object-contain p-2" />
+                        <img src={src} alt={`Photo ${i + 1}`} draggable={false} className="aspect-square w-full bg-[conic-gradient(#eef0f4_25%,#fff_0_50%,#eef0f4_0_75%,#fff_0)] bg-[length:16px_16px] object-contain p-2" />
                         {working === src && (
                           <span className="absolute inset-0 grid place-items-center bg-white/70 text-xs font-semibold text-[#2440f0]">
                             <Loader2 className="size-6 animate-spin" aria-hidden />
@@ -580,7 +579,7 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
                     className={cn("flex items-center gap-2 rounded-[14px] border-2 bg-white p-2.5 text-left transition-colors", p.category === c.key ? "border-[#2440f0] bg-[#f6f7ff]" : "border-transparent ring-1 ring-[#e3e6ee] hover:ring-[#2440f0]")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={asset(c.cover)} alt="" className="size-11 shrink-0 rounded-[10px] bg-[#eef0f4] object-contain p-1" />
+                    <img src={c.cover} alt="" className="size-11 shrink-0 rounded-[10px] bg-[#eef0f4] object-contain p-1" />
                     <span className="text-[0.92rem] font-semibold leading-tight">{c.name.en}</span>
                   </button>
                 ))}
@@ -664,7 +663,7 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
               <div className="relative aspect-square bg-[linear-gradient(160deg,#e9ecf4,#dfe1ea)]">
                 {p.images[0] ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={asset(p.images[0])} alt="" className="size-full object-contain p-6" />
+                  <img src={p.images[0]} alt="" className="size-full object-contain p-6" />
                 ) : (
                   <div className="grid size-full place-items-center text-[#8a91a6]">No photo yet</div>
                 )}

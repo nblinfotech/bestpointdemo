@@ -13,7 +13,6 @@ import { productWhatsappHref } from "./EnquiryActions";
 import { AddToCart } from "@/components/cart/CartButtons";
 import { OfferBadge, PriceTag, usePricing } from "./LivePrice";
 import { skipOptimise } from "@/lib/admin/live";
-import { asset } from "@/lib/asset";
 
 const tint: Record<string, string> = {
   laptops: "bg-[#dfe1ea]",
@@ -65,7 +64,7 @@ export function ProductCard({
           <span className="sr-only">{dict.common.viewDetails}</span>
         </Link>
         <Image
-          src={asset(img.src)}
+          src={img.src}
           alt={img.alt[locale]}
           fill
           unoptimized={skipOptimise(img.src)}
@@ -78,7 +77,7 @@ export function ProductCard({
         />
         {!hasPhotos && (
           <Image
-            src={asset(renderSrc(product.slug, "lit"))}
+            src={renderSrc(product.slug, "lit")}
             alt=""
             fill
             unoptimized

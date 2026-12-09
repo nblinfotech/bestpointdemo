@@ -12,7 +12,6 @@ import { Swoosh } from "@/components/ui/Swoosh";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ExportsBoard } from "@/components/home/ExportsBoard";
-import { asset } from "@/lib/asset";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -68,7 +67,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div data-reveal="scale" className="relative mx-auto w-full max-w-[32rem] [--reveal-delay:200ms]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] ring-1 ring-enamel/15">
               <Image
-                src={asset("/brand/dubai-skyline.jpg")}
+                src="/brand/dubai-skyline.jpg"
                 alt={locale === "ar" ? "أفق دبي عند الغسق" : "Dubai skyline at dusk"}
                 fill
                 preload

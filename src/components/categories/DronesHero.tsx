@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import { renderSrc } from "@/data/catalog";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { useLocale } from "@/components/layout/LocaleProvider";
-import { asset } from "@/lib/asset";
 
 /** A drone hovers over the Dubai dusk, drifting gently. */
 export function DronesHero({ count }: { count: number }) {
@@ -33,7 +32,7 @@ export function DronesHero({ count }: { count: number }) {
           animate={reduced ? { opacity: 1 } : { y: [0, -18, 0], opacity: 1 }}
           transition={reduced ? { duration: 0 } : { y: { duration: 4, repeat: Infinity, ease: "easeInOut" }, opacity: { duration: 0.8 } }}
         >
-          <Image src={asset(renderSrc("dji-air-3"))} alt="" fill unoptimized priority className="object-contain" />
+          <Image src={renderSrc("dji-air-3")} alt="" fill unoptimized priority className="object-contain" />
         </motion.div>
       </div>
     </section>

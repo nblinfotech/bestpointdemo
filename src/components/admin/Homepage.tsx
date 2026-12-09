@@ -7,7 +7,6 @@ import { cn } from "@/lib/cn";
 import type { Announcement, AdminSlide } from "@/lib/admin/storage";
 import { useAdmin } from "./useAdmin";
 import { BiField, Btn, Card, Field, PageHeader, Switch, Toggle, useToast } from "./ui";
-import { asset } from "@/lib/asset";
 
 const tones: { key: Announcement["tone"]; label: string; cls: string }[] = [
   { key: "yellow", label: "Yellow", cls: "bg-[#ffd31a] text-[#0e1430]" },
@@ -68,7 +67,7 @@ export function HomepageAdmin() {
               <Btn onClick={publish} disabled={!dirty}>
                 {dirty ? "Save banner" : "Saved"}
               </Btn>
-              <a href={asset("/en")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] px-3 font-semibold text-[#2440f0] hover:bg-[#eef1ff]">
+              <a href="/en" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-[12px] px-3 font-semibold text-[#2440f0] hover:bg-[#eef1ff]">
                 <ExternalLink className="size-4" aria-hidden /> See it on the website
               </a>
             </div>

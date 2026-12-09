@@ -7,7 +7,6 @@ import { categoryHref, getCategory, getProduct, getProductsByCategory, primaryIm
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/components/layout/LocaleProvider";
-import { asset } from "@/lib/asset";
 
 const laptop = getProduct("dell-inspiron-15")!;
 const printer = getProduct("epson-ecotank-all-in-one")!;
@@ -76,7 +75,7 @@ export function TechLens() {
     <>
       <div className="absolute bottom-[14%] end-[2%] w-[38%]">
         <Image
-          src={asset(primaryImage(printer).src)}
+          src={primaryImage(printer).src}
           alt={xray ? "" : primaryImage(printer).alt[locale]}
           width={1000}
           height={1000}
@@ -86,7 +85,7 @@ export function TechLens() {
       </div>
       <div className="absolute bottom-[-2%] start-[6%] w-[74%]">
         <Image
-          src={asset(primaryImage(laptop).src)}
+          src={primaryImage(laptop).src}
           alt={xray ? "" : primaryImage(laptop).alt[locale]}
           width={1000}
           height={1000}

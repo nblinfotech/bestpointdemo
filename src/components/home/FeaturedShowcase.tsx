@@ -11,7 +11,6 @@ import { getCategory, getFeaturedProducts, primaryImage, productHref } from "@/d
 import { SpecList } from "@/components/products/SpecList";
 import { EnquiryActions } from "@/components/products/EnquiryActions";
 import { useLocale } from "@/components/layout/LocaleProvider";
-import { asset } from "@/lib/asset";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -119,7 +118,7 @@ export function FeaturedShowcase() {
                 <div aria-hidden className="absolute inset-[14%] rounded-full bg-enamel lg:inset-[10%_14%]" />
                 <div data-slide-product className="absolute inset-[2%_8%_10%] lg:inset-[0%_10%_12%]">
                   <Image
-                    src={asset(primaryImage(p).src)}
+                    src={primaryImage(p).src}
                     alt={primaryImage(p).alt[locale]}
                     fill
                     unoptimized

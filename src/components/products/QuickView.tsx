@@ -13,7 +13,6 @@ import { useLocale } from "@/components/layout/LocaleProvider";
 import { cn } from "@/lib/cn";
 import { SpecList } from "./SpecList";
 import { EnquiryActions } from "./EnquiryActions";
-import { asset } from "@/lib/asset";
 
 export function QuickView({ product, onClose }: { product: Product | null; onClose: () => void }) {
   const { locale, dict } = useLocale();
@@ -91,7 +90,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
               <div className="relative aspect-square">
                 <AnimatePresence mode="wait">
                   <motion.div key={img} className="absolute inset-0" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                    <Image src={asset(images[img].src)} alt={images[img].alt[locale]} fill unoptimized={images[img].src.endsWith(".svg")} sizes="(min-width: 768px) 520px, 100vw" className="object-contain" />
+                    <Image src={images[img].src} alt={images[img].alt[locale]} fill unoptimized={images[img].src.endsWith(".svg")} sizes="(min-width: 768px) 520px, 100vw" className="object-contain" />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -105,7 +104,7 @@ export function QuickView({ product, onClose }: { product: Product | null; onClo
                     aria-pressed={i === img}
                     className={cn("focus-cobalt relative size-16 rounded-[4px] bg-enamel", i === img && "ring-2 ring-cobalt")}
                   >
-                    <Image src={asset(im.src)} alt="" fill unoptimized={im.src.endsWith(".svg")} sizes="64px" className="object-contain p-1" />
+                    <Image src={im.src} alt="" fill unoptimized={im.src.endsWith(".svg")} sizes="64px" className="object-contain p-1" />
                   </button>
                 ))}
               </div>

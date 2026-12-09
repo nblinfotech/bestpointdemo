@@ -5,7 +5,6 @@ import { motion } from "motion/react";
 import { renderSrc } from "@/data/catalog";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { useLocale } from "@/components/layout/LocaleProvider";
-import { asset } from "@/lib/asset";
 
 /**
  * A camera seen through a viewfinder: the frame corners close in, the focus
@@ -51,7 +50,7 @@ export function CamerasHero({ count }: { count: number }) {
             animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Image src={asset(renderSrc("sony-alpha-7-iv"))} alt="" fill unoptimized priority className="object-contain" />
+            <Image src={renderSrc("sony-alpha-7-iv")} alt="" fill unoptimized priority className="object-contain" />
           </motion.div>
 
           {/* Focus box locks onto the lens */}

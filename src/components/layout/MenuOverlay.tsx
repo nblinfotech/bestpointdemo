@@ -13,7 +13,6 @@ import { getLenis } from "@/components/motion/SmoothScroll";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useLocale } from "./LocaleProvider";
 import { ThemeToggle } from "./ThemeToggle";
-import { asset } from "@/lib/asset";
 
 const cats = getCategories();
 
@@ -155,7 +154,7 @@ export function MenuOverlay() {
                     exit={{ opacity: 0, scale: 1.05, y: -20 }}
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <Image src={asset(cats[hover].cover)} alt="" fill unoptimized sizes="30rem" className="object-contain" />
+                    <Image src={cats[hover].cover} alt="" fill unoptimized sizes="30rem" className="object-contain" />
                   </motion.div>
                 </AnimatePresence>
               </div>
