@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Megaphone, X } from "lucide-react";
-import { ADMIN_KEY, subscribeRaw, type Announcement } from "@/lib/admin/storage";
+import type { Announcement } from "@/lib/admin/storage";
+import { useAdminData } from "@/lib/admin/live";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { cn } from "@/lib/cn";
 
@@ -14,30 +15,13 @@ const toneCls: Record<Announcement["tone"], string> = {
   green: "bg-[#1fa463] text-white",
 };
 
-// Read the stored string itself so the snapshot is stable between renders.
-const readStored = () => {
-  try {
-    return localStorage.getItem(ADMIN_KEY);
-  } catch {
-    return null;
-  }
-};
-
 /**
- * The offer banner set in the admin panel. In this demo it is stored in the
- * browser, so it shows on the device where the admin switched it on.
+ * The offer banner set in the admin panel.
  */
 export function OfferBanner() {
   const { locale } = useLocale();
-  const raw = useSyncExternalStore(subscribeRaw, readStored, () => null);
   const [closed, setClosed] = useState<string | null>(null);
-
-  let a: Announcement | null = null;
-  try {
-    a = raw ? ((JSON.parse(raw) as { announcement?: Announcement }).announcement ?? null) : null;
-  } catch {
-    a = null;
-  }
+  const a: Announcement | null = useAdminData()?.announcement ?? null;
   const text = a ? (locale === "ar" && a.text.ar.trim() ? a.text.ar : a.text.en).trim() : "";
   const show = Boolean(a?.enabled && text && closed !== text);
   const href = a?.link?.startsWith("/") ? `/${locale}${a.link === "/" ? "" : a.link}` : null;

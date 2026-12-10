@@ -77,7 +77,7 @@ function Products() {
 
   const commit = (fn: (d: AdminData) => AdminData, log: string) => {
     const ok = save(fn, log);
-    if (!ok) toast("The browser is out of space for photos. Remove some photos or use smaller ones.", { tone: "warn" });
+    if (!ok) toast("Not saved yet: the content is still loading. Try again in a moment.", { tone: "warn" });
     return ok;
   };
 

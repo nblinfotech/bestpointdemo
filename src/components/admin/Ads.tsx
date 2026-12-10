@@ -175,7 +175,7 @@ export function AdsAdmin() {
                 (d) => ({ ...d, ads: editing.isNew ? [...d.ads, ad] : d.ads.map((a) => (a.id === ad.id ? ad : a)) }),
                 editing.isNew ? `Added the “${ad.title.en}” banner` : `Edited the “${ad.title.en}” banner`,
               );
-              if (!ok) toast("The browser is out of space for pictures. Use a smaller banner image.", { tone: "warn" });
+              if (!ok) toast("Not saved yet: the content is still loading. Try again in a moment.", { tone: "warn" });
               else toast(editing.isNew ? "Banner added" : "Banner saved");
               setEditing(null);
             }}

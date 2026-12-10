@@ -1,11 +1,8 @@
 /**
- * Admin content store (demo version).
- *
- * Everything the admin panel edits is saved in this browser's localStorage
- * under one key. The public site reads only small pieces of it (the
- * announcement bar), so this file stays light and imports no catalogue data.
- * When a real backend is connected, these read/write functions are the only
- * place that changes: swap localStorage for API calls.
+ * Shapes of the content the admin panel edits. It is stored in MySQL on the
+ * server (src/lib/server/content.ts); the panel loads and saves it through
+ * /api/admin/content and the public pages read it from /api/content.
+ * This file stays light and imports no catalogue data.
  */
 
 export type Bi = { en: string; ar: string };
@@ -102,39 +99,6 @@ export type AdminData = {
   activity: Activity[];
   wishlist: string[];
 };
-
-export const ADMIN_KEY = "bp-admin-v1";
-export const ADMIN_EVENT = "bp-admin-change";
-
-export function readRaw(): Partial<AdminData> | null {
-  try {
-    const s = localStorage.getItem(ADMIN_KEY);
-    return s ? (JSON.parse(s) as Partial<AdminData>) : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Returns false when the browser refused to save (storage full or blocked). */
-export function writeRaw(data: AdminData): boolean {
-  try {
-    localStorage.setItem(ADMIN_KEY, JSON.stringify(data));
-    window.dispatchEvent(new Event(ADMIN_EVENT));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export function subscribeRaw(cb: () => void) {
-  const onStorage = (e: StorageEvent) => e.key === ADMIN_KEY && cb();
-  window.addEventListener("storage", onStorage);
-  window.addEventListener(ADMIN_EVENT, cb);
-  return () => {
-    window.removeEventListener("storage", onStorage);
-    window.removeEventListener(ADMIN_EVENT, cb);
-  };
-}
 
 /** Price after the offer, rounded to whole dirhams. */
 export function offerPrice(price: number, discount: number) {

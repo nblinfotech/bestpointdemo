@@ -130,7 +130,7 @@ function BrandRow({ brand, index, total, open, onToggle }: { brand: Brand; index
     const name = draft.name.trim();
     if (!name) return toast("Please type the brand name.", { tone: "warn" });
     const ok = update({ ...draft, name, visible: brand.visible }, `Edited the ${name} brand`);
-    if (ok === false) return toast("The browser is out of space for pictures. Use a smaller logo.", { tone: "warn" });
+    if (ok === false) return toast("Not saved yet: the content is still loading. Try again in a moment.", { tone: "warn" });
     toast("Brand saved");
     onToggle();
   };

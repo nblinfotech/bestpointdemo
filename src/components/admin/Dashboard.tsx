@@ -28,7 +28,7 @@ export function Dashboard() {
 
   const steps = [
     { done: ownPassword, label: "Set your own password", href: "/admin/security" },
-    { done: data.products.some((p) => p.images.some((src) => src.startsWith("data:"))), label: "Upload a product photo", href: "/admin/products" },
+    { done: data.products.some((p) => p.images.some((src) => src.startsWith("data:") || src.startsWith("/media/"))), label: "Upload a product photo", href: "/admin/products" },
     { done: onOffer > 0, label: "Put a product on offer", href: "/admin/products" },
     { done: Boolean(data.settings.hours.en.trim()), label: "Add your opening hours", href: "/admin/settings" },
     { done: data.enquiries.every((e) => e.status !== "new"), label: "Reply to new enquiries", href: "/admin/enquiries" },

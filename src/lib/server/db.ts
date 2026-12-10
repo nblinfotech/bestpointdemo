@@ -1,0 +1,64 @@
+import mysql, { type Pool } from "mysql2/promise";
+
+/**
+ * MySQL connection for the hosted site (GoDaddy cPanel MySQL).
+ *
+ * Settings come from environment variables (see .env.example). The tables
+ * are created on first use, so a new, empty database needs no manual SQL.
+ */
+
+export class DbNotConfigured extends Error {
+  constructor() {
+    super("The database is not set up. Add DB_NAME, DB_USER and DB_PASSWORD to the server's environment.");
+  }
+}
+
+export const dbConfigured = () => Boolean(process.env.DB_NAME && process.env.DB_USER);
+
+const g = globalThis as unknown as { bpPool?: Pool; bpSchema?: Promise<void> };
+
+function pool(): Pool {
+  if (!dbConfigured()) throw new DbNotConfigured();
+  g.bpPool ??= mysql.createPool({
+    // On the hosting server a Unix socket is the most reliable link (and needs no TLS).
+    ...(process.env.DB_SOCKET ? { socketPath: process.env.DB_SOCKET } : { host: process.env.DB_HOST || "localhost", port: Number(process.env.DB_PORT || 3306) }),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    charset: "utf8mb4",
+    connectionLimit: 5,
+    waitForConnections: true,
+    enableKeepAlive: true,
+  });
+  return g.bpPool;
+}
+
+const SCHEMA = [
+  // Small named records: the site content (one JSON document) and the admin login.
+  `CREATE TABLE IF NOT EXISTS bp_kv (
+    k VARCHAR(64) NOT NULL PRIMARY KEY,
+    v LONGTEXT NOT NULL,
+    rev INT UNSIGNED NOT NULL DEFAULT 1,
+    updated_at BIGINT NOT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  // Uploaded photos, named by a hash of their bytes so the same photo is stored once.
+  `CREATE TABLE IF NOT EXISTS bp_media (
+    id CHAR(64) NOT NULL PRIMARY KEY,
+    mime VARCHAR(40) NOT NULL,
+    data MEDIUMBLOB NOT NULL,
+    created_at BIGINT NOT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+];
+
+/** The pool, with the tables in place. */
+export async function db(): Promise<Pool> {
+  const p = pool();
+  g.bpSchema ??= (async () => {
+    for (const sql of SCHEMA) await p.query(sql);
+  })().catch((e) => {
+    g.bpSchema = undefined; // try again on the next request
+    throw e;
+  });
+  await g.bpSchema;
+  return p;
+}

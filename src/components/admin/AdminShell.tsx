@@ -6,7 +6,9 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import { AnimatePresence, motion } from "motion/react";
 import {
   Award,
+  AlertTriangle,
   CheckCircle2,
+  Loader2,
   ChevronsLeft,
   ExternalLink,
   Eye,
@@ -28,11 +30,10 @@ import {
 } from "lucide-react";
 import { BpMark } from "@/components/ui/Wordmark";
 import { cn } from "@/lib/cn";
-import { currentUser, lockedFor, signIn, usingDefaultPassword } from "@/lib/admin/auth";
-import { useAdmin } from "./useAdmin";
+import { currentUser, isSignedIn, loadSession, lockedFor, onAuthChange, signIn, signOut, usingDefaultPassword } from "@/lib/admin/auth";
+import { loadContent, retrySave, unsaved, useAdmin, useAdminSync } from "./useAdmin";
 import { Btn, ToastProvider } from "./ui";
 
-const SESSION = "bp-admin-session";
 const NAV_KEY = "bp-admin-nav";
 /** Signed out after this long without any activity. */
 const IDLE_MS = 30 * 60_000;
@@ -54,28 +55,22 @@ export const adminNav = [
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
-/** Re-read sign-in details after they change (e.g. a new password). */
-export const refreshAuth = notify;
-export const subscribeAuth = (cb: () => void) => subscribe(cb);
 const subscribe = (cb: () => void) => {
   listeners.add(cb);
-  return () => listeners.delete(cb);
+  const off = onAuthChange(cb);
+  return () => {
+    listeners.delete(cb);
+    off();
+  };
 };
+/** Re-read sign-in details after they change (e.g. a new password). */
+export const refreshAuth = notify;
+export const subscribeAuth = subscribe;
 
-function readSession() {
-  try {
-    return Number(sessionStorage.getItem(SESSION) ?? 0) > Date.now();
-  } catch {
-    return false;
-  }
-}
+/** Signs in (after the server said yes) or out. */
 export function setSession(on: boolean) {
-  try {
-    if (on) sessionStorage.setItem(SESSION, String(Date.now() + IDLE_MS));
-    else sessionStorage.removeItem(SESSION);
-  } catch {
-    /* ignore */
-  }
+  if (on) void loadContent();
+  else void signOut();
   notify();
 }
 function readCollapsed() {
@@ -103,18 +98,35 @@ const useMounted = () =>
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const mounted = useMounted();
-  const signedIn = useSyncExternalStore(subscribe, readSession, () => false);
-  if (!mounted) return <div className="min-h-dvh bg-[#f3f4f8]" />;
-  return <ToastProvider>{signedIn ? <Frame>{children}</Frame> : <SignIn />}</ToastProvider>;
+  const signedIn = useSyncExternalStore(subscribe, isSignedIn, () => false);
+  const [checked, setChecked] = useState(false);
+  const [problem, setProblem] = useState("");
+
+  // Ask the server once whether this browser is still signed in.
+  useEffect(() => {
+    let live = true;
+    void loadSession().then((r) => {
+      if (!live) return;
+      if (r === "in") void loadContent();
+      else if (r !== "out") setProblem(r.error);
+      setChecked(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  if (!mounted || !checked) return <div className="min-h-dvh bg-[#f3f4f8]" />;
+  return <ToastProvider>{signedIn ? <Frame>{children}</Frame> : <SignIn problem={problem} />}</ToastProvider>;
 }
 
 /* ── Sign in ──────────────────────────────────────────── */
 
-function SignIn() {
+function SignIn({ problem = "" }: { problem?: string }) {
   const [user, setUser] = useState("");
   const [pass, setPass] = useState("");
   const [show, setShow] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(problem);
   const [busy, setBusy] = useState(false);
   const [wait, setWait] = useState(() => lockedFor());
 
@@ -135,6 +147,8 @@ function SignIn() {
     if (r.reason === "locked") {
       setWait(r.seconds);
       setError("Too many tries. For your security, sign-in is paused for a minute.");
+    } else if (r.reason === "error") {
+      setError(r.message);
     } else {
       setError(r.triesLeft <= 2 ? `That username or password is not right. ${r.triesLeft} ${r.triesLeft === 1 ? "try" : "tries"} left before a short pause.` : "That username or password is not right.");
     }
@@ -224,22 +238,31 @@ function Frame({ children }: { children: ReactNode }) {
   const active = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
   const defaultPw = useSyncExternalStore(subscribe, usingDefaultPassword, () => false);
 
-  // Keep the session alive while in use; sign out after 30 idle minutes.
+  const sync = useAdminSync();
+
+  // Sign out after 30 minutes without any activity.
   useEffect(() => {
-    let last = 0;
+    let last = Date.now();
     const bump = () => {
-      const now = Date.now();
-      if (now - last > 30_000) {
-        last = now;
-        if (readSession()) setSession(true);
-      }
+      last = Date.now();
     };
-    const check = window.setInterval(() => !readSession() && notify(), 30_000);
+    const check = window.setInterval(() => {
+      if (Date.now() - last > IDLE_MS && !unsaved()) setSession(false);
+    }, 30_000);
     ["pointerdown", "keydown", "scroll"].forEach((ev) => window.addEventListener(ev, bump, { passive: true }));
     return () => {
       window.clearInterval(check);
       ["pointerdown", "keydown", "scroll"].forEach((ev) => window.removeEventListener(ev, bump));
     };
+  }, []);
+
+  // Warn before closing the tab while a change is still on its way to the server.
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (unsaved()) e.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
   }, []);
 
   const navList = (mini?: boolean, onPick?: () => void) => (
@@ -313,9 +336,7 @@ function Frame({ children }: { children: ReactNode }) {
             <BpMark className="h-7 w-auto" />
             <span className="font-display font-bold text-[#A71580]">Bestpoint</span>
           </Link>
-          <p className="ml-auto hidden items-center gap-1.5 rounded-full bg-[#e3f6ec] px-3 py-1 text-sm font-medium text-[#137a47] sm:flex">
-            <CheckCircle2 className="size-4" aria-hidden /> All changes saved
-          </p>
+          <SaveStatus sync={sync.sync} />
           <a href="/en" target="_blank" rel="noopener noreferrer" className="press ml-auto inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-[#0e1430] px-4 font-display text-[0.92rem] font-semibold text-white hover:bg-[#1529b8] sm:ml-0">
             <ExternalLink className="size-4" aria-hidden />
             <span>View website</span>
@@ -325,6 +346,17 @@ function Frame({ children }: { children: ReactNode }) {
 
       <main className="px-4 pb-32 pt-6 transition-[margin] duration-300 md:px-8 md:pt-8 lg:ml-[var(--nav-w)] lg:pb-16">
         <div className="mx-auto max-w-6xl">
+          {sync.sync === "error" && sync.data && (
+            <div role="alert" className="mb-6 flex items-center gap-3 rounded-[16px] bg-[#fdecec] p-4 text-[#7a1a12] ring-1 ring-[#f5c2bd]">
+              <AlertTriangle className="size-6 shrink-0" aria-hidden />
+              <span className="flex-1">{sync.error}</span>
+              {unsaved() && (
+                <Btn onClick={retrySave}>
+                  Try again
+                </Btn>
+              )}
+            </div>
+          )}
           {defaultPw && pathname !== "/admin/security" && (
             <Link href="/admin/security" className="mb-6 flex items-center gap-3 rounded-[16px] bg-[#fff3cf] p-4 text-[#5c4500] ring-1 ring-[#f2d98a] hover:bg-[#ffeeb8]">
               <ShieldAlert className="size-6 shrink-0" aria-hidden />
@@ -333,7 +365,20 @@ function Frame({ children }: { children: ReactNode }) {
               </span>
             </Link>
           )}
-          {children}
+          {sync.data ? (
+            children
+          ) : sync.sync === "error" ? (
+            <div role="alert" className="grid place-items-center gap-4 rounded-[20px] bg-white p-10 text-center ring-1 ring-[#e3e6ee]">
+              <AlertTriangle className="size-8 text-[#b42318]" aria-hidden />
+              <p className="max-w-md text-[#4b5470]">{sync.error}</p>
+              <Btn onClick={() => void loadContent()}>Try again</Btn>
+            </div>
+          ) : (
+            <div className="grid place-items-center gap-3 p-16 text-[#5b6480]">
+              <Loader2 className="size-7 animate-spin" aria-hidden />
+              Loading your website content…
+            </div>
+          )}
         </div>
         <p className="mx-auto mt-14 max-w-6xl text-center text-xs text-[#8a91a6]">
           Admin panel by <span className="font-display font-semibold tracking-[0.16em] text-[#4b5470]">AVRQO</span>
@@ -392,6 +437,22 @@ function Frame({ children }: { children: ReactNode }) {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function SaveStatus({ sync }: { sync: string }) {
+  const look =
+    sync === "saving"
+      ? { cls: "bg-[#eef1ff] text-[#1f36c9]", icon: <Loader2 className="size-4 animate-spin" aria-hidden />, text: "Saving…" }
+      : sync === "error"
+        ? { cls: "bg-[#fdecec] text-[#b42318]", icon: <AlertTriangle className="size-4" aria-hidden />, text: unsaved() ? "Not saved" : "Needs attention" }
+        : sync === "loading"
+          ? { cls: "bg-[#f3f4f8] text-[#5b6480]", icon: <Loader2 className="size-4 animate-spin" aria-hidden />, text: "Loading…" }
+          : { cls: "bg-[#e3f6ec] text-[#137a47]", icon: <CheckCircle2 className="size-4" aria-hidden />, text: "All changes saved" };
+  return (
+    <p role="status" className={cn("ml-auto hidden items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium sm:flex", look.cls)}>
+      {look.icon} {look.text}
+    </p>
   );
 }
 

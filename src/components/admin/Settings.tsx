@@ -94,9 +94,11 @@ export function SettingsAdmin() {
         text="All products, slides, banners, offers and store details in this panel go back to the original website content. This cannot be undone."
         confirmLabel="Reset everything"
         onConfirm={() => {
-          reset();
-          toast("Everything is back to the original content");
-          window.setTimeout(() => window.location.reload(), 600);
+          void reset().then((ok) => {
+            if (!ok) return toast("The content was not reset. Please try again.", { tone: "warn" });
+            toast("Everything is back to the original content");
+            window.setTimeout(() => window.location.reload(), 600);
+          });
         }}
         onClose={() => setConfirmReset(false)}
       />

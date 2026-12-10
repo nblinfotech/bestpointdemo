@@ -13,7 +13,19 @@ npm start
 
 Checks: `npm run typecheck`, `npm run lint`.
 
-Set `NEXT_PUBLIC_SITE_URL` to the live domain before deploying. ## Theme: follows the Best Point company profile
+Set `NEXT_PUBLIC_SITE_URL` to the live domain before deploying.
+
+## Database and admin panel
+
+The admin panel (`/admin`) saves to **MySQL** (GoDaddy cPanel). The site content is one JSON document in the `bp_kv` table; uploaded photos are stored in `bp_media` and served from `/media/<hash>.<ext>`. Both tables are created automatically on first use.
+
+- The panel loads and saves through `/api/admin/content` (sign-in required); the public pages read `/api/content`, which leaves out enquiries and the activity log.
+- Sign-in is checked on the server; the session is an HTTP-only signed cookie. Changing the password signs out every other device.
+- Saves carry a version number, so two devices editing at once cannot silently overwrite each other.
+
+Set these on the server (cPanel > Setup Node.js App > Environment variables), see `.env.example`: `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` (or `DB_SOCKET`), `SESSION_SECRET` (32+ random characters) and `ADMIN_INITIAL_PASSWORD`. Without the database settings the public site still works with its built-in content.
+
+## Theme: follows the Best Point company profile
 
 The look, fonts and content come from the company profile PDF (the Mustaqim partnership page is intentionally not used).
 

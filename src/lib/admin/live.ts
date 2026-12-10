@@ -2,20 +2,63 @@
 
 import { useSyncExternalStore } from "react";
 import { demoPhotos } from "@/data/demoPhotos";
-import { ADMIN_KEY, subscribeRaw, type AdminData, type AdminProduct } from "./storage";
+import type { AdminData, AdminProduct } from "./storage";
 
 /**
  * Read-only view of what the admin panel saved, for the public pages.
+ *
+ * The content comes from the server (/api/content, backed by MySQL), once
+ * per visit. The last copy is kept in this browser so a returning visitor
+ * sees the admin's prices straight away while the fresh copy loads.
  * The stored text is parsed once per change and shared by every product
  * card on the page, however many there are.
  */
-const readStored = () => {
-  try {
-    return localStorage.getItem(ADMIN_KEY);
-  } catch {
-    return null;
+const CACHE_KEY = "bp-content-cache";
+let current: string | null | undefined;
+let requested = false;
+const listeners = new Set<() => void>();
+
+function load() {
+  if (requested) return;
+  requested = true;
+  fetch("/api/content", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((j: { data: unknown }) => {
+      const raw = j.data ? JSON.stringify(j.data) : null;
+      try {
+        if (raw) localStorage.setItem(CACHE_KEY, raw);
+        else localStorage.removeItem(CACHE_KEY);
+      } catch {
+        /* storage blocked */
+      }
+      if (raw !== current) {
+        current = raw;
+        listeners.forEach((l) => l());
+      }
+    })
+    .catch(() => {
+      /* keep the cached copy, or the built-in content */
+    });
+}
+
+function readStored() {
+  if (current === undefined) {
+    try {
+      current = localStorage.getItem(CACHE_KEY);
+    } catch {
+      current = null;
+    }
   }
-};
+  return current;
+}
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  load();
+  return () => {
+    listeners.delete(cb);
+  };
+}
 
 let lastRaw: string | null = null;
 let lastParsed: Partial<AdminData> | null = null;
@@ -35,7 +78,7 @@ function parsed(raw: string | null) {
 }
 
 export function useAdminRaw() {
-  return useSyncExternalStore(subscribeRaw, readStored, () => null);
+  return useSyncExternalStore(subscribe, readStored, () => null);
 }
 
 export function useAdminData(): Partial<AdminData> | null {
@@ -61,8 +104,8 @@ export function useLiveProduct(slug: string): AdminProduct | null {
   return productMap(useAdminRaw())?.get(slug) ?? null;
 }
 
-/** Images that next/image should not try to optimise: drawings, uploads and outside links. */
-export const skipOptimise = (src: string) => src.endsWith(".svg") || !src.startsWith("/");
+/** Images that next/image should not try to optimise: drawings, uploads (already shrunk) and outside links. */
+export const skipOptimise = (src: string) => src.endsWith(".svg") || !src.startsWith("/") || src.startsWith("/media/");
 
 /**
  * Saved data can point at the drawn render, or at an older version of the

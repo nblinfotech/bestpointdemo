@@ -9,32 +9,10 @@ import { en } from "@/lib/i18n/en";
 import { ar } from "@/lib/i18n/ar";
 import { defaultAds } from "@/data/ads";
 import { defaultBrands, defaultBrandsSection } from "@/data/brands";
-import { readRaw, subscribeRaw, writeRaw, type Activity, type AdminData, type AdminProduct, type Enquiry } from "@/lib/admin/storage";
+import { markSignedOut } from "@/lib/admin/auth";
+import { type Activity, type AdminData, type AdminProduct } from "@/lib/admin/storage";
 
 const DAY = 86_400_000;
-
-/** Example enquiries so the inbox shows how it works (not real customers). */
-function sampleEnquiries(now: number): Enquiry[] {
-  const rows: [string, string, string, string, Enquiry["source"], number, Enquiry["status"]][] = [
-    ["Ahmed K.", "+971 50 123 4567", "Gaming PC build", "Budget around AED 6,000 for a gaming PC. Can you build it this week?", "PC build", 0.08, "new"],
-    ["Priya S.", "+971 55 987 1122", "Dell Inspiron 15", "Is this available in silver? Need it for my daughter's university.", "WhatsApp", 0.3, "new"],
-    ["Omar Trading", "+971 4 555 0199", "POS system for a shop", "Need 2 POS terminals with receipt printers for a grocery in Karama.", "Cart", 1.2, "replied"],
-    ["Fatima A.", "+971 52 333 8080", "DJI Mini 4 Pro", "Do you have the Fly More combo?", "WhatsApp", 2.1, "replied"],
-    ["John M.", "+971 56 222 4141", "CCTV for a villa", "Looking for 6 outdoor cameras with installation in Mirdif.", "Call", 3.4, "done"],
-    ["Sara Office Supplies", "+971 4 266 7788", "Printers", "Quote for 3 laser printers for our office.", "Cart", 5.6, "done"],
-  ];
-  return rows.map(([name, phone, topic, message, source, daysAgo, status], i) => ({
-    id: `e${i + 1}`,
-    name,
-    phone,
-    topic,
-    message,
-    source,
-    at: now - daysAgo * DAY,
-    status,
-    note: "",
-  }));
-}
 
 export function seed(): AdminData {
   const now = Date.now();
@@ -89,31 +67,35 @@ export function seed(): AdminData {
       instagram: site.social.instagram,
       facebook: site.social.facebook,
     },
-    enquiries: sampleEnquiries(now),
+    enquiries: [],
     activity: [{ id: "a0", text: "Admin panel set up with the website's current content", at: now }],
     wishlist: [],
   };
 }
 
-// One cached snapshot per stored string, so useSyncExternalStore stays stable.
-let cacheRaw: string | null | undefined;
-let cacheData: AdminData | null = null;
-function snapshot(): AdminData {
-  let raw: string | null = null;
-  try {
-    raw = localStorage.getItem("bp-admin-v1");
-  } catch {
-    /* storage blocked: work in memory */
-  }
-  if (raw !== cacheRaw || !cacheData) {
-    cacheRaw = raw;
-    const stored = raw ? readRaw() : null;
-    const base = seed();
-    cacheData = stored ? migrate({ ...base, ...stored } as AdminData) : memory ?? base;
-  }
-  return cacheData;
-}
-let memory: AdminData | null = null;
+/* ── Server-backed store ──────────────────────────────────
+ * The panel loads the content from MySQL once after sign-in, edits it in
+ * memory, and sends each change to the server in the background. Saves go
+ * one at a time; changes made while a save is under way go in the next one.
+ */
+
+export type SyncState = "loading" | "ready" | "saving" | "error";
+
+type State = { data: AdminData | null; rev: number; sync: SyncState; error: string };
+let state: State = { data: null, rev: 0, sync: "loading", error: "" };
+let dirty = false;
+let inflight = false;
+const listeners = new Set<() => void>();
+const set = (patch: Partial<State>) => {
+  state = { ...state, ...patch };
+  listeners.forEach((l) => l());
+};
+const subscribe = (cb: () => void) => {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
+  };
+};
 
 /** Brings data saved by an older version of the panel up to date. */
 function migrate(d: AdminData): AdminData {
@@ -126,39 +108,105 @@ function migrate(d: AdminData): AdminData {
     }),
   };
 }
-let serverSnap: AdminData | null = null;
-const serverSnapshot = () => (serverSnap ??= seed());
+const fromServer = (d: Partial<AdminData> | null) => (d ? migrate({ ...seed(), ...d } as AdminData) : seed());
+
+async function api(method: string, body?: unknown) {
+  const res = await fetch("/api/admin/content", {
+    method,
+    cache: "no-store",
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (res.status === 401) markSignedOut();
+  return { res, json: (await res.json().catch(() => ({}))) as { data?: AdminData | null; rev?: number; error?: string } };
+}
+
+const offline = "Could not reach the website. Check the internet connection.";
+
+/** Loads the content for the panel. Call after signing in. */
+export async function loadContent() {
+  dirty = false;
+  set({ sync: "loading", error: "" });
+  try {
+    const { res, json } = await api("GET");
+    if (!res.ok) return set({ sync: "error", error: json.error ?? "The content could not be loaded." });
+    set({ data: fromServer(json.data ?? null), rev: json.rev ?? 0, sync: "ready" });
+  } catch {
+    set({ sync: "error", error: offline });
+  }
+}
+
+async function flush() {
+  if (inflight || !dirty || !state.data) return;
+  inflight = true;
+  dirty = false;
+  const sent = state.data;
+  set({ sync: "saving", error: "" });
+  try {
+    const { res, json } = await api("PUT", { data: sent, rev: state.rev });
+    if (res.ok) {
+      // The server swaps uploaded photos for /media links; use its copy unless more edits came in.
+      set({ rev: json.rev ?? state.rev, data: state.data === sent && json.data ? json.data : state.data, sync: dirty ? "saving" : "ready" });
+    } else if (res.status === 409) {
+      dirty = false;
+      set({
+        data: fromServer(json.data ?? null),
+        rev: json.rev ?? 0,
+        sync: "error",
+        error: "Someone saved changes from another device or tab. The latest version is now shown. Please make your last change again.",
+      });
+    } else {
+      dirty = true;
+      set({ sync: "error", error: json.error ?? "Your last change was not saved." });
+    }
+  } catch {
+    dirty = true;
+    set({ sync: "error", error: offline });
+  } finally {
+    inflight = false;
+  }
+  if (dirty && state.sync !== "error") void flush();
+}
+
+/** Tries the failed save again. */
+export const retrySave = () => void flush();
+
+/** True while a change has not reached the server yet. */
+export const unsaved = () => dirty || inflight;
+
+let fallback: AdminData | null = null;
+const fallbackData = () => (fallback ??= seed());
+
+export function useAdminSync() {
+  return useSyncExternalStore(subscribe, () => state, () => state);
+}
 
 export type Saver = (fn: (d: AdminData) => AdminData, log?: string) => boolean;
 
 export function useAdmin() {
-  const data = useSyncExternalStore(subscribeRaw, snapshot, serverSnapshot);
+  const data = useSyncExternalStore(subscribe, () => state.data ?? fallbackData(), fallbackData);
   const save = useCallback<Saver>((fn, log) => {
-    const current = snapshot();
-    let next = fn(current);
+    if (!state.data) return false;
+    let next = fn(state.data);
     if (log) {
       const entry: Activity = { id: `a${Date.now()}`, text: log, at: Date.now() };
       next = { ...next, activity: [entry, ...next.activity].slice(0, 40) };
     }
-    memory = next;
-    const ok = writeRaw(next);
-    if (!ok) {
-      // Kept in memory for this visit; force a re-read.
-      cacheRaw = undefined;
-      cacheData = next;
-      window.dispatchEvent(new Event("bp-admin-change"));
-    }
-    return ok;
+    dirty = true;
+    set({ data: next });
+    void flush();
+    return true;
   }, []);
-  const reset = useCallback(() => {
-    try {
-      localStorage.removeItem("bp-admin-v1");
-    } catch {
-      /* ignore */
+  /** Clears the saved content so the site shows its original content again. */
+  const reset = useCallback(async () => {
+    const { res, json } = await api("DELETE").catch(() => ({ res: null, json: { error: offline } }));
+    if (!res?.ok) {
+      set({ sync: "error", error: json.error ?? "The content was not reset." });
+      return false;
     }
-    memory = null;
-    cacheRaw = undefined;
-    window.dispatchEvent(new Event("bp-admin-change"));
+    dirty = false;
+    set({ data: seed(), rev: 0, sync: "ready", error: "" });
+    return true;
   }, []);
   return { data, save, reset };
 }

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The MySQL driver runs as a normal Node.js package rather than being bundled.
+  serverExternalPackages: ["mysql2"],
   async redirects() {
     return [
       // One canonical host: www and any other alias go to the bare domain.

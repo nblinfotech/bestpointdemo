@@ -17,12 +17,10 @@ const levels = [
   { label: "Strong", color: "bg-[#1fa463]", text: "text-[#137a47]" },
 ];
 
-const noop = () => () => {};
-
 export function SecurityAdmin() {
   const toast = useToast();
   const { save } = useAdmin();
-  const startUser = useSyncExternalStore(noop, currentUser, () => "admin");
+  const startUser = useSyncExternalStore(subscribeAuth, currentUser, () => "admin");
   const isDefault = useSyncExternalStore(subscribeAuth, usingDefaultPassword, () => false);
   const changedAt = useSyncExternalStore(subscribeAuth, passwordChangedAt, () => null);
   const [user, setUser] = useState(startUser);
@@ -152,7 +150,7 @@ export function SecurityAdmin() {
             <ul className="grid gap-4 text-[0.97rem]">
               <li className="flex gap-3">
                 <KeyRound className="mt-0.5 size-5 shrink-0 text-[#2440f0]" aria-hidden />
-                <span>Your password is scrambled before it is saved, so it cannot be read back, even from this computer.</span>
+                <span>Your password is scrambled before it is saved on the server, so nobody can read it back. Changing it signs out every other phone and computer.</span>
               </li>
               <li className="flex gap-3">
                 <ShieldCheck className="mt-0.5 size-5 shrink-0 text-[#2440f0]" aria-hidden />
