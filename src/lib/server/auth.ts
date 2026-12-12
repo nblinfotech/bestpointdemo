@@ -25,7 +25,23 @@ const initialPassword = () => process.env.ADMIN_INITIAL_PASSWORD?.trim().replace
 
 type AuthRecord = { user: string; salt: string; hash: string; changedAt: number };
 
+/**
+ * Forgotten password: setting ADMIN_RESET_PASSWORD=true on the server and
+ * restarting clears the saved login once per app start, so the first-time
+ * password (ADMIN_INITIAL_PASSWORD) works again. Remove the setting straight
+ * after signing in, or every restart clears the password again.
+ */
+let resetDone = false;
+async function resetIfAsked() {
+  if (resetDone || process.env.ADMIN_RESET_PASSWORD?.trim().toLowerCase() !== "true") return;
+  resetDone = true;
+  const pool = await db();
+  await pool.query("DELETE FROM bp_kv WHERE k = ?", [KEY]);
+  console.warn("[auth] ADMIN_RESET_PASSWORD is set: the saved admin password was cleared. Remove the setting after signing in.");
+}
+
 async function readRecord(): Promise<AuthRecord | null> {
+  await resetIfAsked();
   const pool = await db();
   const [rows] = await pool.query<RowDataPacket[]>("SELECT v FROM bp_kv WHERE k = ?", [KEY]);
   if (!rows.length) return null;
