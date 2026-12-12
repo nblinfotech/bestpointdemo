@@ -21,7 +21,7 @@ const SESSION_HOURS = 12;
 
 export const DEFAULT_USER = "admin";
 /** First-time password, until the admin sets their own. Set ADMIN_INITIAL_PASSWORD on the server. */
-const initialPassword = () => process.env.ADMIN_INITIAL_PASSWORD || "Bestpoint@2026";
+const initialPassword = () => process.env.ADMIN_INITIAL_PASSWORD?.trim().replace(/^["']|["']$/g, "") || "Bestpoint@2026";
 
 type AuthRecord = { user: string; salt: string; hash: string; changedAt: number };
 
@@ -57,7 +57,7 @@ const statusOf = (rec: AuthRecord | null): AuthStatus => ({ user: rec?.user ?? D
 /* ── Session cookie ───────────────────────────────────── */
 
 function secret() {
-  const s = process.env.SESSION_SECRET;
+  const s = process.env.SESSION_SECRET?.trim();
   if (s && s.length >= 32) return s;
   if (process.env.NODE_ENV !== "production") return "dev-only-secret-change-me-dev-only-secret";
   throw new ServerMisconfigured("SESSION_SECRET is missing or shorter than 32 characters. Set a longer one in the server's environment and restart the app.");
