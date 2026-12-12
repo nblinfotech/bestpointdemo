@@ -22,15 +22,19 @@ const g = globalThis as unknown as { bpPool?: Pool; bpSchema?: Promise<void> };
 
 const LOOPBACK = new Set(["localhost", "127.0.0.1", "::1"]);
 
+/** DB_HOST as the app reads it: trimmed, since pasted values often carry spaces or quotes. */
+export const dbHost = () => (process.env.DB_HOST ?? "").trim().replace(/^["']|["']$/g, "").toLowerCase() || "localhost";
+
 function pool(): Pool {
   if (!dbConfigured()) throw new DbNotConfigured();
-  const host = process.env.DB_HOST || "localhost";
+  const host = dbHost();
   g.bpPool ??= mysql.createPool({
     // On the hosting server a Unix socket is the most reliable link (and needs no TLS).
     ...(process.env.DB_SOCKET ? { socketPath: process.env.DB_SOCKET } : { host, port: Number(process.env.DB_PORT || 3306) }),
     // MySQL 8 logs in with caching_sha2_password, which over plain TCP needs the
     // server's RSA key. Fetching it is safe when MySQL is on this same machine.
-    allowPublicKeyRetrieval: LOOPBACK.has(host),
+    // DB_ALLOW_PUBLIC_KEY_RETRIEVAL=true turns this on for any host.
+    allowPublicKeyRetrieval: LOOPBACK.has(host) || process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL?.trim().toLowerCase() === "true",
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
