@@ -1,3 +1,4 @@
+import { siteContent } from "@/lib/server/site-content";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,26 +6,26 @@ import type { Metadata } from "next";
 import type { Locale } from "@/config/site";
 import { categoryHref, getAllProducts, getCategories } from "@/data/catalog";
 import { getDictionary } from "@/lib/i18n";
+import { seoDescriptions } from "@/data/seo";
 import { pageMetadata } from "@/lib/seo";
 import { ProductListing } from "@/components/products/ProductListing";
 import { Swoosh } from "@/components/ui/Swoosh";
 import { AdSlot } from "@/components/ads/AdSlot";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   return pageMetadata({
     locale,
     path: "/products",
     title: dict.nav.allProducts,
-    description:
-      locale === "ar"
-        ? "تصفّح الكمبيوتر والألعاب في بست بوينت، شارع السبخة، ديرة، دبي: لابتوب وأجهزة كمبيوتر وأجهزة ألعاب وطابعات وخوادم وأنظمة نقاط بيع ومنتجات شبكات."
-        : "Browse computers and gaming at Best Point, Al Sabkha Road, Deira, Dubai: laptops, desktops, gaming PCs, printers, servers, POS systems and network products.",
+    description: seoDescriptions.products[locale],
   });
 }
 
 export default async function ProductsPage({ params }: { params: Promise<{ locale: string }> }) {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   const total = getAllProducts().length;

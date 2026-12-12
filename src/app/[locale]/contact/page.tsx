@@ -1,3 +1,4 @@
+import { siteContent } from "@/lib/server/site-content";
 import type { Metadata } from "next";
 import { Cpu, Mail, MapPin, Phone, Smartphone } from "lucide-react";
 import { Swoosh } from "@/components/ui/Swoosh";
@@ -7,9 +8,10 @@ import { getDictionary } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { WhatsAppComposer } from "@/components/products/WhatsAppComposer";
 import { MapEmbed } from "@/components/home/MapEmbed";
-import { socialLinks } from "@/components/ui/SocialLinks";
+import { getSocialLinks } from "@/components/ui/SocialLinks";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   return pageMetadata({
@@ -18,12 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: dict.nav.contact,
     description:
       locale === "ar"
-        ? "اتصل ببست بوينت لتجارة الإلكترونيات في شارع السبخة، دبي: هاتف +971 4 228 2635، جوال وواتساب +971 56 546 4941، وواتساب تجميع الأجهزة +971 52 691 7673."
-        : "Contact Best Point Electronics Trading on Al Sabkha Road, Deira, Dubai: telephone +971 4 228 2635, mobile and WhatsApp +971 56 546 4941, PC builds on WhatsApp +971 52 691 7673, email bestpointelectronics17@gmail.com.",
+        ? `اتصل ب${site.nameAr} في ${site.address.streetAr}، ${site.address.cityAr}: هاتف ${site.phone.display}، جوال ${site.mobile.display}، واتساب ${site.whatsapp.display}، وواتساب تجميع الأجهزة ${site.pcWhatsapp.display}.`
+        : `Contact ${site.name} on ${site.address.street}, ${site.address.area}, ${site.address.city}: telephone ${site.phone.display}, mobile ${site.mobile.display}, WhatsApp ${site.whatsapp.display}, PC builds on WhatsApp ${site.pcWhatsapp.display}, email ${site.email}.`,
   });
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   const c = dict.contact;
@@ -104,6 +107,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                       : `${site.address.building}, ${site.address.landmark}, ${site.address.area}, ${site.address.city}, ${site.address.countryName}`}
                   </span>
                 </address>
+                {(ar ? site.hours.ar || site.hours.en : site.hours.en) && (
+                  <p className="mt-4 whitespace-pre-line font-semibold">{ar ? site.hours.ar || site.hours.en : site.hours.en}</p>
+                )}
                 <p className="mt-4 max-w-[52ch] text-ink/70">{c.visitText}</p>
                 <a href={site.maps.directions} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-6">
                   <MapPin className="size-4" aria-hidden />
@@ -113,7 +119,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               <div className="border-t border-[var(--line)] pt-6">
                 <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-steel">{c.follow}</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {socialLinks.map(({ key, label, handle, href, Icon }) => (
+                  {getSocialLinks().map(({ key, label, handle, href, Icon }) => (
                     <a
                       key={key}
                       href={href}

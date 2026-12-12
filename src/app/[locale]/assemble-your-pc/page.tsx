@@ -1,29 +1,30 @@
+import { siteContent } from "@/lib/server/site-content";
 import type { Metadata } from "next";
 import { Cpu, Flame, MonitorCheck, Store } from "lucide-react";
 import type { Locale } from "@/config/site";
 import { getDictionary } from "@/lib/i18n";
+import { seoDescriptions } from "@/data/seo";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { PcBuilder } from "@/components/builder/PcBuilder";
 import { Swoosh } from "@/components/ui/Swoosh";
 import { AssembleHero } from "@/components/builder/AssembleHero";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   return pageMetadata({
     locale,
     path: "/assemble-your-pc",
     title: locale === "ar" ? `${dict.builder.title} في دبي` : `${dict.builder.title} in Dubai`,
-    description:
-      locale === "ar"
-        ? "جمّع جهاز كمبيوتر أو جهاز ألعاب مخصص في دبي: اختر المعالج وكرت الشاشة والذاكرة والتخزين والإضاءة مع فحص التوافق، ثم أرسل التجميعة عبر واتساب إلى بست بوينت، ديرة."
-        : "Assemble a custom gaming or workstation PC in Dubai: choose the processor, graphics card, memory, storage and lighting with live compatibility checks, then send your build on WhatsApp to Best Point, Deira.",
+    description: seoDescriptions.assemble[locale],
   });
 }
 
 const infoIcons = [Cpu, Flame, MonitorCheck, Store];
 
 export default async function AssembleYourPcPage({ params }: { params: Promise<{ locale: string }> }) {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   const b = dict.builder;

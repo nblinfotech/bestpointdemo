@@ -19,16 +19,25 @@ export function FacebookIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
-export const socialLinks = [
-  { key: "instagram", label: "Instagram", handle: "@bestpoint.ae", href: site.social.instagram, Icon: InstagramIcon },
-  { key: "facebook", label: "Facebook", handle: "Best Point", href: site.social.facebook, Icon: FacebookIcon },
-] as const;
+/** "@name" from an Instagram profile link. */
+const instaHandle = (url: string) => {
+  const m = /instagram\.com\/([^/?#]+)/i.exec(url);
+  return m ? `@${m[1]}` : "Instagram";
+};
+
+/** The social profiles, as set in the admin panel's store details. Empty links are left out. */
+export function getSocialLinks() {
+  return [
+    { key: "instagram", label: "Instagram", handle: instaHandle(site.social.instagram), href: site.social.instagram, Icon: InstagramIcon },
+    { key: "facebook", label: "Facebook", handle: site.shortName, href: site.social.facebook, Icon: FacebookIcon },
+  ].filter((l) => l.href);
+}
 
 /** Round icon buttons for Instagram and Facebook. */
 export function SocialLinks({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <ul className={cn("flex gap-2", className)}>
-      {socialLinks.map(({ key, label, href, Icon }) => (
+      {getSocialLinks().map(({ key, label, href, Icon }) => (
         <li key={key}>
           <a
             href={href}

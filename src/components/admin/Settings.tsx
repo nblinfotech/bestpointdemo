@@ -3,23 +3,25 @@
 import { useState } from "react";
 import { MapPin, MessageCircle, Phone, RotateCcw } from "lucide-react";
 import { FacebookIcon as Facebook, InstagramIcon as Instagram } from "@/components/ui/SocialLinks";
-import type { StoreSettings } from "@/lib/admin/storage";
-import { useAdmin } from "./useAdmin";
+import type { AddressParts, Bi, StoreSettings } from "@/lib/admin/storage";
+import { originalAddress, useAdmin } from "./useAdmin";
 import { BiField, Btn, Card, Confirm, Field, PageHeader, useToast } from "./ui";
 
 export function SettingsAdmin() {
   const { data, save, reset } = useAdmin();
   const toast = useToast();
-  const [s, setS] = useState<StoreSettings>(data.settings);
+  const [s, setS] = useState<StoreSettings>(() => ({ ...data.settings, addressParts: data.settings.addressParts ?? originalAddress(), mapsLink: data.settings.mapsLink ?? "" }));
   const [confirmReset, setConfirmReset] = useState(false);
-  const dirty = JSON.stringify(s) !== JSON.stringify(data.settings);
+  const dirty = JSON.stringify(s) !== JSON.stringify({ ...data.settings, addressParts: data.settings.addressParts ?? originalAddress(), mapsLink: data.settings.mapsLink ?? "" });
+  const parts = s.addressParts ?? originalAddress();
+  const setPart = (k: keyof AddressParts, v: Bi) => set({ addressParts: { ...parts, [k]: v } });
   const set = (change: Partial<StoreSettings>) => setS((x) => ({ ...x, ...change }));
 
   return (
     <>
       <PageHeader
         title="Store details"
-        intro="Phone numbers, WhatsApp, address and opening hours shown across the website."
+        intro="Phone numbers, WhatsApp, address and opening hours. Changes show on the website straight away."
         action={
           <Btn
             size="lg"
@@ -58,13 +60,35 @@ export function SettingsAdmin() {
           </div>
         </Card>
 
-        <Card title="Address and opening hours">
+        <Card title="Store name" hint="Shown in WhatsApp messages, search results and the contact page.">
+          <BiField label="Store name" value={s.storeName} onChange={(storeName) => set({ storeName })} />
+        </Card>
+
+        <Card title="Address" hint="Shown in the footer, the contact page, the menu and to Google. The map follows the address.">
           <div className="grid gap-4">
             <IconField icon={MapPin}>
-              <BiField label="Address" multiline value={s.address} onChange={(address) => set({ address })} />
+              <div className="grid gap-4">
+                <BiField label="Building and shop" value={parts.building} onChange={(v) => setPart("building", v)} help="For example: Sheikh Amna Building, Shop No. 1" />
+                <BiField label="Landmark" value={parts.landmark} onChange={(v) => setPart("landmark", v)} help="For example: Opposite Al Hashemi Hotel" />
+                <BiField label="Street" value={parts.street} onChange={(v) => setPart("street", v)} />
+                <div className="grid gap-4 md:grid-cols-2">
+                  <BiField label="Area" value={parts.area} onChange={(v) => setPart("area", v)} />
+                  <BiField label="City" value={parts.city} onChange={(v) => setPart("city", v)} />
+                </div>
+              </div>
             </IconField>
-            <BiField label="Opening hours" multiline value={s.hours} onChange={(hours) => set({ hours })} help="For example: Saturday to Thursday 10am – 10pm, Friday 4pm – 10pm. Leave empty to hide." />
+            <Field
+              label="Google Maps link (optional)"
+              dir="ltr"
+              value={s.mapsLink ?? ""}
+              onChange={(mapsLink) => set({ mapsLink })}
+              help="Paste the “Share” link of your shop from Google Maps for the “Get directions” buttons. Leave empty to use the address."
+            />
           </div>
+        </Card>
+
+        <Card title="Opening hours">
+          <BiField label="Opening hours" multiline value={s.hours} onChange={(hours) => set({ hours })} help="For example: Saturday to Thursday 10am – 10pm, Friday 4pm – 10pm. Shown in the footer and on the contact page. Leave empty to hide." />
         </Card>
 
         <Card title="Social media">

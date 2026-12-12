@@ -24,7 +24,15 @@ export type AdminProduct = {
   featured: boolean;
   inStock: boolean;
   updatedAt: number;
+  /** Model reference. Empty or missing keeps the catalogue's. */
+  model?: string;
+  /** "Key features" list. Missing keeps the catalogue's. */
+  highlights?: { en: string[]; ar: string[] };
+  /** Specifications, keyed by the spec names in the dictionary. Missing keeps the catalogue's. */
+  specs?: AdminSpec[];
 };
+
+export type AdminSpec = { key: string; value: Bi };
 
 export type AdPlacement = "home-top" | "home-middle" | "showroom";
 export type AdBanner = {
@@ -64,7 +72,13 @@ export type StoreSettings = {
   hours: Bi;
   instagram: string;
   facebook: string;
+  /** The address in parts, as the site, maps and search engines use it. */
+  addressParts?: AddressParts;
+  /** Google Maps link for "Get directions". Empty builds one from the address. */
+  mapsLink?: string;
 };
+
+export type AddressParts = { building: Bi; landmark: Bi; street: Bi; area: Bi; city: Bi };
 
 export type EnquiryStatus = "new" | "replied" | "done";
 export type Enquiry = {
@@ -98,6 +112,11 @@ export type AdminData = {
   enquiries: Enquiry[];
   activity: Activity[];
   wishlist: string[];
+  /**
+   * Edited wording, by the key of the text in the "Website text" editor
+   * (see src/lib/content/texts.ts). Only changed texts are stored.
+   */
+  texts?: Record<string, Bi>;
 };
 
 /** Price after the offer, rounded to whole dirhams. */

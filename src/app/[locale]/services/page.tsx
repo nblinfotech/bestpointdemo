@@ -1,28 +1,29 @@
+import { siteContent } from "@/lib/server/site-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Check, MapPin } from "lucide-react";
 import { generalEnquiryMessage, site, whatsappLink, type Locale } from "@/config/site";
 import { faqs, services } from "@/data/services";
 import { getDictionary } from "@/lib/i18n";
+import { seoDescriptions } from "@/data/seo";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { Swoosh } from "@/components/ui/Swoosh";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   return pageMetadata({
     locale,
     path: "/services",
     title: dict.servicesPage.title,
-    description:
-      locale === "ar"
-        ? "تجميع أجهزة كمبيوتر وألعاب مخصصة، وصيانة وإصلاح اللابتوب والكمبيوتر، وتركيب الخوادم والشبكات ونقاط البيع، واستشارات تقنية المعلومات في دبي. بست بوينت، شارع السبخة، ديرة."
-        : "Custom gaming PC builds, laptop and computer repair, server, network and POS installation, and IT consulting in Dubai. Best Point, Al Sabkha Road, Deira. Enquire on WhatsApp.",
+    description: seoDescriptions.services[locale],
   });
 }
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   const t = dict.servicesPage;

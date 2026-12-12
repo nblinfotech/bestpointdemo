@@ -115,12 +115,15 @@ export function RoomExplorer() {
   const [roomIdx, setRoomIdx] = useState(0);
   const room = rooms[roomIdx];
   const [selected, setSelected] = useState(room.items[0].slug);
-  const product = getProduct(selected) ?? getProduct(room.items[0].slug)!;
+  // Products hidden or deleted in the admin panel drop out of the room.
+  const product = getProduct(selected) ?? room.items.map((i) => getProduct(i.slug)).find((p) => p !== undefined);
 
   const chooseRoom = (i: number) => {
     setRoomIdx(i);
     setSelected(rooms[i].items[0].slug);
   };
+
+  if (!product) return null;
 
   return (
     <section data-theme="light" aria-labelledby="room-title" className="py-24 md:py-32">

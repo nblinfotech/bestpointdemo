@@ -1,18 +1,30 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { categories, products } from "@/data/products";
 import { primaryImage } from "@/data/catalog";
-import { upgradeImages } from "@/lib/admin/live";
-import { site } from "@/config/site";
-import { en } from "@/lib/i18n/en";
-import { ar } from "@/lib/i18n/ar";
+import { upgradeImages } from "@/lib/content/images";
+import { originalContent } from "@/lib/content/apply";
 import { defaultAds } from "@/data/ads";
 import { defaultBrands, defaultBrandsSection } from "@/data/brands";
 import { markSignedOut } from "@/lib/admin/auth";
 import { type Activity, type AdminData, type AdminProduct } from "@/lib/admin/storage";
 
 const DAY = 86_400_000;
+
+/** The site's original address, in the parts the store details page edits. */
+export function originalAddress() {
+  const a = originalContent.site.address;
+  return {
+    building: { en: a.building, ar: a.buildingAr },
+    landmark: { en: a.landmark, ar: a.landmarkAr },
+    street: { en: a.street, ar: a.streetAr },
+    area: { en: a.area, ar: a.areaAr },
+    city: { en: a.city, ar: a.cityAr },
+  };
+}
+
+// The original content, never the copy the public pages have changed.
+const { products, categories, site, en, ar } = originalContent;
 
 export function seed(): AdminData {
   const now = Date.now();
@@ -66,10 +78,13 @@ export function seed(): AdminData {
       hours: { en: "", ar: "" },
       instagram: site.social.instagram,
       facebook: site.social.facebook,
+      addressParts: originalAddress(),
+      mapsLink: "",
     },
     enquiries: [],
     activity: [{ id: "a0", text: "Admin panel set up with the website's current content", at: now }],
     wishlist: [],
+    texts: {},
   };
 }
 
@@ -108,7 +123,12 @@ function migrate(d: AdminData): AdminData {
     }),
   };
 }
-const fromServer = (d: Partial<AdminData> | null) => (d ? migrate({ ...seed(), ...d } as AdminData) : seed());
+const fromServer = (d: Partial<AdminData> | null) => {
+  if (!d) return seed();
+  const base = seed();
+  // Settings and texts added in later versions are filled in from the defaults.
+  return migrate({ ...base, ...d, settings: { ...base.settings, ...d.settings }, texts: d.texts ?? {} } as AdminData);
+};
 
 async function api(method: string, body?: unknown) {
   const res = await fetch("/api/admin/content", {

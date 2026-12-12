@@ -7,18 +7,23 @@ import { categoryHref, getCategory, getProduct, getProductsByCategory, primaryIm
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/components/layout/LocaleProvider";
+import { originalContent } from "@/lib/content/apply";
+import type { Product } from "@/data/types";
 
-const laptop = getProduct("dell-inspiron-15")!;
-const printer = getProduct("epson-ecotank-all-in-one")!;
+/** The product as saved in the admin panel, or the original when it has been hidden or deleted (then it is not linked). */
+const showcase = (slug: string): { p: Product; live: boolean } => {
+  const live = getProduct(slug);
+  return live ? { p: live, live: true } : { p: originalContent.products.find((x) => x.slug === slug)!, live: false };
+};
 
 /** Annotation anchors, in % of the stage. */
 const notes = [
-  { key: "screen", x: 50, y: 26, p: laptop, side: "end" },
-  { key: "processor", x: 38, y: 62, p: laptop, side: "start" },
-  { key: "memory", x: 55, y: 66, p: laptop, side: "end" },
-  { key: "storage", x: 46, y: 72, p: laptop, side: "start" },
-  { key: "printType", x: 86, y: 40, p: printer, side: "start" },
-  { key: "functions", x: 80, y: 50, p: printer, side: "start" },
+  { key: "screen", x: 50, y: 26, on: "laptop", side: "end" },
+  { key: "processor", x: 38, y: 62, on: "laptop", side: "start" },
+  { key: "memory", x: 55, y: 66, on: "laptop", side: "end" },
+  { key: "storage", x: 46, y: 72, on: "laptop", side: "start" },
+  { key: "printType", x: 86, y: 40, on: "printer", side: "start" },
+  { key: "functions", x: 80, y: 50, on: "printer", side: "start" },
 ] as const;
 
 /**
@@ -70,6 +75,9 @@ export function TechLens() {
   };
 
   const techCats = (["laptops", "gaming", "printers"] as const).map((k) => getCategory(k));
+  const laptopItem = showcase("dell-inspiron-15");
+  const laptop = laptopItem.p;
+  const printer = showcase("epson-ecotank-all-in-one").p;
 
   const layer = (xray: boolean) => (
     <>
@@ -138,7 +146,7 @@ export function TechLens() {
             >
               {layer(true)}
               {notes.map((n) => {
-                const spec = n.p.specs.find((s) => s.key === n.key);
+                const spec = (n.on === "laptop" ? laptop : printer).specs.find((s) => s.key === n.key);
                 if (!spec) return null;
                 return (
                   <div
@@ -179,7 +187,7 @@ export function TechLens() {
               <button type="button" onClick={() => setFull((f) => !f)} aria-pressed={full} className="btn btn-line on-dark min-h-11 text-enamel">
                 <span>{dict.product.specifications}</span>
               </button>
-              <Link href={productHref(locale, laptop)} className="btn btn-signal min-h-11">
+              <Link href={laptopItem.live ? productHref(locale, laptop) : categoryHref(locale, getCategory("laptops"))} className="btn btn-signal min-h-11">
                 {laptop.brand} {laptop.name[locale]}
               </Link>
             </div>

@@ -11,6 +11,7 @@ import { useReducedMotion } from "@/hooks/useMediaQuery";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
+import { heroSlides } from "@/lib/content/slides";
 
 const DURATION = 5000;
 
@@ -77,7 +78,10 @@ export function HeroCarousel() {
   }, [running, index, go]);
 
   const s = slides[index];
-  const look = looks[index];
+  // Slides can be reordered, hidden and relinked in the admin panel; each keeps its own look.
+  const meta = heroSlides[index] ?? { look: index % looks.length, href: looks[index % looks.length].href };
+  const look = looks[meta.look] ?? looks[0];
+  const href = /^https?:\/\//.test(meta.href) ? meta.href : `/${locale}${meta.href.startsWith("/") ? meta.href : `/${meta.href}`}`;
   const x = (d: number) => (reduced ? 0 : 40 * d * (rtl ? -1 : 1));
   /** Text lines arrive one after another on every slide. */
   const line = (k: number) => ({
@@ -140,7 +144,7 @@ export function HeroCarousel() {
               <motion.h2 {...line(1)} className="display mt-4 max-w-[14ch] text-[clamp(2.4rem,6.2vw,5.75rem)] rtl:text-[clamp(2.2rem,5.4vw,5rem)]">{s.title}</motion.h2>
               <motion.p {...line(2)} className="lede mt-5 max-w-[42ch] text-ink/75">{s.text}</motion.p>
               <motion.div {...line(3)} className="mt-8 flex flex-wrap gap-2">
-                <Link href={`/${locale}${look.href}`} className="btn btn-signal">
+                <Link href={href} className="btn btn-signal">
                   {s.cta}
                 </Link>
                 <a

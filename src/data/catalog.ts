@@ -3,8 +3,9 @@ import { demoPhotos } from "./demoPhotos";
 import type { Category, CategoryKey, Product, ProductImage } from "./types";
 
 /**
- * Catalogue access layer. Pages only talk to these functions, so moving the
- * data to a CMS or API later is a change in this file alone.
+ * Catalogue access layer. Pages only talk to these functions. The lists
+ * hold the products and departments as saved in the admin panel: they are
+ * filled from the database before each page renders (src/lib/content/apply.ts).
  */
 
 export const RENDER_SIZE = 1000;
@@ -23,8 +24,11 @@ export function getCategories(): Category[] {
   return categories;
 }
 
+/** Departments the admin has hidden: off the menus, but their pages still open. Filled by applyContent. */
+export const hiddenCategories: Category[] = [];
+
 export function getCategory(key: CategoryKey): Category {
-  const c = categories.find((cat) => cat.key === key);
+  const c = categories.find((cat) => cat.key === key) ?? hiddenCategories.find((cat) => cat.key === key);
   if (!c) throw new Error(`Unknown category ${key}`);
   return c;
 }

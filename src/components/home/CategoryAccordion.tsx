@@ -24,7 +24,8 @@ const order: CategoryKey[] = ["laptops", "gaming", "drones", "cameras", "printer
 
 export function CategoryAccordion() {
   const { locale, dict } = useLocale();
-  const cats = order.map((k) => getCategories().find((c) => c.key === k)!);
+  // Departments hidden in the admin panel are left out.
+  const cats = order.map((k) => getCategories().find((c) => c.key === k)).filter((c) => c !== undefined);
   const [active, setActive] = useState(0);
 
   return (

@@ -2,10 +2,12 @@ import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { getAllProducts } from "@/data/catalog";
 import { locales } from "@/lib/i18n";
+import { siteContent } from "@/lib/server/site-content";
 
 const pages = ["", "/products", "/servers", "/pos-systems", "/network-products", "/laptops", "/gaming", "/drones", "/cameras", "/assemble-your-pc", "/services", "/printers", "/about", "/contact"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await siteContent();
   const paths = [...pages, ...getAllProducts().map((p) => `/products/${p.slug}`)];
   return paths.flatMap((path) =>
     locales.map((locale) => ({

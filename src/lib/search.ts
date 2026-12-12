@@ -14,10 +14,11 @@ function normalise(s: string) {
     .trim();
 }
 
-const haystackCache = new Map<string, string>();
+// Keyed by the product object: products saved in the admin panel are new objects, so edits are searched.
+const haystackCache = new WeakMap<Product, string>();
 
 function haystack(p: Product) {
-  const cached = haystackCache.get(p.slug);
+  const cached = haystackCache.get(p);
   if (cached) return cached;
   const cat = categories.find((c) => c.key === p.category);
   const text = normalise(
@@ -33,7 +34,7 @@ function haystack(p: Product) {
       p.specs.map((s) => (typeof s.value === "string" ? s.value : `${s.value.en} ${s.value.ar}`)).join(" "),
     ].join(" "),
   );
-  haystackCache.set(p.slug, text);
+  haystackCache.set(p, text);
   return text;
 }
 

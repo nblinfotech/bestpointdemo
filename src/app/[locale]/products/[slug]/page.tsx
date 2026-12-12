@@ -1,3 +1,4 @@
+import { siteContent } from "@/lib/server/site-content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -5,14 +6,13 @@ import { Phone } from "lucide-react";
 import { site, type Locale } from "@/config/site";
 import {
   categoryHref,
-  getAllProducts,
   getCategory,
   getProduct,
   getProductImages,
   getRelatedProducts,
 } from "@/data/catalog";
 import type { Product } from "@/data/types";
-import { getDictionary, locales } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { LiveGallery, LiveText } from "@/components/products/LiveProduct";
 import { PriceTag } from "@/components/products/LivePrice";
@@ -21,15 +21,13 @@ import { MobileProductBar } from "@/components/products/MobileProductBar";
 import { SpecList } from "@/components/products/SpecList";
 import { RelatedProducts } from "@/components/products/RelatedProducts";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return locales.flatMap((locale) => getAllProducts().map((p) => ({ locale, slug: p.slug })));
-}
+// Products come from the admin panel, so any product saved there gets a page.
+export const dynamicParams = true;
 
 type Params = Promise<{ locale: string; slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  await siteContent();
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   const p = getProduct(slug);
   if (!p) return {};
@@ -72,6 +70,7 @@ function productJsonLd(p: Product, locale: Locale) {
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
+  await siteContent();
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   const p = getProduct(slug);
   if (!p) notFound();

@@ -60,9 +60,9 @@ export function localBusinessJsonLd(locale: Locale) {
     url: `${site.url}/${locale}`,
     logo: `${site.url}/brand/bp-mark.svg`,
     image: [`${site.url}/og/${locale}.png`],
-    telephone: "+97142282635",
+    telephone: site.phone.href.replace(/^tel:/, ""),
     contactPoint: [
-      { "@type": "ContactPoint", telephone: "+97142282635", contactType: "customer service", areaServed: "AE", availableLanguage: ["English", "Arabic"] },
+      { "@type": "ContactPoint", telephone: site.phone.href.replace(/^tel:/, ""), contactType: "customer service", areaServed: "AE", availableLanguage: ["English", "Arabic"] },
       { "@type": "ContactPoint", telephone: `+${site.whatsapp.number}`, contactType: "sales", areaServed: "AE", availableLanguage: ["English", "Arabic"] },
       { "@type": "ContactPoint", telephone: `+${site.pcWhatsapp.number}`, contactType: "sales", name: "Custom PC builds", areaServed: "AE" },
     ],
@@ -78,7 +78,7 @@ export function localBusinessJsonLd(locale: Locale) {
       { "@type": "Country", name: "United Arab Emirates" },
     ],
     hasMap: site.maps.search,
-    sameAs: [site.social.instagram, site.social.facebook],
+    sameAs: [site.social.instagram, site.social.facebook].filter(Boolean),
     knowsLanguage: ["en", "ar"],
     brand: brandsByLine.flatMap((b) => b.brands).filter((b, i, all) => all.indexOf(b) === i).map((name) => ({ "@type": "Brand", name })),
     hasOfferCatalog: {

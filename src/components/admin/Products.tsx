@@ -5,7 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, Reorder } from "motion/react";
 import { ArrowLeft, ArrowRight, Copy, Download, FileSpreadsheet, ImagePlus, Images, Loader2, Pencil, Percent, Plus, Search, Star, Trash2, Undo2, Upload, Wand2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { offerPrice, type AdminData, type AdminProduct } from "@/lib/admin/storage";
+import { offerPrice, type AdminData, type AdminProduct, type AdminSpec } from "@/lib/admin/storage";
+import { originalContent } from "@/lib/content/apply";
 import { slugify, timeAgo, useAdmin } from "./useAdmin";
 import { cutoutImage, shrinkImage } from "./images";
 import { downloadTemplate, ImportDialog } from "./ProductImport";
@@ -22,6 +23,21 @@ const filters: { key: Filter; label: string }[] = [
 ];
 
 const MAX_PHOTOS = 8;
+
+/** Specification names the website knows, in the order of the dictionary. */
+const specNames = Object.entries(originalContent.en.specs).map(([key, en]) => ({ key, en, ar: (originalContent.ar.specs as Record<string, string>)[key] ?? "" }));
+const specValue = (v: string | { en: string; ar: string }) => (typeof v === "string" ? { en: v, ar: "" } : { en: v.en, ar: v.ar });
+
+/** A product with its model, features and specifications filled in from the catalogue when the admin has not set them. */
+function withDetails(p: AdminProduct): AdminProduct {
+  const base = originalContent.products.find((x) => x.slug === p.slug);
+  return {
+    ...p,
+    model: p.model ?? base?.model ?? "",
+    highlights: p.highlights ?? (base ? { en: [...base.highlights.en], ar: [...base.highlights.ar] } : { en: [], ar: [] }),
+    specs: p.specs ?? (base ? base.specs.map((s) => ({ key: s.key, value: specValue(s.value) })) : []),
+  };
+}
 
 export function ProductsAdmin() {
   return (
@@ -326,7 +342,7 @@ function IconBtn({ label, onClick, danger, children }: { label: string; onClick:
 }
 
 function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProduct; isNew: boolean; data: AdminData; onClose: () => void; onSave: (p: AdminProduct) => void }) {
-  const [p, setP] = useState(initial);
+  const [p, setP] = useState(() => withDetails(initial));
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(0);
   const [tried, setTried] = useState(false);
@@ -425,7 +441,16 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
   const submit = () => {
     setTried(true);
     if (missing.length) return;
-    onSave({ ...p, discount: p.price === null ? 0 : p.discount });
+    const clean = (list: string[] | undefined) => (list ?? []).map((x) => x.trim());
+    const en = clean(p.highlights?.en);
+    const ar = clean(p.highlights?.ar);
+    onSave({
+      ...p,
+      discount: p.price === null ? 0 : p.discount,
+      model: (p.model ?? "").trim(),
+      highlights: { en: en.filter(Boolean), ar: en.map((x, i) => (x ? ar[i] ?? "" : "")).filter((_, i) => en[i]) },
+      specs: (p.specs ?? []).filter((x) => x.value.en.trim()).map((x) => ({ key: x.key, value: { en: x.value.en.trim(), ar: x.value.ar.trim() } })),
+    });
   };
 
   const catName = data.categories.find((c) => c.key === p.category)?.name.en ?? "";
@@ -643,7 +668,23 @@ function Editor({ initial, isNew, data, onClose, onSave }: { initial: AdminProdu
               <BiField label="Description" multiline value={p.description} onChange={(description) => set({ description })} />
             </Step>
 
-            <Step n={6} title="Show on the website">
+            <Step n={6} title="Model, key features and specifications" text="Shown on the product page. Leave anything empty that you do not know.">
+              <div className="grid gap-5">
+                <div className="max-w-sm">
+                  <Field label="Model" value={p.model ?? ""} onChange={(model) => set({ model })} placeholder="For example: 15-FD0000" />
+                </div>
+                <BiField
+                  label="Key features (one per line)"
+                  multiline
+                  value={{ en: (p.highlights?.en ?? []).join("\n"), ar: (p.highlights?.ar ?? []).join("\n") }}
+                  onChange={(v) => set({ highlights: { en: v.en.split("\n"), ar: v.ar.split("\n") } })}
+                  help="Write each feature on its own line, in the same order in both languages."
+                />
+                <SpecsEditor specs={p.specs ?? []} onChange={(specs) => set({ specs })} />
+              </div>
+            </Step>
+
+            <Step n={7} title="Show on the website">
               <div className="grid gap-3 divide-y divide-[#eef0f4]">
                 <Toggle checked={p.visible} onChange={(visible) => set({ visible })} label="Show on website" description="Switch off to hide it without deleting." />
                 <div className="pt-3">
@@ -729,5 +770,44 @@ function Choice({ active, onClick, title, text }: { active: boolean; onClick: ()
         <span className="block text-sm text-[#5b6480]">{text}</span>
       </span>
     </button>
+  );
+}
+
+function SpecsEditor({ specs, onChange }: { specs: AdminSpec[]; onChange: (s: AdminSpec[]) => void }) {
+  const used = new Set(specs.map((s) => s.key));
+  const free = specNames.filter((n) => !used.has(n.key));
+  const update = (i: number, change: Partial<AdminSpec>) => onChange(specs.map((s, k) => (k === i ? { ...s, ...change } : s)));
+  const input = "h-11 w-full rounded-[10px] bg-white px-3 ring-1 ring-[#d5d9e3] outline-none focus:ring-2 focus:ring-[#2440f0]";
+  return (
+    <div>
+      <p className="mb-1.5 font-semibold text-[#0e1430]">Specifications</p>
+      {specs.length === 0 && <p className="mb-3 text-sm text-[#5b6480]">No specifications yet.</p>}
+      <ul className="grid gap-2">
+        {specs.map((s, i) => (
+          <li key={`${s.key}-${i}`} className="grid gap-2 rounded-[14px] bg-[#fafbfd] p-3 ring-1 ring-[#e3e6ee] md:grid-cols-[12rem_1fr_1fr_auto] md:items-center">
+            <select aria-label={`Specification ${i + 1} name`} value={s.key} onChange={(e) => update(i, { key: e.target.value })} className={input}>
+              {specNames
+                .filter((n) => n.key === s.key || !used.has(n.key))
+                .map((n) => (
+                  <option key={n.key} value={n.key}>
+                    {n.en}
+                  </option>
+                ))}
+            </select>
+            <input aria-label={`${specNames.find((n) => n.key === s.key)?.en ?? "Value"} in English`} placeholder="English" value={s.value.en} onChange={(e) => update(i, { value: { ...s.value, en: e.target.value } })} className={input} />
+            <input aria-label={`${specNames.find((n) => n.key === s.key)?.en ?? "Value"} in Arabic`} placeholder="العربية (optional)" dir="rtl" value={s.value.ar} onChange={(e) => update(i, { value: { ...s.value, ar: e.target.value } })} className={input} />
+            <button type="button" onClick={() => onChange(specs.filter((_, k) => k !== i))} aria-label={`Remove ${specNames.find((n) => n.key === s.key)?.en ?? "specification"}`} className="grid size-11 place-items-center rounded-[10px] text-[#c62828] hover:bg-[#fdecec]">
+              <Trash2 className="size-4" aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {free.length > 0 && (
+        <Btn tone="plain" className="mt-3" onClick={() => onChange([...specs, { key: free[0].key, value: { en: "", ar: "" } }])}>
+          <Plus className="size-4" aria-hidden /> Add specification
+        </Btn>
+      )}
+      <p className="mt-2 text-sm text-[#5b6480]">The Arabic value can stay empty for numbers and model names; the English one is shown instead.</p>
+    </div>
   );
 }

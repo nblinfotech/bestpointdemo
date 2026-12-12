@@ -20,8 +20,11 @@ import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { modeScript } from "@/components/layout/ThemeToggle";
 import { OfferBanner } from "@/components/layout/OfferBanner";
+import { siteContent } from "@/lib/server/site-content";
 
 export const dynamicParams = false;
+// Pages show the content saved in the admin panel, so they render for each visit.
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -30,6 +33,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
+  await siteContent();
   return {
     metadataBase: new URL(site.url),
     applicationName: site.name,
@@ -68,6 +72,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const content = await siteContent();
   const dict = getDictionary(locale);
 
   return (
@@ -93,7 +98,7 @@ export default async function LocaleLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd(locale)) }} />
       </head>
       <body>
-        <LocaleProvider locale={locale} dict={dict}>
+        <LocaleProvider locale={locale} dict={dict} content={content}>
           <CartProvider>
           <IntroShutter />
           <RouteShutter />

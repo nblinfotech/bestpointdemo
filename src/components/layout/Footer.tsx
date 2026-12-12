@@ -57,6 +57,9 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                 ? `${site.address.buildingAr}، ${site.address.landmarkAr}، ${site.address.streetAr}، ${site.address.areaAr}، ${site.address.cityAr}`
                 : `${site.address.building}, ${site.address.landmark}, ${site.address.street}, ${site.address.area}, ${site.address.city}`}
             </span>
+            {(locale === "ar" ? site.hours.ar || site.hours.en : site.hours.en) && (
+              <span className="whitespace-pre-line text-enamel/75">{locale === "ar" ? site.hours.ar || site.hours.en : site.hours.en}</span>
+            )}
             <a className="link-draw w-fit" href={site.phone.href}><span className="ltr-num tabular">{site.phone.display}</span></a>
             <a className="link-draw w-fit" href={site.mobile.href}><span className="ltr-num tabular">{site.mobile.display}</span></a>
             <a className="link-draw w-fit text-[0.9rem] [overflow-wrap:anywhere]" href={`mailto:${site.email}`}>{site.email}</a>

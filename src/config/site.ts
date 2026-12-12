@@ -3,6 +3,9 @@
  * Everything here is taken from the public business listing. Do not add
  * opening hours, statistics, policies or other claims that have not been
  * confirmed by the store.
+ *
+ * These are the defaults: the store details saved in the admin panel are
+ * written over them for every page (see src/lib/content/apply.ts).
  */
 export const site = {
   name: "Best Point Electronics Trading",
@@ -47,6 +50,8 @@ export const site = {
     number: "971526917673",
     display: "+971 52 691 7673",
   },
+  /** Opening hours, set in the admin panel. Empty hides them. */
+  hours: { en: "" as string, ar: "" as string },
   social: {
     instagram: "https://www.instagram.com/bestpoint.ae/",
     facebook: "https://www.facebook.com/profile.php?id=61572794284006",

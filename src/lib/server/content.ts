@@ -24,13 +24,18 @@ export async function readContent(): Promise<Stored | null> {
   }
 }
 
-/** What visitors may see: no customer enquiries, activity log or private notes. */
+/** What visitors may see: no customer enquiries, activity log or private notes, and nothing the admin has hidden. */
 export function publicView(data: AdminData) {
   const { enquiries, activity, wishlist, ...rest } = data;
   void enquiries;
   void activity;
   void wishlist;
-  return rest;
+  return {
+    ...rest,
+    products: Array.isArray(rest.products) ? rest.products.filter((p) => p && p.visible !== false) : rest.products,
+    slides: Array.isArray(rest.slides) ? rest.slides.filter((s) => s && s.visible !== false) : rest.slides,
+    ads: Array.isArray(rest.ads) ? rest.ads.filter((a) => a && a.active !== false) : rest.ads,
+  };
 }
 
 export type SaveResult = { ok: true; rev: number; data: AdminData } | { ok: false; conflict: Stored | null };

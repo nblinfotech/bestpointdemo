@@ -1,3 +1,4 @@
+import { siteContent } from "@/lib/server/site-content";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -14,6 +15,7 @@ import { ServicesSection } from "@/components/home/ServicesSection";
 import { ExportsBoard } from "@/components/home/ExportsBoard";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   return pageMetadata({ locale, path: "/about", title: dict.nav.about, description: `${dict.about.lead} ${dict.about.body[1]}` });
@@ -22,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const whyIcons = [Package, Headphones, Tags, BadgeCheck];
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  await siteContent();
   const { locale } = (await params) as { locale: Locale };
   const dict = getDictionary(locale);
   const a = dict.about;
