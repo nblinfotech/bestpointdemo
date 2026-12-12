@@ -13,6 +13,9 @@ export class DbNotConfigured extends Error {
   }
 }
 
+/** A setting on the server is wrong; the message says which, so the admin can fix it. */
+export class ServerMisconfigured extends Error {}
+
 export const dbConfigured = () => Boolean(process.env.DB_NAME && process.env.DB_USER);
 
 const g = globalThis as unknown as { bpPool?: Pool; bpSchema?: Promise<void> };

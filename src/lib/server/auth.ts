@@ -3,7 +3,7 @@ import { promisify } from "node:util";
 import type { RowDataPacket } from "mysql2/promise";
 import type { NextRequest } from "next/server";
 import { passwordProblems } from "@/lib/admin/password";
-import { db } from "./db";
+import { db, ServerMisconfigured } from "./db";
 
 /**
  * Admin sign-in, checked on the server.
@@ -60,7 +60,7 @@ function secret() {
   const s = process.env.SESSION_SECRET;
   if (s && s.length >= 32) return s;
   if (process.env.NODE_ENV !== "production") return "dev-only-secret-change-me-dev-only-secret";
-  throw new Error("SESSION_SECRET is missing or shorter than 32 characters.");
+  throw new ServerMisconfigured("SESSION_SECRET is missing or shorter than 32 characters. Set a longer one in the server's environment and restart the app.");
 }
 
 const sign = (body: string) => createHmac("sha256", secret()).update(body).digest("base64url");
