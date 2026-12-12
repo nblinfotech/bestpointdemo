@@ -6,6 +6,7 @@ const DB_HINTS: Record<string, string> = {
   ER_DBACCESS_DENIED_ERROR: "This MySQL user has no access to the database. In cPanel > MySQL Databases, add the user to the database with ALL PRIVILEGES.",
   ER_BAD_DB_ERROR: "No database by that name. On cPanel the name carries your account prefix (e.g. cpaneluser_bestpoint).",
   ECONNREFUSED: "Nothing answered at DB_HOST/DB_PORT. Try DB_HOST=127.0.0.1 instead of localhost, or set DB_SOCKET (e.g. /var/lib/mysql/mysql.sock).",
+  PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED: "MySQL 8 wants to send its RSA key, which is only allowed when DB_HOST is localhost or 127.0.0.1. Use one of those, or set DB_SOCKET (e.g. /var/lib/mysql/mysql.sock).",
   ENOENT: "The MySQL socket in DB_SOCKET does not exist. Clear DB_SOCKET or correct its path.",
   ENOTFOUND: "DB_HOST is not a known host name. On cPanel use localhost or 127.0.0.1.",
   ETIMEDOUT: "MySQL did not answer in time. Check DB_HOST and DB_PORT.",
