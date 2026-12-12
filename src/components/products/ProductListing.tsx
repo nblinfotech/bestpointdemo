@@ -7,6 +7,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { getAllProducts, getBrands, getCategories } from "@/data/catalog";
 import type { CategoryKey, Product } from "@/data/types";
 import { searchProducts } from "@/lib/search";
+import { whatsappLink } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { useLocale } from "@/components/layout/LocaleProvider";
 import { useReducedMotion } from "@/hooks/useMediaQuery";
@@ -180,7 +181,14 @@ export function ProductListing({ scope, editorial = true }: { scope?: CategoryKe
           <p className="tabular mb-6 text-sm text-steel" aria-live="polite">
             {dict.listing.showing} {results.length} {dict.listing.of} {base.length} {dict.common.products}
           </p>
-          {results.length === 0 ? (
+          {base.length === 0 ? (
+            <div className="rounded-[4px] bg-plinth p-10">
+              <p className="display display-sm">{dict.listing.none}</p>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-6">
+                {dict.nav.whatsapp}
+              </a>
+            </div>
+          ) : results.length === 0 ? (
             <div className="rounded-[4px] bg-plinth p-10">
               <p className="display display-sm">{dict.listing.empty}</p>
               <button type="button" onClick={clear} className="btn btn-ink mt-6">

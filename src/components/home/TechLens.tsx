@@ -77,7 +77,10 @@ export function TechLens() {
   const techCats = (["laptops", "gaming", "printers"] as const).map((k) => getCategory(k));
   const laptopItem = showcase("dell-inspiron-15");
   const laptop = laptopItem.p;
-  const printer = showcase("epson-ecotank-all-in-one").p;
+  const printerItem = showcase("epson-ecotank-all-in-one");
+  const printer = printerItem.p;
+  // The lens shows these two sample products and their specifications: once they are removed, it steps aside.
+  if (!laptopItem.live || !printerItem.live) return null;
 
   const layer = (xray: boolean) => (
     <>

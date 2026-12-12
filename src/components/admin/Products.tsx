@@ -6,10 +6,10 @@ import { AnimatePresence, motion, Reorder } from "motion/react";
 import { ArrowLeft, ArrowRight, Copy, Download, FileSpreadsheet, ImagePlus, Images, Loader2, Pencil, Percent, Plus, Search, Star, Trash2, Undo2, Upload, Wand2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { offerPrice, type AdminData, type AdminProduct, type AdminSpec } from "@/lib/admin/storage";
-import { originalContent } from "@/lib/content/apply";
 import { slugify, timeAgo, useAdmin } from "./useAdmin";
 import { cutoutImage, shrinkImage } from "./images";
 import { downloadTemplate, ImportDialog } from "./ProductImport";
+import { sampleSlugs, specNames, withDetails } from "./productDetails";
 import { BiField, Btn, Confirm, Field, PageHeader, Pill, Switch, Toggle, useToast } from "./ui";
 
 type Filter = "all" | "live" | "hidden" | "featured" | "offer" | "nophoto";
@@ -23,21 +23,6 @@ const filters: { key: Filter; label: string }[] = [
 ];
 
 const MAX_PHOTOS = 8;
-
-/** Specification names the website knows, in the order of the dictionary. */
-const specNames = Object.entries(originalContent.en.specs).map(([key, en]) => ({ key, en, ar: (originalContent.ar.specs as Record<string, string>)[key] ?? "" }));
-const specValue = (v: string | { en: string; ar: string }) => (typeof v === "string" ? { en: v, ar: "" } : { en: v.en, ar: v.ar });
-
-/** A product with its model, features and specifications filled in from the catalogue when the admin has not set them. */
-function withDetails(p: AdminProduct): AdminProduct {
-  const base = originalContent.products.find((x) => x.slug === p.slug);
-  return {
-    ...p,
-    model: p.model ?? base?.model ?? "",
-    highlights: p.highlights ?? (base ? { en: [...base.highlights.en], ar: [...base.highlights.ar] } : { en: [], ar: [] }),
-    specs: p.specs ?? (base ? base.specs.map((s) => ({ key: s.key, value: specValue(s.value) })) : []),
-  };
-}
 
 export function ProductsAdmin() {
   return (
@@ -77,6 +62,8 @@ function Products() {
   const [isNew, setIsNew] = useState(Boolean(params.get("new")));
   const [deleting, setDeleting] = useState<AdminProduct | null>(null);
   const [importing, setImporting] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const samples = data.products.filter((p) => sampleSlugs.has(p.slug));
 
   const catName = (key: string) => data.categories.find((c) => c.key === key)?.name.en ?? key;
 
@@ -117,6 +104,13 @@ function Products() {
     const before: AdminData = data;
     save((d) => ({ ...d, products: d.products.filter((x) => x.slug !== p.slug) }), `Deleted “${p.brand} ${p.name.en}”`);
     toast(`“${p.name.en}” deleted`, { undo: () => save(() => before, `Restored “${p.brand} ${p.name.en}”`) });
+  };
+
+  const removeSamples = () => {
+    const before: AdminData = data;
+    const n = samples.length;
+    if (!commit((d) => ({ ...d, products: d.products.filter((x) => !sampleSlugs.has(x.slug)) }), `Removed ${n} sample products`)) return;
+    toast(`${n} sample products removed`, { undo: () => save(() => before, "Brought back the sample products") });
   };
 
   const duplicate = (p: AdminProduct) => {
@@ -172,6 +166,18 @@ function Products() {
           ))}
         </div>
       </div>
+
+      {samples.length > 0 && (
+        <div className="mb-5 flex flex-wrap items-center gap-4 rounded-[18px] border border-[#f0d9a8] bg-[#fff8e8] p-4">
+          <div className="min-w-[16rem] flex-1">
+            <p className="font-semibold text-[#0e1430]">{samples.length} sample products came with the website</p>
+            <p className="text-sm text-[#5b6480]">Remove them when you are ready to show your own. Products you added yourself stay.</p>
+          </div>
+          <Btn tone="danger" onClick={() => setClearing(true)}>
+            <Trash2 className="size-4" aria-hidden /> Remove sample products
+          </Btn>
+        </div>
+      )}
 
       <p className="mb-3 text-sm text-[#5b6480]">
         Showing {list.length} of {data.products.length} products
@@ -320,6 +326,14 @@ function Products() {
         confirmLabel="Delete"
         onConfirm={() => deleting && remove(deleting)}
         onClose={() => setDeleting(null)}
+      />
+      <Confirm
+        open={clearing}
+        title={`Remove ${samples.length} sample products?`}
+        text="Every product the website came with is deleted, including any you have edited. Products you added or imported yourself stay. Department pages with no products show a short note asking visitors to get in touch."
+        confirmLabel="Remove them"
+        onConfirm={removeSamples}
+        onClose={() => setClearing(false)}
       />
     </>
   );

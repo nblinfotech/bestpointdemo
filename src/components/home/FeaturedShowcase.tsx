@@ -14,8 +14,6 @@ import { useLocale } from "@/components/layout/LocaleProvider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const featured = getFeaturedProducts();
-
 /**
  * Pinned horizontal gallery on desktop: vertical scrolling walks the
  * showroom floor product by product. Phones get a native swipe rail.
@@ -25,12 +23,15 @@ export function FeaturedShowcase() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  // Read on each render: the admin panel's products are applied after this module loads.
+  const featured = getFeaturedProducts();
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        const el = track.current!;
+        const el = track.current;
+        if (!el) return;
         const dir = locale === "ar" ? 1 : -1;
         const distance = () => el.scrollWidth - window.innerWidth;
         const tween = gsap.to(el, {
@@ -68,8 +69,10 @@ export function FeaturedShowcase() {
       });
       return () => mm.revert();
     },
-    { scope: root, dependencies: [locale] },
+    { scope: root, dependencies: [locale, featured.length] },
   );
+
+  if (!featured.length) return null;
 
   // The pinned section sits inside a wrapper React owns, so GSAP's pin-spacer
   // never displaces a node React needs to remove on navigation.

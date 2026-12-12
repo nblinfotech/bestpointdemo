@@ -159,6 +159,7 @@ export const en = {
     showing: "Showing",
     of: "of",
     empty: "Nothing matches these filters. Clear a filter or search for a brand.",
+    none: "We are adding products here. Message us on WhatsApp and we will tell you what is in stock.",
     apply: "Show results",
     compare: "Compare",
     compareTitle: "Compare products",
